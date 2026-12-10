@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>TapUp</title>
+<link rel="icon" href="logo.png">
+<style>html,body{margin:0;padding:0;background:#fff}</style>
+</head>
+<body>
+<!-- ===================== TapUp v5 · PARTE A (estilo e textos) ===================== -->
+<!-- Carrd: Embed > Type: Code > Style: Inline. A Parte B vai noutro Embed. -->
+<div id="tapup"></div>
+<style>
+#tapup{--tinta:#1d1a16;--suave:#6b645b;--linha:#e4dfd7;--cor:#2f6fdf;--cor-forte:#2f6fdf;--cor-clara:#eef4ff;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);max-width:460px;margin:0 auto;padding:18px 18px 28px;text-align:left;-webkit-tap-highlight-color:transparent;background:#fff}
+#tapup *{box-sizing:border-box;margin:0;padding:0}
+#tapup .ecra{animation:tpEntrar .22s ease-out both}
+@keyframes tpEntrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#tapup .topo{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+#tapup .logo{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;overflow:hidden;flex:none;background:#fff}
+#tapup .logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+#tapup .topo b{font-size:17px !important;font-weight:700 !important}
+#tapup .capa{position:relative;margin:-18px -18px 40px;height:180px;border-radius:0 0 22px 22px;background:#efebe5 center/cover no-repeat}
+#tapup .capa .logo{position:absolute;left:18px;bottom:-30px;width:64px;height:64px;border:3px solid #fff !important;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+#tapup .capa .logo img{padding:5px}
+#tapup .nomeCapa{display:block;font-size:19px !important;font-weight:700 !important;margin:-30px 0 20px 92px;min-height:26px;line-height:1.25}
+#tapup .esq{background:linear-gradient(90deg,#efebe5,#f8f5f1,#efebe5) !important;background-size:200% 100% !important;animation:tpBrilho 1.2s linear infinite;border-radius:8px}
+@keyframes tpBrilho{to{background-position:-200% 0}}
+#tapup h2{font-size:26px !important;font-weight:700 !important;line-height:1.2 !important;letter-spacing:-.01em !important;margin-bottom:18px}
+#tapup .caras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tapup .cara{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--linha);border-radius:18px;padding:14px 2px 10px;background:#fff;cursor:pointer;font-family:inherit;color:var(--tinta);transition:transform .15s ease,border-color .15s ease,background .15s ease}
+#tapup .cara svg{width:48px;height:48px;display:block}
+#tapup .cara span{display:block;font-size:13px;line-height:1.2;color:var(--suave);margin-top:7px;text-align:center}
+#tapup .cara.sel{border-color:var(--cor-forte);background:var(--cor-clara);transform:scale(1.05)}
+#tapup .link{display:block;margin:18px 0 0;background:none;border:0;color:var(--suave);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+#tapup .nota{font-size:12px;color:#8a837a;margin-top:10px}
+#tapup .lbl{font-size:15px;font-weight:600;margin:20px 0 10px}
+#tapup .lbl i{font-style:normal;font-weight:400;color:#8a837a;font-size:13px}
+#tapup .chips{display:flex;gap:8px;flex-wrap:wrap}
+#tapup .chip{border:1.5px solid var(--linha);border-radius:22px;padding:9px 15px;font-size:15px;background:#fff;cursor:pointer;font-family:inherit;color:var(--tinta);transition:background .12s ease,border-color .12s ease}
+#tapup .chip.sel{border-color:var(--cor-forte);background:var(--cor-clara);font-weight:600}
+#tapup .menuBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:0 0 22px;padding:14px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);font-weight:700;font-size:16px;text-decoration:none}
+#tapup .menuBtn svg{width:20px;height:20px;flex:none}
+#tapup .oculto{display:none !important}
+#tapup .prim{display:block;width:100%;margin-top:22px;background:var(--cor-forte);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
+#tapup .sec{display:block;width:100%;margin-top:10px;background:#fff;color:var(--tinta);border:1.5px solid var(--linha);border-radius:14px;padding:14px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
+#tapup .est{color:#FFC83D;letter-spacing:1px;margin-right:6px}
+#tapup .destaque{margin-top:24px;border-radius:16px;padding:16px;background:var(--cor-clara)}
+#tapup .destaque small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cor-forte);margin-bottom:6px}
+#tapup .destaque b{display:block;font-size:17px;line-height:1.3;margin-bottom:4px}
+#tapup .destaque p{font-size:14px;color:#4a443d;line-height:1.45}
+#tapup .destaque a{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--cor-forte);text-decoration:none}
+#tapup .atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#tapup .atalho{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--linha);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--tinta);text-decoration:none;background:#fff}
+#tapup .atalho svg{width:18px;height:18px;flex:none}
+#tapup .wifi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:#f6f3ee;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--tinta)}
+#tapup .wifi span{color:var(--suave);font-size:13px}
+#tapup .wifi button{border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--tinta);flex:none}
+#tapup .ok{width:64px;height:64px;border-radius:50%;background:var(--cor-clara);color:var(--cor-forte);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:8px auto 14px}
+#tapup .centro{text-align:center}
+#tapup .sub{font-size:15px;color:var(--suave);line-height:1.45;margin:-6px 0 4px}
+#tapup .lista{display:grid;gap:10px}
+#tapup .loja{display:flex;align-items:center;gap:12px;border:1.5px solid var(--linha);border-radius:14px;padding:12px;text-decoration:none;color:var(--tinta);background:#fff}
+#tapup .aviso{text-align:center;padding:70px 10px 20px;color:var(--suave);font-size:15px;line-height:1.5}
+#tapup .rodape{text-align:center;font-size:12px;color:#9a938a;margin-top:28px}
+#tapup .rodape a{color:#9a938a;text-decoration:underline}
+#tapup-barra{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:2147483000 !important;background:rgba(255,255,255,.97) !important;border-top:1px solid #ece7e0 !important;padding:12px 16px calc(12px + env(safe-area-inset-bottom)) !important;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;box-shadow:0 -6px 18px rgba(0,0,0,.05) !important}
+#tapup-barra .in{max-width:460px;margin:0 auto;display:grid;gap:8px}
+#tapup-barra button{display:block !important;width:100% !important;border-radius:14px !important;padding:15px !important;font-weight:700 !important;font-size:16px !important;cursor:pointer !important;font-family:inherit !important;margin:0 !important;line-height:1.2 !important}
+#tapup-barra .bg{background:var(--cor-forte) !important;color:#fff !important;border:0 !important}
+#tapup-barra .bs{background:#fff !important;color:#1d1a16 !important;border:1.5px solid #e4dfd7 !important;font-weight:600 !important;font-size:15px !important;padding:12px !important}
+#tapup-barra .est{color:#FFC83D;letter-spacing:1px;margin-right:6px}
+/* painel do dono e demonstracoes (Parte C) */
+#tapup .pn-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+#tapup .pn-h b{font-size:21px}
+#tapup .pn-sub{color:#6b645b;font-size:14px;margin:0 0 18px}
+#tapup .pn-c{background:#fff;border:1.5px solid #ece7e0;border-radius:16px;padding:16px;margin-bottom:12px}
+#tapup .pn-c h3{font-size:12px;font-weight:700;color:#6b645b;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+#tapup .pn-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#tapup .pn-t{background:#f6f3ee;border-radius:14px;padding:14px}
+#tapup .pn-t b{display:block;font-size:27px;line-height:1.15}
+#tapup .pn-t span{font-size:13px;color:#6b645b}
+#tapup .up{color:#2e7a52;font-size:13px;font-weight:700}
+#tapup .dn{color:#b24a32;font-size:13px;font-weight:700}
+#tapup .pn-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:4px 0 10px}
+#tapup .pn-bar i{display:block;height:100%}
+#tapup .pn-leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;color:#4a443d}
+#tapup .pn-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#tapup .pn-l{display:flex;align-items:center;gap:8px;font-size:14px;margin:7px 0}
+#tapup .pn-l .nm{width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tapup .pn-l .tr{flex:1;height:10px;background:#efebe5;border-radius:5px;overflow:hidden}
+#tapup .pn-l .tr i{display:block;height:100%;border-radius:5px;background:var(--cor-forte)}
+#tapup .pn-l .vl{min-width:44px;text-align:right;font-weight:600;white-space:nowrap}
+#tapup .pn-m{border-top:1px solid #f0ece6;padding:10px 0}
+#tapup .pn-m p{font-size:15px;line-height:1.45;margin:4px 0}
+#tapup .pn-m small,#tapup .pn-s{color:#8a837a;font-size:12px}
+#tapup .pn-a{display:inline-block;margin:8px 8px 0 0;padding:9px 13px;border-radius:10px;background:#1d1a16;color:#fff !important;text-decoration:none;font-size:13px;font-weight:700}
+#tapup .pn-x{font-size:12px;font-weight:700;color:#7a5200;background:#fff1cc;border-radius:8px;padding:6px 10px;display:inline-block;margin:6px 0 10px}
+#tapup .pn-big{display:block;text-align:center;padding:16px;border-radius:14px;background:var(--cor-forte);color:#fff !important;text-decoration:none;font-weight:700;font-size:16px;margin-top:12px}
+#tapup .pn-p{font-size:15px;line-height:1.45;margin-top:10px;color:#4a443d}
+#tapup .pn-ok{margin:8px 0 0;padding:0;list-style:none}
+#tapup .pn-ok li{margin:8px 0;font-size:15px}
+#tapup .pn-ok li:before{content:"\2713";color:var(--cor-forte);font-weight:700;margin-right:8px}
+#tapup .pn-two{display:grid;grid-template-columns:1fr;gap:0 12px}
+#tapup .pn-pill{display:inline-block;padding:5px 11px;border-radius:20px;color:#fff;font-weight:700;font-size:13px}
+#tapup .pn-q{margin:10px 0;padding:12px 14px;border-left:4px solid #b24a32;background:#f6f3ee;border-radius:6px;font-size:15px;line-height:1.45}
+#tapup .pn-tt{font-size:19px;font-weight:700;margin:22px 0 4px}
+@media(min-width:640px){#tapup .pn-two{grid-template-columns:1fr 1fr}#tapup .pn-k{grid-template-columns:repeat(4,1fr)}}
+</style>
+<script>
+(function () {
+  var IC_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h5"/></svg>';
+  window.TAPUP_TX = {
+    pt: {
+      como: 'Como correu hoje?', caras: ['Mal', 'Mais ou menos', 'Bem', 'Muito bem'],
+      soGoogle: 'Só quero avaliar no Google →', nota: 'Um toque · sem conta, sem app',
+      t_pos: 'Que bom! 😊', t_neu: 'Obrigado pela sinceridade', t_neg: 'Lamentamos muito 😔',
+      s_pos: 'O que gostou mais?', s_neu: 'O que podíamos melhorar?', s_neg: 'O que correu mal?', multi: '· pode escolher vários',
+      equipa: 'Quem o atendeu?', naoSei: 'Não sei', primeira: 'É a primeira vez cá?', sim: 'Sim', nao: 'Não',
+      origem: 'Como nos conheceu?', origens: ['Google', 'Instagram', 'Passei à porta', 'Um amigo', 'Outro'],
+      google: 'Avaliar no Google', dono: 'ao responsável',
+      privado: function (d) { return 'Mensagem privada ' + d; },
+      privTitulo: function (d) { return 'O que quer dizer ' + d + '?'; },
+      escreva: 'Escreva aqui…', contacto: 'Quer que lhe respondam?', opcional: '(opcional)', contactoPh: 'Telemóvel ou email',
+      contactoNota: 'Só serve para lhe responderem. Não usamos para mais nada.',
+      enviar: 'Enviar', voltar: 'Voltar', fimT: 'Obrigado!',
+      fimS: function (d) { return 'A sua mensagem já chegou ' + d + '.'; },
+      senha: 'Senha', copiar: 'Copiar senha', copiada: 'Copiada ✓', privacidade: 'Privacidade',
+      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.',
+      destaque: 'Novidade', saberMais: 'Saber mais', aCarregar: 'Só um segundo…',
+      semNet: 'Não foi possível abrir a página.', tentar: 'Tentar de novo', inativo: 'Esta página não está disponível.',
+      menu: IC_MENU + 'Ver o menu'
+    },
+    en: {
+      como: 'How was your visit today?', caras: ['Bad', 'Okay', 'Good', 'Great'],
+      soGoogle: 'Just leave a Google review →', nota: 'One tap · no account, no app',
+      t_pos: 'Glad to hear! 😊', t_neu: 'Thanks for your honesty', t_neg: 'We\'re so sorry 😔',
+      s_pos: 'What did you like most?', s_neu: 'What could we do better?', s_neg: 'What went wrong?', multi: '· choose any',
+      equipa: 'Who served you?', naoSei: 'Not sure', primeira: 'First time here?', sim: 'Yes', nao: 'No',
+      origem: 'How did you find us?', origens: ['Google', 'Instagram', 'Walking by', 'A friend', 'Other'],
+      google: 'Review us on Google', dono: 'the manager',
+      privado: function () { return 'Private message to the manager'; },
+      privTitulo: function () { return 'What would you like to tell the manager?'; },
+      escreva: 'Write here…', contacto: 'Would you like a reply?', opcional: '(optional)', contactoPh: 'Phone or email',
+      contactoNota: 'Only used to reply to you. Nothing else.',
+      enviar: 'Send', voltar: 'Back', fimT: 'Thank you!',
+      fimS: function () { return 'Your message has reached the manager.'; },
+      senha: 'Password', copiar: 'Copy password', copiada: 'Copied ✓', privacidade: 'Privacy',
+      onde: 'Where are you?', ondeS: 'Tap the place you are at.',
+      destaque: 'What\'s new', saberMais: 'Find out more', aCarregar: 'One second…',
+      semNet: 'The page could not be opened.', tentar: 'Try again', inativo: 'This page is not available.',
+      menu: IC_MENU + 'See the menu'
+    }
+  };
+  // motivos: o texto guardado é sempre o português (para o relatório); o que aparece depende da língua
+  window.TAPUP_MOTIVOS = {
+    cafe: {
+      pos: { pt: ['Atendimento', 'Rapidez', 'Qualidade', 'Ambiente', 'Preço', 'Limpeza'], en: ['Service', 'Speed', 'Quality', 'Atmosphere', 'Price', 'Cleanliness'] },
+      neg: { pt: ['Demora', 'Atendimento', 'Qualidade', 'Preço', 'Limpeza', 'Barulho'], en: ['Waiting time', 'Service', 'Quality', 'Price', 'Cleanliness', 'Noise'] }
+    },
+    academia: {
+      pos: { pt: ['Acompanhamento', 'Explicações', 'Ambiente de estudo', 'Organização', 'Comunicação'], en: ['Support', 'Tutoring', 'Study atmosphere', 'Organisation', 'Communication'] },
+      neg: { pt: ['Barulho', 'Pouca atenção', 'Organização', 'Horários', 'Comunicação', 'Preço'], en: ['Noise', 'Not enough attention', 'Organisation', 'Schedule', 'Communication', 'Price'] }
+    },
+    geral: {
+      pos: { pt: ['Atendimento', 'Rapidez', 'Qualidade', 'Ambiente', 'Preço'], en: ['Service', 'Speed', 'Quality', 'Atmosphere', 'Price'] },
+      neg: { pt: ['Demora', 'Atendimento', 'Qualidade', 'Preço', 'Ambiente'], en: ['Waiting time', 'Service', 'Quality', 'Price', 'Atmosphere'] }
+    }
+  };
+  window.TAPUP_MOTIVOS.restaurante = window.TAPUP_MOTIVOS.cafe;
+  window.TAPUP_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>';
+})();
+</script>
+
+<!-- TapUp v6 PARTE B (codigo). Carrd: Embed > Code > Style: Hidden -->
+<script>
+(function tapupB() {
+if (new URLSearchParams(location.search).get('painel')) return;
+if (!window.TAPUP_TX || !document.getElementById('tapup')) { var t = (window.TAPUP_TENT = (window.TAPUP_TENT || 0) + 1); if (t < 100) setTimeout(tapupB, 50); return; }
+var TX = window.TAPUP_TX, MOTIVOS = window.TAPUP_MOTIVOS, IG = window.TAPUP_IG;
+var API = 'https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQes-PIdpN5zrkeSUveg8k-VmRqoY5TtzbxpwBM/exec';
+var PRIVACIDADE = '#'; // link da pol\u00edtica de privacidade (quando existir)
+var raiz = document.getElementById('tapup');
+var params = new URLSearchParams(location.search);
+var slug = (params.get('l') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+var mesa = (params.get('m') || '').replace(/[^\w-]/g, '').slice(0, 6);
+var lang = (params.get('lang') || navigator.language || 'pt').slice(0, 2).toLowerCase() === 'pt' ? 'pt' : 'en';
+var L = TX[lang];
+var loja = null, ecraAtual = '', pendente = false, barra = null;
+var id = Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+var estado = { cara: 0, motivos: [], atendeu: '', primeira: '', origem: '' };
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function txt(k) { if (lang === 'pt' && loja && loja.textos && loja.textos[k]) return loja.textos[k]; return L[k]; }
+function linkOk(u) { u = String(u || '').trim(); return /^(https?:|tel:|mailto:)/i.test(u) ? u : ''; }
+var CHAVE = 'tapup_' + slug;
+function lerGuardado() { try { var v = localStorage.getItem(CHAVE); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function guardar(c) { try { if (c) localStorage.setItem(CHAVE, JSON.stringify(c)); else localStorage.removeItem(CHAVE); } catch (e) {} }
+function buscar(url, cb, tentativas) {
+fetch(url, { credentials: 'omit', redirect: 'follow' }).then(function (r) { return r.json(); }).then(cb).catch(function () {
+if (tentativas > 0) setTimeout(function () { buscar(url, cb, tentativas - 1); }, 1200); else cb(null);
+});
+}
+function rgb(h) { h = String(h || '#2f6fdf').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = parseInt(h, 16); if (isNaN(n)) n = 0x2f6fdf; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function lum(c) { var a = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+function mistura(c, alvo, f) { return c.map(function (v, i) { return Math.round(v + (alvo[i] - v) * f); }); }
+function hex(c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); }
+function aplicarCores(el) {
+var base = rgb(loja && loja.cor), f = 0, forte = base;
+while (1.05 / (lum(forte) + 0.05) < 4.6 && f < 0.8) { f += 0.05; forte = mistura(base, [0, 0, 0], f); }
+el.style.setProperty('--cor', hex(base));
+el.style.setProperty('--cor-forte', hex(forte));
+el.style.setProperty('--cor-clara', hex(mistura(base, [255, 255, 255], 0.86)));
+}
+function enviar(extra) {
+if (!slug) return;
+var dados = { v: 3, id: id, loja: slug, idioma: lang, cara: estado.cara,
+motivos: estado.motivos.join(', '), atendeu: estado.atendeu, primeira: estado.primeira, origem: estado.origem, mesa: mesa };
+for (var k in extra) dados[k] = extra[k];
+try { fetch(API, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) }).catch(function () {}); } catch (e) {}
+}
+var BOCAS = {
+1: '<path d="M13.5 28 Q20 22.5 26.5 28" fill="none" stroke="#3b2f20" stroke-width="2.2" stroke-linecap="round"/>',
+2: '<path d="M14 26.5 L26 26.5" fill="none" stroke="#3b2f20" stroke-width="2.2" stroke-linecap="round"/>',
+3: '<path d="M13.5 24.5 Q20 30 26.5 24.5" fill="none" stroke="#3b2f20" stroke-width="2.2" stroke-linecap="round"/>',
+4: '<path d="M12 23.5 Q20 33.5 28 23.5 Z" fill="#3b2f20" stroke="#3b2f20" stroke-width="1.6" stroke-linejoin="round"/>'
+};
+function cara(n) {
+return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#FFD25E"/>' +
+'<ellipse cx="14.5" cy="16" rx="2" ry="2.6" fill="#3b2f20"/><ellipse cx="25.5" cy="16" rx="2" ry="2.6" fill="#3b2f20"/>' + BOCAS[n] + '</svg>';
+}
+function logoHtml(l) {
+if (l.logo) return '<div class="logo" style="border:1.5px solid ' + esc(l.cor || '#e4dfd7') + '"><img src="' + esc(l.logo) + '" alt=""></div>';
+return '<div class="logo" style="background:' + esc(l.cor || '#1d1a16') + '">' + esc(String(l.nome || '?').charAt(0).toUpperCase()) + '</div>';
+}
+function topo(grande) {
+if (!loja) return '<div class="topo"><div class="logo esq"></div><span class="esq" style="display:block;width:150px;height:18px"></span></div>';
+if (grande && loja.capa) {
+return '<div class="capa" style="background-image:url(\'' + esc(loja.capa).replace(/'/g, '%27') + '\')">' + logoHtml(loja) + '</div>' +
+'<b class="nomeCapa">' + esc(loja.nome) + '</b>' + (loja.slogan ? '<p style="font-size:13px;line-height:1.4;color:#8a837a;font-style:italic;margin:-14px 0 20px 92px">' + esc(loja.slogan) + '</p>' : '');
+}
+return '<div class="topo">' + logoHtml(loja) + '<b>' + esc(loja.nome) + '</b></div>' + (grande && loja.slogan ? '<p style="font-size:13px;line-height:1.4;color:#8a837a;font-style:italic;margin:-12px 0 20px">' + esc(loja.slogan) + '</p>' : '');
+}
+function rodape() { return '<p class="rodape">TapUp \u00b7 <a href="' + esc(PRIVACIDADE) + '" target="_blank" rel="noopener">' + L.privacidade + '</a></p>'; }
+function chip(grupo, valor, texto, sel) { return '<button class="chip' + (sel ? ' sel' : '') + '" data-g="' + grupo + '" data-v="' + esc(valor) + '">' + esc(texto) + '</button>'; }
+function extrasHtml() {
+var h = '', d = loja.destaque || {};
+if (d.titulo || d.texto) {
+h += '<div class="destaque"><small>' + esc(d.etiqueta || L.destaque) + '</small>' + (d.titulo ? '<b>' + esc(d.titulo) + '</b>' : '') +
+(d.texto ? '<p>' + esc(d.texto) + '</p>' : '') +
+(linkOk(d.link) ? '<a href="' + esc(linkOk(d.link)) + '" target="_blank" rel="noopener" data-k="destaque">' + L.saberMais + ' \u2192</a>' : '') + '</div>';
+}
+var at = linkOk(loja.menu) ? '<a class="atalho" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>' : '';
+if (loja.instagram && linkOk(loja.instagram.url)) at += '<a class="atalho" href="' + esc(loja.instagram.url) + '" target="_blank" rel="noopener" data-k="instagram">' + IG + esc(loja.instagram.nome) + '</a>';
+if (loja.botao && loja.botao.texto && linkOk(loja.botao.link)) at += '<a class="atalho" href="' + esc(linkOk(loja.botao.link)) + '" target="_blank" rel="noopener" data-k="botao">' + esc(loja.botao.texto) + ' \u2192</a>';
+if (at) h += '<div class="atalhos">' + at + '</div>';
+if (loja.wifiRede && loja.wifiSenha) {
+h += '<div class="wifi"><div><b>Wi-Fi</b> \u00b7 ' + esc(loja.wifiRede) + (loja.wifiSenha ? '<br><span>' + L.senha + ': ' + esc(loja.wifiSenha) + '</span>' : '') + '</div>' +
+(loja.wifiSenha ? '<button data-a="copiar">' + L.copiar + '</button>' : '') + '</div>';
+}
+return h;
+}
+function mostrar(nome, html, comBarra) {
+ecraAtual = nome; window.TAPUP_LOJA = loja;
+raiz.innerHTML = '<div class="ecra">' + html + '</div>';
+definirBarra(comBarra);
+if (nome !== 'caras') window.scrollTo(0, 0);
+}
+function definirBarra(ligada) {
+if (!barra) {
+barra = document.createElement('div');
+barra.id = 'tapup-barra';
+document.body.appendChild(barra);
+barra.addEventListener('click', clique);
+}
+aplicarCores(barra);
+if (!ligada) { barra.style.setProperty('display', 'none', 'important'); raiz.style.paddingBottom = '28px'; return; }
+barra.innerHTML = '<div class="in"><button class="bg" data-a="google"><span class="est">\u2605\u2605\u2605\u2605\u2605</span>' + L.google + '</button>' +
+'<button class="bs" data-a="privado">' + L.privado(txt('dono')) + '</button></div>';
+barra.style.setProperty('display', 'block', 'important');
+raiz.style.paddingBottom = '150px';
+}
+function ecraCaras() {
+var h = topo(true) + (loja && linkOk(loja.menu) ? '<a class="menuBtn" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>' : '') + '<h2>' + L.como + '</h2><div class="caras">';
+[1, 2, 3, 4].forEach(function (n) { h += '<button class="cara' + (estado.cara === n ? ' sel' : '') + '" data-cara="' + n + '" aria-label="' + L.caras[n - 1] + '">' + cara(n) + '<span>' + L.caras[n - 1] + '</span></button>'; });
+h += '</div>' + (loja && loja.google ? '<button class="link" data-a="direto">' + L.soGoogle + '</button>' : '') + '<p class="nota">' + L.nota + '</p>' + rodape();
+mostrar('caras', h, false);
+}
+function ecraDetalhes() {
+if (!loja) { pendente = true; mostrar('espera', topo(false) + '<p class="aviso">' + L.aCarregar + '</p>', false); return; }
+var tom = estado.cara >= 3 ? 'pos' : (estado.cara === 2 ? 'neu' : 'neg');
+var m = MOTIVOS[loja.tipo] || MOTIVOS.geral;
+var lista = tom === 'pos' ? m.pos : m.neg;
+var h = topo(false) + '<h2 style="margin-bottom:4px">' + L['t_' + tom] + '</h2>';
+h += '<p class="lbl">' + L['s_' + tom] + ' <i>' + L.multi + '</i></p><div class="chips">';
+lista.pt.forEach(function (v, i) { h += chip('motivos', v, lista[lang][i], estado.motivos.indexOf(v) >= 0); });
+h += '</div>';
+if (loja.equipa && loja.equipa.length) {
+h += '<p class="lbl">' + esc(txt('equipa')) + '</p><div class="chips">';
+loja.equipa.forEach(function (n) { h += chip('atendeu', n, n, estado.atendeu === n); });
+h += chip('atendeu', 'N\u00e3o sei', L.naoSei, estado.atendeu === 'N\u00e3o sei') + '</div>';
+}
+h += '<p class="lbl">' + L.primeira + '</p><div class="chips">' + chip('primeira', 'Sim', L.sim, estado.primeira === 'Sim') + chip('primeira', 'N\u00e3o', L.nao, estado.primeira === 'N\u00e3o') + '</div>';
+h += '<div id="tapup-origem"' + (estado.primeira === 'Sim' ? '' : ' class="oculto"') + '><p class="lbl">' + L.origem + '</p><div class="chips">';
+TX.pt.origens.forEach(function (v, i) { h += chip('origem', v, L.origens[i], estado.origem === v); });
+h += '</div></div>' + extrasHtml() + rodape();
+mostrar('detalhes', h, true);
+}
+function forcar(el, css) { for (var k in css) el.style.setProperty(k, css[k], 'important'); }
+var CAIXA = { display: 'block', visibility: 'visible', opacity: '1', width: '100%', border: '1.5px solid #e4dfd7', 'border-radius': '14px', padding: '12px',
+'font-size': '16px', 'line-height': '1.4', 'font-family': 'inherit', color: '#1d1a16', background: '#fff', 'box-sizing': 'border-box',
+'pointer-events': 'auto', '-webkit-user-select': 'text', 'user-select': 'text', position: 'static', 'max-height': 'none', margin: '0' };
+function ecraPrivado() {
+var d = txt('dono');
+mostrar('privado', topo(false) + '<h2>' + L.privTitulo(d) + '</h2><div id="tapup-caixa"></div>' +
+'<p class="lbl">' + L.contacto + ' <i>' + L.opcional + '</i></p><div id="tapup-contacto"></div>' +
+'<p class="nota">' + L.contactoNota + '</p>' +
+'<button class="prim" data-a="enviar" style="background:#1d1a16">' + L.enviar + '</button><button class="sec" data-a="voltar">' + L.voltar + '</button>' + rodape(), false);
+var t = document.createElement('textarea'); t.id = 'tapup-msg'; t.placeholder = L.escreva; t.maxLength = 1000;
+forcar(t, CAIXA); forcar(t, { height: '130px', 'min-height': '130px', resize: 'vertical' });
+document.getElementById('tapup-caixa').appendChild(t);
+var c = document.createElement('input'); c.id = 'tapup-tel'; c.type = 'text'; c.placeholder = L.contactoPh; c.maxLength = 80; c.autocomplete = 'tel';
+forcar(c, CAIXA); forcar(c, { height: '48px' });
+document.getElementById('tapup-contacto').appendChild(c);
+}
+function ecraFim() {
+mostrar('fim', '<div class="centro"><div class="ok">\u2713</div><h2>' + L.fimT + '</h2><p class="sub" style="margin:0">' + L.fimS(txt('dono')) + '</p></div>' +
+(loja.google ? '<button class="prim" data-a="google"><span class="est">\u2605\u2605\u2605\u2605\u2605</span>' + L.google + '</button>' : '') + extrasHtml() + rodape(), false);
+}
+function ecraAviso(texto, comBotao) {
+mostrar('aviso', '<p class="aviso">' + texto + '</p>' + (comBotao ? '<button class="sec" data-a="recarregar">' + L.tentar + '</button>' : '') + rodape(), false);
+}
+function ondeEsta() {
+mostrar('onde', '<h2>' + L.onde + '</h2><p class="aviso" style="padding-top:20px">' + L.aCarregar + '</p>', false);
+buscar(API + '?lista=1', function (r) {
+if (!r || !r.ok) { ecraAviso(L.semNet, true); return; }
+var h = '<h2>' + L.onde + '</h2><p class="sub" style="margin:0 0 16px">' + L.ondeS + '</p><div class="lista">';
+r.lista.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURIComponent(c.slug) + '">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b></a>'; });
+mostrar('onde', h + '</div>' + rodape(), false);
+}, 2);
+}
+function irAoGoogle() {
+if (!loja || !linkOk(loja.google)) return;
+enviar({ google: true });
+setTimeout(function () { location.href = linkOk(loja.google); }, 250);
+}
+function clique(ev) {
+var a = ev.target.closest('a[data-k]');
+if (a) { enviar({ clique: a.dataset.k }); return; }
+var b = ev.target.closest('button');
+if (!b) return;
+if (b.dataset.cara) {
+estado.cara = Number(b.dataset.cara);
+b.classList.add('sel');
+enviar({});
+setTimeout(ecraDetalhes, 170);
+return;
+}
+var g = b.dataset.g, v = b.dataset.v;
+if (g === 'motivos') {
+var i = estado.motivos.indexOf(v);
+if (i >= 0) estado.motivos.splice(i, 1); else estado.motivos.push(v);
+b.classList.toggle('sel');
+enviar({});
+return;
+}
+if (g) {
+var novo = estado[g] === v ? '' : v;
+estado[g] = novo;
+var irmaos = b.parentNode.querySelectorAll('.chip');
+for (var j = 0; j < irmaos.length; j++) irmaos[j].classList.toggle('sel', irmaos[j].dataset.v === novo);
+if (g === 'primeira') {
+var o = document.getElementById('tapup-origem');
+if (o) o.classList.toggle('oculto', novo !== 'Sim');
+if (novo !== 'Sim') estado.origem = '';
+}
+enviar({});
+return;
+}
+var acao = b.dataset.a;
+if (acao === 'direto' || acao === 'google') irAoGoogle();
+if (acao === 'privado') ecraPrivado();
+if (acao === 'voltar') ecraDetalhes();
+if (acao === 'recarregar') location.reload();
+if (acao === 'copiar') {
+enviar({ clique: 'wifi' });
+var ok = function () { b.textContent = L.copiada; };
+if (navigator.clipboard) navigator.clipboard.writeText(loja.wifiSenha).then(ok, function () {}); else ok();
+}
+if (acao === 'enviar') {
+var caixa = document.getElementById('tapup-msg'), tel = document.getElementById('tapup-tel');
+var msg = ((caixa && caixa.value) || '').trim();
+if (!msg) { if (caixa) caixa.focus(); return; }
+enviar({ mensagem: msg.slice(0, 1000), contacto: ((tel && tel.value) || '').trim().slice(0, 80) });
+ecraFim();
+}
+}
+raiz.addEventListener('click', clique);
+if (!slug) { ondeEsta(); return; }
+loja = lerGuardado();
+aplicarCores(raiz);
+ecraCaras();
+buscar(API + '?cliente=' + encodeURIComponent(slug), function (r) {
+if (r && r.ok === false) { guardar(null); loja = null; ecraAviso(L.inativo, false); return; }
+if (!r || !r.cliente) { if (!loja) ecraAviso(L.semNet, true); return; }
+var mudou = JSON.stringify(r.cliente) !== JSON.stringify(loja);
+loja = r.cliente;
+guardar(loja);
+aplicarCores(raiz);
+if (mudou && ecraAtual === 'caras') ecraCaras();
+if (pendente) { pendente = false; ecraDetalhes(); }
+}, 2);
+})();
+</script>
+
+<!-- TapUp v5 PARTE C (painel do dono e demonstracoes; o estilo esta na Parte A). Carrd: Embed > Type: Code > Style: Hidden -->
+<script>
+(function tapupC() {
+var q = new URLSearchParams(location.search);
+var slug = (q.get('painel') || '').toLowerCase().replace(/[^a-z0-9-]/g, ''), chave = q.get('chave') || '';
+if (!slug) return;
+var raiz = document.getElementById('tapup');
+if (!raiz) { var n = (window.TAPUP_C = (window.TAPUP_C || 0) + 1); if (n < 100) setTimeout(tapupC, 50); return; }
+var API = 'https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQes-PIdpN5zrkeSUveg8k-VmRqoY5TtzbxpwBM/exec';
+var CC = ['', '#b24a32', '#e3b6a3', '#a7cbb4', '#2e7a52'], CN = ['', 'Mal', 'Mais ou menos', 'Bem', 'Muito bem'];
+raiz.style.maxWidth = '760px';
+raiz.innerHTML = '<p class="pn-p" style="text-align:center;padding:60px 0">A carregar\u2026</p>';
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function num(n) { return n == null ? '\u2014' : String(n).replace('.', ','); }
+function seta(x, y) { if (x == null || y == null || x === y) return ''; return x > y ? ' <span class="up">\u25b2 ' + (x - y) + '</span>' : ' <span class="dn">\u25bc ' + (y - x) + '</span>'; }
+function topo(o, k) { return Object.keys(o || {}).map(function (x) { return [x, o[x]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, k || 3); }
+function card(t, h) { return '<div class="pn-c"><h3>' + t + '</h3>' + h + '</div>'; }
+function tile(v, r) { return '<div class="pn-t"><b>' + v + '</b><span>' + r + '</span></div>'; }
+function barras(a, mx) {
+return a.map(function (x) {
+return '<div class="pn-l"><span class="nm"' + (x[3] ? ' style="font-weight:700"' : '') + '>' + esc(x[0]) + '</span><span class="tr"><i style="width:' +
+Math.round(100 * (x[1] || 0) / (mx || 1)) + '%' + (x[4] ? ';background:#cfc8bd' : '') + '"></i></span><span class="vl">' + x[2] + '</span></div>';
+}).join('');
+}
+function cores(cor) {
+var h = String(cor || '#2f6fdf').replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+var n = parseInt(h, 16); if (isNaN(n)) n = 0x2f6fdf;
+var c = [n >> 16 & 255, n >> 8 & 255, n & 255], f = 0, k = c;
+var lum = function (x) { var a = x.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; };
+while (1.05 / (lum(k) + 0.05) < 4.6 && f < 0.8) { f += 0.05; k = c.map(function (v) { return Math.round(v * (1 - f)); }); }
+raiz.style.setProperty('--cor-forte', '#' + k.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''));
+}
+function logo(c) {
+if (c.logo) return '<div class="logo" style="width:48px;height:48px;border:1.5px solid ' + esc(c.cor || '#e4dfd7') + '"><img src="' + esc(c.logo) + '" alt=""></div>';
+return '<div class="logo" style="width:48px;height:48px;background:' + esc(c.cor || '#1d1a16') + '">' + esc(String(c.nome || '?').charAt(0).toUpperCase()) + '</div>';
+}
+function zap(t) { t = String(t || '').replace(/\D/g, ''); if (t.length === 9) t = '351' + t; return t.length >= 11 ? t : ''; }
+function kpis(s, a) {
+a = a || {};
+return '<div class="pn-k">' + tile(s.respostas + seta(s.respostas, a.respostas), 'respostas') +
+tile((s.satisfeitos == null ? '\u2014' : s.satisfeitos + '%') + seta(s.satisfeitos, a.satisfeitos), 'sa\u00edram satisfeitos') +
+tile(s.google, 'foram ao Google') + tile(s.mensagens, 'mensagens privadas') + '</div>';
+}
+function caras(c) {
+var t = c[1] + c[2] + c[3] + c[4], b = '', l = '';
+if (!t) return '';
+for (var i = 1; i < 5; i++) {
+if (c[i]) b += '<i style="width:' + (100 * c[i] / t) + '%;background:' + CC[i] + '"></i>';
+l += '<span><i style="background:' + CC[i] + '"></i>' + CN[i] + ' \u00b7 ' + c[i] + '</span>';
+}
+return card('Como correu', '<div class="pn-bar">' + b + '</div><div class="pn-leg">' + l + '</div>');
+}
+function motivos(s) {
+var p = topo(s.pos), n = topo(s.neg), h = '';
+var mx = Math.max.apply(null, p.concat(n).map(function (x) { return x[1]; }).concat([1]));
+if (p.length) h += card('O que mais elogiam', barras(p.map(function (x) { return [x[0], x[1], x[1]]; }), mx));
+if (n.length) h += card('Do que se queixam', barras(n.map(function (x) { return [x[0], x[1], x[1]]; }), mx));
+return h ? '<div class="pn-two">' + h + '</div>' : '';
+}
+function equipa(e) {
+var a = Object.keys(e || {}).map(function (n) { return [n, e[n]]; }).sort(function (x, y) { return y[1].n - x[1].n; });
+if (!a.length) return '';
+return card('Equipa \u00b7 clientes satisfeitos', barras(a.map(function (x) { var p = Math.round(100 * x[1].ok / x[1].n); return [x[0] + ' (' + x[1].n + ')', p, p + '%']; }), 100));
+}
+function novos(s) {
+if (!s.novos) return '';
+var o = topo(s.origem, 5), t = 0;
+o.forEach(function (x) { t += x[1]; });
+return card(s.novos + ' clientes novos \u00b7 como chegaram', barras(o.map(function (x) { var p = Math.round(100 * x[1] / (t || 1)); return [x[0], p, p + '%']; }), 100));
+}
+function cliques(c) {
+var nm = { menu: 'Abriram o menu', instagram: 'Foram ao Instagram', botao: 'Carregaram no bot\u00e3o', destaque: 'Abriram a novidade', wifi: 'Copiaram o Wi-Fi' };
+var k = Object.keys(c || {});
+if (!k.length) return '';
+return card('Na sua p\u00e1gina', k.map(function (x) { return '<div class="pn-l"><span class="nm" style="width:auto;flex:1">' + (nm[x] || esc(x)) + '</span><span class="vl">' + c[x] + '</span></div>'; }).join(''));
+}
+function mesas(m) {
+var a = Object.keys(m || {}).map(function (k) { return [k, m[k]]; }).filter(function (x) { return x[1].respostas || x[1].google || x[1].menu; });
+if (!a.length) return '';
+a.sort(function (x, y) { return (parseInt(x[0], 10) || 0) - (parseInt(y[0], 10) || 0) || (x[0] > y[0] ? 1 : -1); });
+var mx = Math.max.apply(null, a.map(function (x) { return x[1].google; }).concat([1]));
+var top = a.slice().sort(function (x, y) { return y[1].google - x[1].google; })[0];
+return card('Por mesa \u00b7 avalia\u00e7\u00f5es no Google', barras(a.map(function (x) {
+var v = x[1], p = v.respostas ? Math.round(100 * v.ok / v.respostas) + '% satisf.' : '';
+return ['Mesa ' + x[0], v.google, v.google + ' Google' + (p ? ' \u00b7 ' + p : '')];
+}), mx) + (a.length > 1 && top[1].google ? '<p class="pn-s" style="margin-top:6px">A mesa ' + esc(top[0]) + ' \u00e9 a que mais avalia\u00e7\u00f5es traz.</p>' : ''));
+}
+function botoes(ct) {
+ct = String(ct || '');
+if (ct.indexOf('@') > 0) return '<a class="pn-a" href="mailto:' + esc(ct) + '">Responder por email</a>';
+var d = zap(ct);
+return d ? '<a class="pn-a" target="_blank" rel="noopener" href="https://wa.me/' + d + '">WhatsApp</a><a class="pn-a" href="tel:+' + d + '">Ligar</a>' : '';
+}
+function msgs(m) {
+if (!m || !m.length) return '';
+return card('Mensagens privadas', m.map(function (x) {
+return '<div class="pn-m"><small>' + esc(x.quando) + (x.mesa ? ' \u00b7 Mesa ' + esc(x.mesa) : '') + (x.cara ? ' \u00b7 ' + CN[x.cara] : '') + '</small><p>\u201c' + esc(x.texto) + '\u201d</p>' +
+(x.contacto ? '<small>Contacto: ' + esc(x.contacto) + '</small><br>' + botoes(x.contacto) : '') + '</div>';
+}).join(''));
+}
+function google(g) {
+if (!g || g.avaliacoes == null) return '';
+var d = g.avaliacoesInicio != null ? g.avaliacoes - g.avaliacoesInicio : null;
+return card('Google', '<div class="pn-k" style="margin:0">' + tile(num(g.nota) + ' \u2605', 'nota') +
+tile(g.avaliacoes + (d > 0 ? ' <span class="up">+' + d + '</span>' : ''), 'avalia\u00e7\u00f5es' + (g.avaliacoesInicio != null ? ' (eram ' + g.avaliacoesInicio + ')' : '')) + '</div>');
+}
+function painelCompleto(s, a) {
+return kpis(s, a) + caras(s.caras) + motivos(s) + mesas(s.mesas) + equipa(s.equipa) + novos(s) + msgs(s.msgs) + cliques(s.cliques);
+}
+function raiox(g, nome) {
+if (!g || g.avaliacoes == null) return '';
+var l = [[nome, g.avaliacoes, g.nota, 1]].concat((g.concorrentes || []).map(function (c) { return [c.nome, c.avaliacoes, c.nota, 0]; }));
+var mx = Math.max.apply(null, l.map(function (x) { return x[1] || 0; }).concat([1]));
+var h = barras(l.map(function (x) { return [x[0], x[1], (x[1] == null ? '?' : x[1]) + ' \u00b7 ' + num(x[2]) + '\u2605', x[3], !x[3]]; }), mx);
+var acima = l.slice(1).filter(function (x) { return x[1] > g.avaliacoes; }).sort(function (a, b) { return a[1] - b[1]; });
+var alvo = acima[0], lider = acima[acima.length - 1];
+if (alvo) {
+var dif = alvo[1] - g.avaliacoes;
+var nt = alvo[2] == null || g.nota == null ? '' : alvo[2] === g.nota ? ' e a mesma nota' : alvo[2] > g.nota ? ' e nota mais alta (' + num(alvo[2]) + ')' : ', mas nota mais baixa (' + num(alvo[2]) + ')';
+h += '<p class="pn-p"><b>' + esc(alvo[0]) + '</b> tem ' + (dif <= Math.max(50, g.avaliacoes * 0.1) ? 's\u00f3 ' : '') + '<b>mais ' + dif + ' avalia\u00e7\u00f5es</b>' + nt + '. \u00c9 o concorrente mais f\u00e1cil de passar.</p>';
+if (lider !== alvo) h += '<p class="pn-p"><b>' + esc(lider[0]) + '</b> lidera, com ' + lider[1] + ' avalia\u00e7\u00f5es.</p>';
+} else if (l.length > 1) h += '<p class="pn-p">Tem mais avalia\u00e7\u00f5es do que todos estes concorrentes. Agora \u00e9 manter o ritmo e a nota.</p>';
+var melhor = l.slice(1).filter(function (x) { return x[2] != null && g.nota != null && x[2] > g.nota; }).length;
+if (melhor) h += '<p class="pn-p">' + melhor + (melhor > 1 ? ' concorrentes t\u00eam' : ' concorrente tem') + ' melhor nota. Saber o que corre mal antes de chegar ao Google \u00e9 o que faz a nota subir.</p>';
+else if (g.nota != null && l.length > 1) h += '<p class="pn-p">A sua nota est\u00e1 entre as melhores da zona. O que falta \u00e9 volume de avalia\u00e7\u00f5es.</p>';
+return card('Raio-X do seu Google \u00b7 hoje', h + '<p class="pn-s" style="margin-top:10px">Segundo a pr\u00f3pria Google, o n\u00famero de avalia\u00e7\u00f5es e a nota contam para a posi\u00e7\u00e3o no Google Maps.</p>');
+}
+function demo(r) {
+var c = r.cliente, ex = r.exemplo, base = r.base || 'https://tapup.carrd.co/', m = (ex.msgs || [])[0] || {};
+var h = raiox(r.google, c.nome);
+h += card('A p\u00e1gina dos seus clientes', '<p class="pn-p" style="margin-top:0">\u00c9 o que veem ao encostar o telem\u00f3vel \u00e0 placa' + (Object.keys(ex.mesas || {}).length ? ', ao balc\u00e3o ou na mesa' : ' ao balc\u00e3o') + ': escolhem uma cara, e o bot\u00e3o do Google fica sempre \u00e0 m\u00e3o.' + ((c.carta || []).length ? ' E veem ' + (c.tipo === 'restaurante' || c.tipo === 'cafe' ? 'o seu menu e os pratos da casa' : 'os seus servi\u00e7os e pre\u00e7os') + ((c.carta || []).some(function (x) { return x.f; }) ? ', com fotos.' : '.') : '') + '</p>' +
+'<a class="pn-big" target="_blank" rel="noopener" href="' + esc(base) + '?l=' + encodeURIComponent(c.slug) + '">Experimentar a sua p\u00e1gina</a>');
+h += '<p class="pn-tt">Quando algu\u00e9m sai insatisfeito, sabe na hora</p><p class="pn-s">Recebe um email no telem\u00f3vel, com o motivo e, se o cliente quiser, o contacto para lhe responder.</p>';
+h += '<div class="pn-c"><span class="pn-pill" style="background:' + CC[1] + '">Mal</span><p class="pn-p">Motivo: ' + esc(Object.keys(ex.neg || {})[0] || 'Demora') + '</p>' +
+(m.mesa ? '<p class="pn-p" style="margin-top:2px"><b>Mesa ' + esc(m.mesa) + '</b> \u00b7 o cliente ainda est\u00e1 sentado</p>' : '') + '<div class="pn-q">\u201c' + esc(m.texto || '') + '\u201d</div><span class="pn-a">Responder no WhatsApp</span><span class="pn-a">Ligar</span></div>';
+h += '<p class="pn-tt">E todas as semanas, o seu painel</p><span class="pn-x">Exemplo com n\u00fameros fict\u00edcios</span>' + painelCompleto(ex, ex.anterior);
+var z = zap(r.contacto);
+h += '<div class="pn-c" style="border-color:var(--cor-forte);margin-top:18px"><h3>Para come\u00e7ar</h3><p style="font-size:28px;font-weight:800">' + esc(r.preco) + '</p>' +
+'<p class="pn-p" style="margin-top:2px">Pre\u00e7o de fundador, fixo durante 12 meses, s\u00f3 para os primeiros 20 neg\u00f3cios.</p>' +
+'<ul class="pn-ok"><li>1.\u00ba m\u00eas gr\u00e1tis</li><li>Sem fideliza\u00e7\u00e3o: cancela quando quiser</li><li>A placa fica sua, aconte\u00e7a o que acontecer</li><li>N\u00f3s instalamos tudo, n\u00e3o tem de fazer nada</li></ul>' +
+(z ? '<a class="pn-big" target="_blank" rel="noopener" href="https://wa.me/' + z + '?text=' + encodeURIComponent('Ol\u00e1 ' + r.vendedor + '! Quero come\u00e7ar com a TapUp (' + c.nome + ').') + '">Quero come\u00e7ar</a>' : '') + '</div>';
+return h;
+}
+fetch(API + '?painel=' + encodeURIComponent(slug) + '&chave=' + encodeURIComponent(chave), { credentials: 'omit' })
+.then(function (x) { return x.json(); })
+.then(function (r) {
+if (!r || !r.ok) { raiz.innerHTML = '<p class="pn-p" style="text-align:center;padding:60px 0">Este link n\u00e3o \u00e9 v\u00e1lido.</p>'; return; }
+var c = r.cliente, d = r.estado === 'demo';
+cores(c.cor);
+var h = '<div class="ecra"><div class="pn-h">' + logo(c) + '<b>' + esc(c.nome) + '</b></div><p class="pn-sub">' +
+(d ? 'Preparado para si por ' + esc(r.vendedor) + ' \u00b7 TapUp' : 'Painel TapUp \u00b7 \u00faltimos 30 dias') + '</p>';
+if (d) h += demo(r);
+else {
+var s = r.mes;
+if (!s.respostas && !s.google && !s.mensagens) h += card('Ainda sem respostas', '<p class="pn-p" style="margin-top:0">Quando os clientes come\u00e7arem a encostar o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
+h += painelCompleto(s, r.anterior) + google(r.google);
+}
+raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
+})
+.catch(function () { raiz.innerHTML = '<p class="pn-p" style="text-align:center;padding:60px 0">Sem liga\u00e7\u00e3o. Tente de novo daqui a pouco.</p>'; });
+})();
+</script>
+
+<!-- TapUp v6 PARTE D (menu, servicos e pratos da casa). Carrd: Embed > Type: Code > Style: Hidden -->
+<style>
+#tapup .tpd-tit{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 10px}
+#tapup .tpd-tit b{font-size:17px}
+#tapup .tpd-tit a{font-size:14px;font-weight:700;color:var(--cor-forte);text-decoration:none;cursor:pointer}
+#tapup .tpd-fila{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#tapup .tpd-fila::-webkit-scrollbar{display:none}
+#tapup .tpd-c{flex:none;display:block;width:148px;scroll-snap-align:start;border:1.5px solid var(--linha);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;color:var(--tinta);text-decoration:none}
+#tapup .tpd-c i{display:flex;align-items:center;justify-content:center;height:100px;background:var(--cor-clara) center/cover no-repeat;color:var(--cor-forte)}
+#tapup .tpd-c i svg{width:34px;height:34px;opacity:.75}
+#tapup .tpd-c span{display:block;padding:9px 10px 2px;font-size:14px;font-weight:700;line-height:1.25}
+#tapup .tpd-c small{display:block;padding:0 10px 10px;font-size:13px;color:var(--suave)}
+#tapup-d{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:2147483000 !important;background:#fff !important;overflow-y:auto !important;display:none !important;-webkit-overflow-scrolling:touch;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1a16;text-align:left;margin:0 !important}
+#tapup-d.on{display:block !important}
+#tapup-d .in{max-width:460px;margin:0 auto;padding:0 18px 40px}
+#tapup-d .hd{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 12px;border-bottom:1px solid #e4dfd7;z-index:2}
+#tapup-d .hd b{font-size:18px;line-height:1.25}
+#tapup-d .x{flex:none;border:1.5px solid #e4dfd7;background:#fff;border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1;cursor:pointer;color:#1d1a16;padding:0}
+#tapup-d .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+#tapup-d .tabs a{flex:none;border:1.5px solid #e4dfd7;border-radius:20px;padding:7px 13px;font-size:14px;font-weight:600;color:#1d1a16;text-decoration:none;cursor:pointer}
+#tapup-d h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--dcor);margin:26px 0 2px;font-weight:700}
+#tapup-d .it{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid #f0ece6}
+#tapup-d .it.alvo{background:var(--dclara);margin:0 -10px;padding:14px 10px;border-radius:12px}
+#tapup-d .it div{flex:1;min-width:0}
+#tapup-d .it b{display:block;font-size:16px;line-height:1.3}
+#tapup-d .it p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#6b645b}
+#tapup-d .it em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap;padding-top:1px}
+#tapup-d .it img{width:78px;height:78px;border-radius:12px;object-fit:cover;flex:none}
+#tapup-d .st{display:inline-block;font-size:11px;font-weight:700;color:var(--dcor);background:var(--dclara);border-radius:10px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+#tapup-d .vol{display:block;width:100%;margin-top:24px;background:var(--dcor);color:#fff;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
+#tapup-d .rod{margin:14px 0 0;font-size:12px;color:#8a837a;text-align:center}
+</style>
+<script>
+(function tapupD() {
+var q = new URLSearchParams(location.search);
+if (q.get('painel')) return;
+var pt = (q.get('lang') || navigator.language || 'pt').slice(0, 2).toLowerCase() === 'pt';
+var T = pt ? { menu: 'Ver o menu', servicos: 'Servi\u00e7os e pre\u00e7os', menuT: 'Menu', servicosT: 'Servi\u00e7os', pratos: 'Pratos da casa',
+favoritos: 'Os nossos favoritos', destaques: 'Destaques', verTudo: 'Ver tudo', casa: 'da casa', fechar: 'Fechar',
+voltar: 'Voltar', rod: 'Pre\u00e7os e disponibilidade podem variar. Pergunte-nos.' }
+: { menu: 'See the menu', servicos: 'Services & prices', menuT: 'Menu', servicosT: 'Services', pratos: 'House specials',
+favoritos: 'Our favourites', destaques: 'Highlights', verTudo: 'See all', casa: 'house special', fechar: 'Close',
+voltar: 'Back', rod: 'Prices and availability may vary. Just ask us.' };
+var IC_PRATO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5M5 4v5M4 9v11M20 4c-1.5 1-2 3-2 5h2v11"/></svg>';
+var IC_TESOURA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>';
+var ov = null, aberto = false, jaAbriu = false;
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function comida(t) { return t === 'restaurante' || t === 'cafe'; }
+function rotulos(l) {
+var t = l.tipo;
+return { botao: comida(t) ? T.menu : T.servicos, titulo: comida(t) ? T.menuT : T.servicosT,
+fila: t === 'restaurante' ? T.pratos : t === 'cafe' ? T.favoritos : T.destaques, ic: comida(t) ? IC_PRATO : IC_TESOURA };
+}
+function loja() { var l = window.TAPUP_LOJA; return l && l.carta && l.carta.length ? l : null; }
+function preco(p) { p = String(p == null ? '' : p).trim(); if (!p) return ''; return /^\d+([.,]\d{1,2})?$/.test(p) ? p.replace('.', ',') + ' \u20ac' : p; }
+function destaques(l) {
+var d = l.carta.filter(function (x) { return x.x; });
+if (!d.length) d = l.carta.filter(function (x) { return x.f; });
+return d.slice(0, 8);
+}
+function cores(el) {
+var r = document.getElementById('tapup'); if (!r) return;
+var cs = getComputedStyle(r);
+el.style.setProperty('--dcor', (cs.getPropertyValue('--cor-forte') || '').trim() || '#1d1a16');
+el.style.setProperty('--dclara', (cs.getPropertyValue('--cor-clara') || '').trim() || '#f6f3ee');
+}
+function abrir(alvo) {
+var l = loja(); if (!l) return;
+if (!ov) { ov = document.createElement('div'); ov.id = 'tapup-d'; document.body.appendChild(ov); ov.addEventListener('click', cliqueOv); }
+cores(ov);
+var r = rotulos(l), sec = [], por = {};
+l.carta.forEach(function (x, i) { var s = x.s || ''; if (!por.hasOwnProperty(s)) { por[s] = []; sec.push(s); } por[s].push([x, i]); });
+var h = '<div class="in"><div class="hd"><b>' + esc(l.nome) + ' \u00b7 ' + r.titulo + '</b><button class="x" data-x="1" aria-label="' + T.fechar + '">\u00d7</button></div>';
+if (sec.length > 1) h += '<div class="tabs">' + sec.map(function (s, k) { return s ? '<a data-ir="' + k + '">' + esc(s) + '</a>' : ''; }).join('') + '</div>';
+sec.forEach(function (s, k) {
+if (s) h += '<h3 id="tpd-s' + k + '">' + esc(s) + '</h3>';
+por[s].forEach(function (p) {
+var x = p[0];
+h += '<div class="it' + (alvo === p[1] ? ' alvo' : '') + '" id="tpd-i' + p[1] + '"><div><b>' + esc(x.n) + (x.x ? '<span class="st">\u2605 ' + T.casa + '</span>' : '') + '</b>' +
+(x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' + (preco(x.p) ? '<em>' + esc(preco(x.p)) + '</em>' : '') +
+(x.f ? '<img src="' + esc(x.f) + '" alt="" loading="lazy">' : '') + '</div>';
+});
+});
+h += '<button class="vol" data-x="1">' + T.voltar + '</button><p class="rod">' + T.rod + '</p></div>';
+ov.innerHTML = h;
+ov.classList.add('on');
+document.documentElement.style.overflow = 'hidden';
+if (!aberto) { aberto = true; try { history.pushState({ tpd: 1 }, ''); } catch (e) {} }
+var el = alvo == null ? null : document.getElementById('tpd-i' + alvo);
+if (el) setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 40); else ov.scrollTop = 0;
+}
+function fechar(viaHistoria) {
+if (!ov || !aberto) return;
+aberto = false; ov.classList.remove('on'); document.documentElement.style.overflow = '';
+if (!viaHistoria) { try { history.back(); } catch (e) {} }
+}
+window.addEventListener('popstate', function () { if (aberto) fechar(true); });
+function cliqueOv(e) {
+var t = e.target.closest('[data-x],[data-ir]'); if (!t) return;
+if (t.getAttribute('data-x')) { fechar(false); return; }
+var s = document.getElementById('tpd-s' + t.getAttribute('data-ir'));
+if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+document.addEventListener('click', function (e) {
+var a = e.target.closest && e.target.closest('#tapup a[data-k="menu"]');
+if (!a || !loja()) return;
+e.preventDefault();
+var i = a.getAttribute('data-tpd');
+abrir(i ? Number(i) : null);
+}, true);
+function decorar() {
+var raiz = document.getElementById('tapup'), l = loja();
+if (!raiz || !l) return;
+var r = rotulos(l);
+Array.prototype.forEach.call(raiz.querySelectorAll('a[data-k="menu"]:not([data-tpd-ok])'), function (a) {
+a.setAttribute('data-tpd-ok', '1'); a.removeAttribute('target');
+var svg = a.querySelector('svg'); a.innerHTML = (svg ? svg.outerHTML : '') + esc(r.botao);
+});
+var caras = raiz.querySelector('.caras');
+if (caras && !raiz.querySelector('.tpd-fila')) {
+var d = destaques(l);
+if (d.length) {
+var w = document.createElement('div');
+w.innerHTML = '<div class="tpd-tit"><b>' + r.fila + '</b><a data-k="menu" data-tpd-ok="1">' + T.verTudo + ' \u2192</a></div><div class="tpd-fila">' +
+d.map(function (x) {
+var i = l.carta.indexOf(x);
+return '<a class="tpd-c" data-k="menu" data-tpd-ok="1" data-tpd="' + i + '">' +
+(x.f ? '<i style="background-image:url(\'' + esc(x.f).replace(/'/g, '%27') + '\')"></i>' : '<i>' + r.ic + '</i>') +
+'<span>' + esc(x.n) + '</span>' + (preco(x.p) ? '<small>' + esc(preco(x.p)) + '</small>' : '<small>&nbsp;</small>') + '</a>';
+}).join('') + '</div>';
+var rod = raiz.querySelector('.rodape');
+if (rod) rod.parentNode.insertBefore(w, rod); else caras.parentNode.appendChild(w);
+}
+}
+if (!jaAbriu && q.get('ver') === 'carta') { jaAbriu = true; abrir(null); }
+}
+function ligar() {
+var raiz = document.getElementById('tapup');
+if (!raiz) { setTimeout(ligar, 150); return; }
+new MutationObserver(decorar).observe(raiz, { childList: true });
+decorar();
+}
+ligar();
+})();
+</script>
+
+</body>
+</html>
