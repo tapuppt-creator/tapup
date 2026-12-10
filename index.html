@@ -3,121 +3,305 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
+<title>TapUp · O balcão digital do seu negócio</title>
+<meta name="description" content="Uma placa no balcão que abre, no telemóvel do cliente, o menu, o Wi-Fi, o Instagram e as reservas do seu negócio. E diz-lhe como os clientes saíram.">
+<meta property="og:title" content="TapUp · O balcão digital do seu negócio">
+<meta property="og:description" content="Menu, Wi-Fi, reservas e a opinião dos clientes, num toque no balcão.">
+<meta property="og:image" content="logo.png">
 <meta name="theme-color" content="#ffffff">
-<title>TapUp</title>
 <link rel="icon" href="logo.png">
-<style>html,body{margin:0;padding:0;background:#fff}</style>
+<style>
+html,body{margin:0;padding:0;background:#fff}
+/* ===== página da TapUp (só aparece no endereço principal, sem ?l= nem ?painel=) ===== */
+#tl{--t:#1b1a18;--s:#5e5952;--l:#e7e5e1;--f:#f4f4f2;display:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--t);-webkit-font-smoothing:antialiased;line-height:1.5}
+#tl.on{display:block}
+#tl.on ~ #tapup{display:none !important}
+#tl *{box-sizing:border-box;margin:0;padding:0}
+#tl a{color:inherit}
+#tl .w{max-width:1080px;margin:0 auto;padding:0 22px}
+#tl header .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+#tl .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em}
+#tl .marca img{width:34px;height:34px;border-radius:9px;display:block}
+#tl .falar{font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#tl .hero{padding:28px 0 64px}
+#tl .hero .w{display:grid;gap:44px;align-items:center}
+#tl h1{font-size:clamp(38px,8vw,60px);line-height:1.02;letter-spacing:-.04em;font-weight:820;max-width:12ch}
+#tl .lead{font-size:18px;color:var(--s);max-width:34ch;margin-top:18px}
+#tl .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+#tl .b1{display:inline-flex;align-items:center;gap:9px;background:#000;color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 20px;border-radius:14px}
+#tl .b1 svg{width:19px;height:19px}
+#tl .b2{display:inline-flex;align-items:center;background:#fff;color:var(--t);text-decoration:none;font-weight:650;font-size:16px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--l)}
+/* a placa e o telemóvel: o momento que explica tudo */
+#tl .cena{position:relative;height:400px;max-width:420px;width:100%;margin:0 auto}
+#tl .placa{position:absolute;left:0;top:70px;width:158px;height:158px;border-radius:28px;background:#0e0e10;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+#tl .placa img{width:100%;height:100%;border-radius:28px;display:block}
+#tl .placa:after{content:"";position:absolute;right:-26px;bottom:-26px;width:64px;height:64px;border-radius:50%;border:2px solid rgba(0,0,0,.18);animation:tlOnda 2.4s ease-out infinite}
+@keyframes tlOnda{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+#tl .tele{position:absolute;right:0;top:0;width:190px;height:396px;border-radius:36px;background:#000;padding:8px;box-shadow:0 40px 80px rgba(0,0,0,.22)}
+#tl .tele img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block}
+@media (prefers-reduced-motion:reduce){#tl .placa:after{animation:none;opacity:0}}
+#tl section{padding:64px 0}
+#tl .cinza{background:var(--f)}
+#tl h2{font-size:clamp(28px,4.6vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:780;max-width:20ch}
+#tl .intro{font-size:17px;color:var(--s);margin-top:10px;max-width:46ch}
+#tl .grelha{display:grid;gap:14px;margin-top:30px}
+#tl .item{background:#fff;border:1px solid var(--l);border-radius:20px;padding:20px}
+#tl .cinza .item{border-color:#fff}
+#tl .item svg{width:26px;height:26px;display:block;margin-bottom:14px}
+#tl .item b{display:block;font-size:17px;letter-spacing:-.01em;margin-bottom:4px}
+#tl .item p{font-size:15px;color:var(--s)}
+#tl ol.passos{list-style:none;display:grid;gap:22px;margin-top:30px;counter-reset:p}
+#tl ol.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+#tl ol.passos li:before{content:counter(p);width:44px;height:44px;border-radius:50%;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+#tl ol.passos b{display:block;font-size:17px;margin-top:2px}
+#tl ol.passos p{font-size:15px;color:var(--s)}
+#tl .preco{display:grid;gap:24px;align-items:end;border-top:1px solid var(--l);padding-top:36px;margin-top:8px}
+#tl .valor{font-size:clamp(54px,11vw,84px);font-weight:820;letter-spacing:-.05em;line-height:.95}
+#tl .valor small{font-size:20px;letter-spacing:-.01em;font-weight:650;color:var(--s);margin-left:6px}
+#tl .condicoes{display:grid;gap:8px;font-size:16px}
+#tl .condicoes span{display:flex;gap:10px;align-items:baseline}
+#tl .condicoes span:before{content:"";flex:none;width:10px;height:6px;border-left:2px solid #000;border-bottom:2px solid #000;transform:translateY(-3px) rotate(-45deg)}
+#tl footer{border-top:1px solid var(--l);padding:28px 0 40px;font-size:14px;color:var(--s)}
+#tl footer .w{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+#tl footer nav{display:flex;flex-wrap:wrap;gap:10px 18px}
+#tl footer a{text-underline-offset:3px}
+@media (min-width:760px){
+  #tl .cena{height:440px}
+  #tl .placa{width:210px;height:210px;top:40px;border-radius:34px}
+  #tl .placa img{border-radius:34px}
+  #tl .tele{width:212px;height:436px;border-radius:38px;padding:9px}
+  #tl .hero{padding:44px 0 84px}
+  #tl .hero .w{grid-template-columns:1.05fr .95fr}
+  #tl .grelha{grid-template-columns:repeat(2,1fr)}
+  #tl .preco{grid-template-columns:auto 1fr;gap:40px}
+  #tl section{padding:84px 0}
+}
+@media (min-width:1000px){#tl .grelha.q{grid-template-columns:repeat(4,1fr)}}
+</style>
 </head>
 <body>
-<!-- ===================== TapUp v5 · PARTE A (estilo e textos) ===================== -->
+<main id="tl">
+  <header><div class="w">
+    <a class="marca" href="./"><img src="logo.png" alt="">TapUp</a>
+    <a class="falar" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20saber%20mais%20sobre%20a%20TapUp." target="_blank" rel="noopener">Falar connosco</a>
+  </div></header>
+
+  <div class="hero"><div class="w">
+    <div>
+      <h1>O balcão digital do seu negócio.</h1>
+      <p class="lead">Uma placa no balcão abre, no telemóvel do cliente, o seu menu, o Wi-Fi, o Instagram e as reservas. E diz-lhe, todos os dias, como os clientes saíram.</p>
+      <div class="ctas">
+        <a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20saber%20mais%20sobre%20a%20TapUp." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>Falar com o Mateus</a>
+        <a class="b2" href="?l=cafe-demo">Ver um exemplo</a>
+      </div>
+    </div>
+    <div class="cena" aria-hidden="true">
+      <div class="placa"><img src="logo.png" alt=""></div>
+      <div class="tele"><img src="exemplo.jpg" alt="Página de exemplo de um café, aberta num telemóvel"></div>
+    </div>
+  </div></div>
+
+  <section class="cinza"><div class="w">
+    <h2>O que o seu cliente encontra.</h2>
+    <p class="intro">Encosta o telemóvel à placa ou lê o QR. Não precisa de conta nem de aplicação.</p>
+    <div class="grelha q">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h5"/></svg><b>O menu e os pratos da casa</b><p>Com preços e fotos, sempre atualizado. Num barbeiro, os serviços e preços.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor"/></svg><b>O Wi-Fi, sem perguntar</b><p>A rede e a senha à mão, com um botão para copiar.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 3.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><b>Reservar, marcar, seguir</b><p>Um toque para reservar mesa, marcar o próximo corte ou seguir no Instagram.</p></div>
+      <div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="17"/><circle cx="14.6" cy="16.4" r="1.3" fill="currentColor"/><circle cx="25.4" cy="16.4" r="1.3" fill="currentColor"/><path d="M13.5 24.2 Q20 29.6 26.5 24.2"/></svg><b>Dizer como correu</b><p>Em dois segundos. E, a quem quiser, um toque para avaliar no Google.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <h2>O que o dono recebe.</h2>
+    <p class="intro">Sem instalar nada e sem mudar a maneira de trabalhar.</p>
+    <div class="grelha">
+      <div class="item"><b>Um aviso quando alguém sai insatisfeito</b><p>Por email, com o motivo e, se o cliente quiser, o contacto para lhe responder.</p></div>
+      <div class="item"><b>Um resumo todas as segundas-feiras</b><p>Quantos clientes responderam, o que mais elogiam e do que se queixam.</p></div>
+      <div class="item"><b>Mais clientes novos pelo Google</b><p>Mais avaliações e melhor nota ajudam a aparecer primeiro a quem procura na zona.</p></div>
+      <div class="item"><b>O seu negócio ao lado dos vizinhos</b><p>Todos os meses, a sua nota e as suas avaliações comparadas com as da concorrência.</p></div>
+    </div>
+  </div></section>
+
+  <section class="cinza"><div class="w">
+    <h2>Como começa.</h2>
+    <ol class="passos">
+      <li><div><b>Montamos a sua página e instalamos a placa</b><p>Leva 10 minutos. Trazemos tudo; só precisamos do seu menu ou da lista de serviços.</p></div></li>
+      <li><div><b>Os clientes encostam o telemóvel</b><p>Funciona em iPhone e Android, e quem não tem NFC lê o QR.</p></div></li>
+      <li><div><b>Recebe os avisos e o resumo</b><p>Mudanças no menu ou nos preços? Manda-nos uma mensagem e nós tratamos.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section><div class="w">
+    <h2>Preço de fundador.</h2>
+    <div class="preco">
+      <div class="valor">9,90 €<small>por mês</small></div>
+      <div class="condicoes">
+        <span>Só para os primeiros 20 negócios, fixo durante 12 meses</span>
+        <span>O primeiro mês é grátis</span>
+        <span>Sem fidelização</span>
+        <span>Instalação e atualizações incluídas</span>
+      </div>
+    </div>
+    <div class="ctas"><a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20experimentar%20a%20TapUp." target="_blank" rel="noopener">Quero experimentar</a></div>
+  </div></section>
+
+  <footer><div class="w">
+    <span>TapUp, Matosinhos</span>
+    <nav><a href="mailto:tapup.pt@gmail.com">tapup.pt@gmail.com</a><a href="privacidade.html">Privacidade</a><a href="?lista=1">Está num cliente TapUp?</a></nav>
+  </div></footer>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (!q.get('l') && !q.get('painel') && !q.get('lista')) document.getElementById('tl').className = 'on';
+  else { var t = document.getElementById('tl'); t.parentNode.removeChild(t); }
+})();
+</script>
+<!-- ===================== TapUp v7 · PARTE A (estilo e textos) ===================== -->
 <!-- Carrd: Embed > Type: Code > Style: Inline. A Parte B vai noutro Embed. -->
 <div id="tapup"></div>
 <style>
-#tapup{--tinta:#1d1a16;--suave:#6b645b;--linha:#e4dfd7;--cor:#2f6fdf;--cor-forte:#2f6fdf;--cor-clara:#eef4ff;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);max-width:460px;margin:0 auto;padding:18px 18px 28px;text-align:left;-webkit-tap-highlight-color:transparent;background:#fff}
+/* ===== TapUp · página do cliente: "letreiro" da marca no topo, tudo o resto calmo ===== */
+#tapup{--tinta:#1b1a18;--suave:#5e5952;--fraco:#8a857e;--linha:#e7e5e1;--fundo:#f4f4f2;--ouro:#f4b400;--cor:#2f6fdf;--cor-forte:#2f6fdf;--cor-clara:#eef4ff;--sobre:#fff;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);max-width:460px;margin:0 auto;padding:18px 18px 28px;text-align:left;-webkit-tap-highlight-color:transparent;background:#fff;-webkit-font-smoothing:antialiased;line-height:1.4}
 #tapup *{box-sizing:border-box;margin:0;padding:0}
-#tapup .ecra{animation:tpEntrar .22s ease-out both}
-@keyframes tpEntrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#tapup button,#tapup a{font-family:inherit}
+#tapup :focus-visible{outline:2px solid var(--cor-forte);outline-offset:2px}
+#tapup .ecra{animation:tpEntrar .2s ease-out both}
+@keyframes tpEntrar{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#tapup .ecra,#tapup .esq{animation:none !important}}
+/* letreiro (primeiro ecrã) */
+#tapup .band{position:relative;margin:-18px -18px 26px;padding:22px 18px 18px;background:var(--cor-forte) center/cover no-repeat;color:var(--sobre);border-radius:0 0 26px 26px;overflow:hidden}
+#tapup .band.foto{padding-top:120px}
+#tapup .band.foto:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.28) 55%,rgba(0,0,0,.05) 100%)}
+#tapup .band > *{position:relative}
+#tapup .band-in{display:flex;align-items:center;gap:14px}
+#tapup .band .logo{width:58px;height:58px;font-size:25px;background:#fff !important;color:var(--cor-forte);box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+#tapup .band .nome{display:block;font-size:24px !important;font-weight:800 !important;line-height:1.12;letter-spacing:-.02em;color:inherit}
+#tapup .band .slogan{font-size:14px;line-height:1.35;opacity:.86;margin-top:4px}
+#tapup .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#tapup .acao{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:inherit !important;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;line-height:1}
+#tapup .acao svg{width:17px;height:17px;flex:none}
+#tapup .acao:active{background:rgba(255,255,255,.28)}
+#tapup .band.esq-band{background:#ecebe8;min-height:118px}
+/* topo pequeno (ecrãs seguintes) */
 #tapup .topo{display:flex;align-items:center;gap:10px;margin-bottom:22px}
-#tapup .logo{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;overflow:hidden;flex:none;background:#fff}
+#tapup .topo b{font-size:16px !important;font-weight:700 !important}
+#tapup .logo{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px;overflow:hidden;flex:none;background:#fff}
 #tapup .logo img{width:100%;height:100%;object-fit:contain;padding:3px}
-#tapup .topo b{font-size:17px !important;font-weight:700 !important}
-#tapup .capa{position:relative;margin:-18px -18px 40px;height:180px;border-radius:0 0 22px 22px;background:#efebe5 center/cover no-repeat}
-#tapup .capa .logo{position:absolute;left:18px;bottom:-30px;width:64px;height:64px;border:3px solid #fff !important;box-shadow:0 2px 10px rgba(0,0,0,.14)}
-#tapup .capa .logo img{padding:5px}
-#tapup .nomeCapa{display:block;font-size:19px !important;font-weight:700 !important;margin:-30px 0 20px 92px;min-height:26px;line-height:1.25}
-#tapup .esq{background:linear-gradient(90deg,#efebe5,#f8f5f1,#efebe5) !important;background-size:200% 100% !important;animation:tpBrilho 1.2s linear infinite;border-radius:8px}
+#tapup .esq{background:linear-gradient(90deg,#ecebe8,#f6f5f3,#ecebe8) !important;background-size:200% 100% !important;animation:tpBrilho 1.2s linear infinite;border-radius:8px}
 @keyframes tpBrilho{to{background-position:-200% 0}}
-#tapup h2{font-size:26px !important;font-weight:700 !important;line-height:1.2 !important;letter-spacing:-.01em !important;margin-bottom:18px}
+/* pergunta e caras */
+#tapup h2{font-size:25px !important;font-weight:750 !important;line-height:1.18 !important;letter-spacing:-.02em !important;margin-bottom:16px}
 #tapup .caras{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#tapup .cara{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--linha);border-radius:18px;padding:14px 2px 10px;background:#fff;cursor:pointer;font-family:inherit;color:var(--tinta);transition:transform .15s ease,border-color .15s ease,background .15s ease}
-#tapup .cara svg{width:48px;height:48px;display:block}
-#tapup .cara span{display:block;font-size:13px;line-height:1.2;color:var(--suave);margin-top:7px;text-align:center}
-#tapup .cara.sel{border-color:var(--cor-forte);background:var(--cor-clara);transform:scale(1.05)}
-#tapup .link{display:block;margin:18px 0 0;background:none;border:0;color:var(--suave);font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
-#tapup .nota{font-size:12px;color:#8a837a;margin-top:10px}
-#tapup .lbl{font-size:15px;font-weight:600;margin:20px 0 10px}
-#tapup .lbl i{font-style:normal;font-weight:400;color:#8a837a;font-size:13px}
+#tapup .cara{display:flex;flex-direction:column;align-items:center;border:1.5px solid var(--linha);border-radius:16px;padding:14px 2px 11px;background:#fff;cursor:pointer;color:#3a3631;transition:border-color .15s ease,background .15s ease,color .15s ease,transform .1s ease}
+#tapup .cara:active{transform:scale(.97)}
+#tapup .cara svg{width:44px;height:44px;display:block}
+#tapup .cara span{display:block;font-size:13px;line-height:1.2;color:var(--suave);margin-top:8px;text-align:center}
+#tapup .cara.sel{border-color:var(--cor-forte);background:var(--cor-clara);color:var(--cor-forte)}
+#tapup .cara.sel span{color:var(--cor-forte);font-weight:600}
+#tapup .gbtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;padding:14px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);font-size:15px;font-weight:650;cursor:pointer}
+#tapup .gbtn .est{margin:0}
+#tapup .nota{font-size:13px;color:var(--fraco);margin-top:10px;text-align:center}
+/* detalhes */
+#tapup .lbl{font-size:15px;font-weight:650;margin:22px 0 10px}
+#tapup .lbl i{font-style:normal;font-weight:400;color:var(--fraco);font-size:13px}
 #tapup .chips{display:flex;gap:8px;flex-wrap:wrap}
-#tapup .chip{border:1.5px solid var(--linha);border-radius:22px;padding:9px 15px;font-size:15px;background:#fff;cursor:pointer;font-family:inherit;color:var(--tinta);transition:background .12s ease,border-color .12s ease}
-#tapup .chip.sel{border-color:var(--cor-forte);background:var(--cor-clara);font-weight:600}
-#tapup .menuBtn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:0 0 22px;padding:14px;border-radius:14px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);font-weight:700;font-size:16px;text-decoration:none}
-#tapup .menuBtn svg{width:20px;height:20px;flex:none}
+#tapup .chip{border:1.5px solid var(--linha);border-radius:999px;padding:9px 15px;font-size:15px;background:#fff;cursor:pointer;color:var(--tinta);transition:background .12s ease,border-color .12s ease}
+#tapup .chip.sel{border-color:var(--cor-forte);background:var(--cor-clara);color:var(--cor-forte);font-weight:600}
 #tapup .oculto{display:none !important}
-#tapup .prim{display:block;width:100%;margin-top:22px;background:var(--cor-forte);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
-#tapup .sec{display:block;width:100%;margin-top:10px;background:#fff;color:var(--tinta);border:1.5px solid var(--linha);border-radius:14px;padding:14px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
-#tapup .est{color:#FFC83D;letter-spacing:1px;margin-right:6px}
-#tapup .destaque{margin-top:24px;border-radius:16px;padding:16px;background:var(--cor-clara)}
-#tapup .destaque small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cor-forte);margin-bottom:6px}
+#tapup .prim{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:22px;background:var(--cor-forte);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16px;cursor:pointer}
+#tapup .sec{display:block;width:100%;margin-top:10px;background:#fff;color:var(--tinta);border:1.5px solid var(--linha);border-radius:14px;padding:14px;font-weight:600;font-size:15px;cursor:pointer}
+#tapup .est{color:var(--ouro);letter-spacing:1px;font-size:13px}
+/* novidade, atalhos, wi-fi */
+#tapup .destaque{margin-top:26px;border-radius:18px;padding:16px 16px 15px;background:var(--cor-clara)}
+#tapup .destaque small{display:block;font-size:13px;font-weight:650;color:var(--cor-forte);margin-bottom:4px}
 #tapup .destaque b{display:block;font-size:17px;line-height:1.3;margin-bottom:4px}
-#tapup .destaque p{font-size:14px;color:#4a443d;line-height:1.45}
-#tapup .destaque a{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:var(--cor-forte);text-decoration:none}
-#tapup .atalhos{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-#tapup .atalho{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--linha);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--tinta);text-decoration:none;background:#fff}
+#tapup .destaque p{font-size:14.5px;color:#46423c;line-height:1.45}
+#tapup .destaque a{display:inline-block;margin-top:10px;font-weight:650;font-size:14px;color:var(--cor-forte);text-decoration:underline;text-underline-offset:3px}
+#tapup .atalhos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#tapup .atalho{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--linha);border-radius:14px;padding:12px 10px;font-size:14px;font-weight:600;color:var(--tinta);text-decoration:none;background:#fff;text-align:center;line-height:1.2}
 #tapup .atalho svg{width:18px;height:18px;flex:none}
-#tapup .wifi{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:#f6f3ee;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--tinta)}
+#tapup .atalho:only-child,#tapup .atalho:last-child:nth-child(odd){grid-column:1/-1}
+#tapup .wifi{display:flex;align-items:center;gap:12px;margin-top:14px;background:var(--fundo);border-radius:16px;padding:13px 14px;font-size:14px;color:var(--tinta);transition:box-shadow .3s ease}
+#tapup .wifi > svg{width:22px;height:22px;flex:none;color:var(--cor-forte)}
+#tapup .wifi div{flex:1;min-width:0}
 #tapup .wifi span{color:var(--suave);font-size:13px}
-#tapup .wifi button{border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;color:var(--tinta);flex:none}
-#tapup .ok{width:64px;height:64px;border-radius:50%;background:var(--cor-clara);color:var(--cor-forte);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;margin:8px auto 14px}
+#tapup .wifi button{border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--tinta);flex:none}
+#tapup .wifi.pisca{box-shadow:0 0 0 3px var(--cor-forte)}
+/* fim, listas, avisos */
+#tapup .ok{width:64px;height:64px;border-radius:50%;background:var(--cor-clara);color:var(--cor-forte);display:flex;align-items:center;justify-content:center;margin:8px auto 14px}
+#tapup .ok svg{width:30px;height:30px}
 #tapup .centro{text-align:center}
 #tapup .sub{font-size:15px;color:var(--suave);line-height:1.45;margin:-6px 0 4px}
 #tapup .lista{display:grid;gap:10px}
 #tapup .loja{display:flex;align-items:center;gap:12px;border:1.5px solid var(--linha);border-radius:14px;padding:12px;text-decoration:none;color:var(--tinta);background:#fff}
 #tapup .aviso{text-align:center;padding:70px 10px 20px;color:var(--suave);font-size:15px;line-height:1.5}
-#tapup .rodape{text-align:center;font-size:12px;color:#9a938a;margin-top:28px}
-#tapup .rodape a{color:#9a938a;text-decoration:underline}
-#tapup-barra{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:2147483000 !important;background:rgba(255,255,255,.97) !important;border-top:1px solid #ece7e0 !important;padding:12px 16px calc(12px + env(safe-area-inset-bottom)) !important;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;box-shadow:0 -6px 18px rgba(0,0,0,.05) !important}
-#tapup-barra .in{max-width:460px;margin:0 auto;display:grid;gap:8px}
-#tapup-barra button{display:block !important;width:100% !important;border-radius:14px !important;padding:15px !important;font-weight:700 !important;font-size:16px !important;cursor:pointer !important;font-family:inherit !important;margin:0 !important;line-height:1.2 !important}
+#tapup .rodape{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--fraco);margin-top:30px}
+#tapup .rodape a{color:var(--fraco);text-decoration:underline;text-underline-offset:2px}
+/* barra de baixo */
+#tapup-barra{position:fixed !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:2147483000 !important;background:rgba(255,255,255,.92) !important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid #ecebe8 !important;box-shadow:0 -10px 30px rgba(27,26,24,.06) !important;padding:12px 16px calc(12px + env(safe-area-inset-bottom)) !important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif !important;display:none}
+#tapup-barra .in{max-width:460px;margin:0 auto;display:grid;gap:6px}
+#tapup-barra button{display:flex !important;align-items:center !important;justify-content:center !important;gap:9px !important;width:100% !important;border-radius:14px !important;padding:15px !important;font-weight:700 !important;font-size:16px !important;cursor:pointer !important;font-family:inherit !important;margin:0 !important;line-height:1.2 !important}
 #tapup-barra .bg{background:var(--cor-forte) !important;color:#fff !important;border:0 !important}
-#tapup-barra .bs{background:#fff !important;color:#1d1a16 !important;border:1.5px solid #e4dfd7 !important;font-weight:600 !important;font-size:15px !important;padding:12px !important}
-#tapup-barra .est{color:#FFC83D;letter-spacing:1px;margin-right:6px}
-/* painel do dono e demonstracoes (Parte C) */
-#tapup .pn-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}
-#tapup .pn-h b{font-size:21px}
-#tapup .pn-sub{color:#6b645b;font-size:14px;margin:0 0 18px}
-#tapup .pn-c{background:#fff;border:1.5px solid #ece7e0;border-radius:16px;padding:16px;margin-bottom:12px}
-#tapup .pn-c h3{font-size:12px;font-weight:700;color:#6b645b;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-#tapup .pn-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-#tapup .pn-t{background:#f6f3ee;border-radius:14px;padding:14px}
-#tapup .pn-t b{display:block;font-size:27px;line-height:1.15}
-#tapup .pn-t span{font-size:13px;color:#6b645b}
-#tapup .up{color:#2e7a52;font-size:13px;font-weight:700}
-#tapup .dn{color:#b24a32;font-size:13px;font-weight:700}
-#tapup .pn-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:4px 0 10px}
+#tapup-barra .bs{background:transparent !important;color:#1b1a18 !important;border:0 !important;font-weight:600 !important;font-size:15px !important;padding:10px !important;text-decoration:underline !important;text-underline-offset:3px !important}
+#tapup-barra .est{color:#f4b400;letter-spacing:1px;font-size:13px}
+/* ===== painel do dono e demonstrações (Parte C) ===== */
+#tapup .pn-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#tapup .pn-h .logo{width:46px;height:46px;font-size:20px}
+#tapup .pn-h b{font-size:22px;letter-spacing:-.02em;line-height:1.15}
+#tapup .pn-sub{color:var(--suave);font-size:14px;margin:0 0 22px}
+#tapup .pn-c{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:18px;margin-bottom:14px}
+#tapup .pn-c h3{font-size:16px;font-weight:700;color:var(--tinta);letter-spacing:-.005em;margin-bottom:12px;line-height:1.3}
+#tapup .pn-k{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-bottom:14px;background:var(--linha);border:1px solid var(--linha);border-radius:18px;overflow:hidden}
+#tapup .pn-t{background:#fff;padding:16px}
+#tapup .pn-t b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+#tapup .pn-t span{font-size:13px;color:var(--suave)}
+#tapup .up{color:#2e7d4f;font-size:13px;font-weight:700}
+#tapup .dn{color:#b3412e;font-size:13px;font-weight:700}
+#tapup .pn-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:4px 0 12px}
 #tapup .pn-bar i{display:block;height:100%}
-#tapup .pn-leg{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px;color:#4a443d}
+#tapup .pn-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px;color:#46423c}
 #tapup .pn-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-#tapup .pn-l{display:flex;align-items:center;gap:8px;font-size:14px;margin:7px 0}
+#tapup .pn-l{display:flex;align-items:center;gap:10px;font-size:14px;margin:8px 0}
 #tapup .pn-l .nm{width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tapup .pn-l .tr{flex:1;height:10px;background:#efebe5;border-radius:5px;overflow:hidden}
-#tapup .pn-l .tr i{display:block;height:100%;border-radius:5px;background:var(--cor-forte)}
-#tapup .pn-l .vl{min-width:44px;text-align:right;font-weight:600;white-space:nowrap}
-#tapup .pn-m{border-top:1px solid #f0ece6;padding:10px 0}
+#tapup .pn-l .tr{flex:1;height:8px;background:#efeeeb;border-radius:4px;overflow:hidden}
+#tapup .pn-l .tr i{display:block;height:100%;border-radius:4px;background:var(--cor-forte)}
+#tapup .pn-l .vl{min-width:44px;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tapup .pn-m{border-top:1px solid #efeeeb;padding:12px 0}
 #tapup .pn-m p{font-size:15px;line-height:1.45;margin:4px 0}
-#tapup .pn-m small,#tapup .pn-s{color:#8a837a;font-size:12px}
-#tapup .pn-a{display:inline-block;margin:8px 8px 0 0;padding:9px 13px;border-radius:10px;background:#1d1a16;color:#fff !important;text-decoration:none;font-size:13px;font-weight:700}
-#tapup .pn-x{font-size:12px;font-weight:700;color:#7a5200;background:#fff1cc;border-radius:8px;padding:6px 10px;display:inline-block;margin:6px 0 10px}
-#tapup .pn-big{display:block;text-align:center;padding:16px;border-radius:14px;background:var(--cor-forte);color:#fff !important;text-decoration:none;font-weight:700;font-size:16px;margin-top:12px}
-#tapup .pn-p{font-size:15px;line-height:1.45;margin-top:10px;color:#4a443d}
-#tapup .pn-ok{margin:8px 0 0;padding:0;list-style:none}
-#tapup .pn-ok li{margin:8px 0;font-size:15px}
-#tapup .pn-ok li:before{content:"\2713";color:var(--cor-forte);font-weight:700;margin-right:8px}
+#tapup .pn-m small,#tapup .pn-s{color:var(--fraco);font-size:12.5px;line-height:1.45}
+#tapup .pn-a{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;border-radius:10px;background:var(--tinta);color:#fff !important;text-decoration:none;font-size:13px;font-weight:700}
+#tapup .pn-x{font-size:12.5px;font-weight:650;color:#6b4e00;background:#fff3cf;border-radius:8px;padding:6px 10px;display:inline-block;margin:6px 0 12px}
+#tapup .pn-big{display:block;text-align:center;padding:16px;border-radius:14px;background:var(--cor-forte);color:#fff !important;text-decoration:none;font-weight:700;font-size:16px;margin-top:14px}
+#tapup .pn-p{font-size:15px;line-height:1.5;margin-top:10px;color:#46423c}
+#tapup .pn-ok{margin:10px 0 0;padding:0;list-style:none}
+#tapup .pn-ok li{margin:9px 0;font-size:15px;padding-left:24px;position:relative}
+#tapup .pn-ok li:before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border-left:2px solid var(--cor-forte);border-bottom:2px solid var(--cor-forte);transform:rotate(-45deg)}
 #tapup .pn-two{display:grid;grid-template-columns:1fr;gap:0 12px}
-#tapup .pn-pill{display:inline-block;padding:5px 11px;border-radius:20px;color:#fff;font-weight:700;font-size:13px}
-#tapup .pn-q{margin:10px 0;padding:12px 14px;border-left:4px solid #b24a32;background:#f6f3ee;border-radius:6px;font-size:15px;line-height:1.45}
-#tapup .pn-tt{font-size:19px;font-weight:700;margin:22px 0 4px}
+#tapup .pn-pill{display:inline-block;padding:5px 11px;border-radius:999px;color:#fff;font-weight:700;font-size:13px}
+#tapup .pn-q{margin:10px 0;padding:12px 14px;border-left:3px solid #b3412e;background:var(--fundo);border-radius:4px 12px 12px 4px;font-size:15px;line-height:1.45}
+#tapup .pn-tt{font-size:20px;font-weight:750;letter-spacing:-.015em;margin:28px 0 4px}
 @media(min-width:640px){#tapup .pn-two{grid-template-columns:1fr 1fr}#tapup .pn-k{grid-template-columns:repeat(4,1fr)}}
 </style>
 <script>
 (function () {
+  var IC = {
+    wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor"/></svg>',
+    tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 3.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg>',
+    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  window.TAPUP_IC = IC;
   var IC_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h5"/></svg>';
   window.TAPUP_TX = {
     pt: {
       como: 'Como correu hoje?', como_academia: 'Como está a correr na academia?', caras: ['Mal', 'Mais ou menos', 'Bem', 'Muito bem'],
-      soGoogle: 'Só quero avaliar no Google →', nota: 'Um toque · sem conta, sem app',
-      t_pos: 'Que bom! 😊', t_neu: 'Obrigado pela sinceridade', t_neg: 'Lamentamos muito 😔',
-      s_pos: 'O que gostou mais?', s_neu: 'O que podíamos melhorar?', s_neg: 'O que correu mal?', multi: '· pode escolher vários',
+      soGoogle: 'Avaliar no Google', nota: 'Um toque, sem conta nem app.',
+      t_pos: 'Ainda bem!', t_neu: 'Obrigado pela sinceridade', t_neg: 'Lamentamos muito',
+      s_pos: 'O que gostou mais?', s_neu: 'O que podíamos melhorar?', s_neg: 'O que correu mal?', multi: '(pode escolher vários)',
       equipa: 'Quem o atendeu?', naoSei: 'Não sei', primeira: 'É a primeira vez cá?', sim: 'Sim', nao: 'Não',
       origem: 'Como nos conheceu?', origens: ['Google', 'Instagram', 'Passei à porta', 'Um amigo', 'Outro'],
       google: 'Avaliar no Google', dono: 'ao responsável',
@@ -131,13 +315,13 @@
       onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.',
       destaque: 'Novidade', saberMais: 'Saber mais', aCarregar: 'Só um segundo…',
       semNet: 'Não foi possível abrir a página.', tentar: 'Tentar de novo', inativo: 'Esta página não está disponível.',
-      menu: IC_MENU + 'Ver o menu'
+      menu: IC_MENU + 'Ver o menu', wifi: 'Wi-Fi', feito: 'Feito com TapUp'
     },
     en: {
       como: 'How was your visit today?', como_academia: 'How is it going at the academy?', caras: ['Bad', 'Okay', 'Good', 'Great'],
-      soGoogle: 'Just leave a Google review →', nota: 'One tap · no account, no app',
-      t_pos: 'Glad to hear! 😊', t_neu: 'Thanks for your honesty', t_neg: 'We\'re so sorry 😔',
-      s_pos: 'What did you like most?', s_neu: 'What could we do better?', s_neg: 'What went wrong?', multi: '· choose any',
+      soGoogle: 'Review us on Google', nota: 'One tap, no account or app.',
+      t_pos: 'Glad to hear!', t_neu: 'Thanks for your honesty', t_neg: 'We\'re so sorry',
+      s_pos: 'What did you like most?', s_neu: 'What could we do better?', s_neg: 'What went wrong?', multi: '(choose any)',
       equipa: 'Who served you?', naoSei: 'Not sure', primeira: 'First time here?', sim: 'Yes', nao: 'No',
       origem: 'How did you find us?', origens: ['Google', 'Instagram', 'Walking by', 'A friend', 'Other'],
       google: 'Review us on Google', dono: 'the manager',
@@ -151,7 +335,7 @@
       onde: 'Where are you?', ondeS: 'Tap the place you are at.',
       destaque: 'What\'s new', saberMais: 'Find out more', aCarregar: 'One second…',
       semNet: 'The page could not be opened.', tentar: 'Try again', inativo: 'This page is not available.',
-      menu: IC_MENU + 'See the menu'
+      menu: IC_MENU + 'See the menu', wifi: 'Wi-Fi', feito: 'Made with TapUp'
     }
   };
   // motivos: o texto guardado é sempre o português (para o relatório); o que aparece depende da língua
@@ -174,12 +358,12 @@
 })();
 </script>
 
-<!-- TapUp v6 PARTE B (codigo). Carrd: Embed > Code > Style: Hidden -->
+<!-- TapUp v7 PARTE B (codigo). Carrd: Embed > Code > Style: Hidden -->
 <script>
 (function tapupB() {
 if (new URLSearchParams(location.search).get('painel')) return;
 if (!window.TAPUP_TX || !document.getElementById('tapup')) { var t = (window.TAPUP_TENT = (window.TAPUP_TENT || 0) + 1); if (t < 100) setTimeout(tapupB, 50); return; }
-var TX = window.TAPUP_TX, MOTIVOS = window.TAPUP_MOTIVOS, IG = window.TAPUP_IG;
+var TX = window.TAPUP_TX, MOTIVOS = window.TAPUP_MOTIVOS, IG = window.TAPUP_IG, IC = window.TAPUP_IC || {};
 var API = 'https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQes-PIdpN5zrkeSUveg8k-VmRqoY5TtzbxpwBM/exec';
 var PRIVACIDADE = 'privacidade.html'; // politica de privacidade (pagina ao lado desta)
 var raiz = document.getElementById('tapup');
@@ -212,6 +396,7 @@ while (1.05 / (lum(forte) + 0.05) < 4.6 && f < 0.8) { f += 0.05; forte = mistura
 el.style.setProperty('--cor', hex(base));
 el.style.setProperty('--cor-forte', hex(forte));
 el.style.setProperty('--cor-clara', hex(mistura(base, [255, 255, 255], 0.86)));
+if (el === raiz && loja) { var m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = hex(forte); }
 }
 function enviar(extra) {
 if (!slug) return;
@@ -221,48 +406,59 @@ for (var k in extra) dados[k] = extra[k];
 try { fetch(API, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) }).catch(function () {}); } catch (e) {}
 }
 var BOCAS = {
-1: '<path d="M13.5 28 Q20 22.5 26.5 28" fill="none" stroke="#3b2f20" stroke-width="2.2" stroke-linecap="round"/>',
-2: '<path d="M14 26.5 L26 26.5" fill="none" stroke="#3b2f20" stroke-width="2.2" stroke-linecap="round"/>',
-3: '<path d="M13.5 24.5 Q20 30 26.5 24.5" fill="none" stroke="#3b2f20" stroke-width="2.2" stroke-linecap="round"/>',
-4: '<path d="M12 23.5 Q20 33.5 28 23.5 Z" fill="#3b2f20" stroke="#3b2f20" stroke-width="1.6" stroke-linejoin="round"/>'
+1: '<path d="M13.5 28.2 Q20 22.8 26.5 28.2"/>',
+2: '<path d="M14 26.5 L26 26.5"/>',
+3: '<path d="M13.5 24.2 Q20 29.6 26.5 24.2"/>',
+4: '<path d="M12.6 22.8 Q20 32.6 27.4 22.8 Z" fill="currentColor" fill-opacity=".12"/>'
 };
 function cara(n) {
-return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#FFD25E"/>' +
-'<ellipse cx="14.5" cy="16" rx="2" ry="2.6" fill="#3b2f20"/><ellipse cx="25.5" cy="16" rx="2" ry="2.6" fill="#3b2f20"/>' + BOCAS[n] + '</svg>';
+return '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="17"/>' +
+'<circle cx="14.6" cy="16.4" r="1.25" fill="currentColor"/><circle cx="25.4" cy="16.4" r="1.25" fill="currentColor"/>' + BOCAS[n] + '</svg>';
 }
 function logoHtml(l) {
 if (l.logo) return '<div class="logo" style="border:1.5px solid ' + esc(l.cor || '#e4dfd7') + '"><img src="' + esc(l.logo) + '" alt=""></div>';
-return '<div class="logo" style="background:' + esc(l.cor || '#1d1a16') + '">' + esc(String(l.nome || '?').charAt(0).toUpperCase()) + '</div>';
+var ini = String(l.nome || '?').replace(/^(o|a|os|as|the)\s+/i, '').charAt(0).toUpperCase();
+return '<div class="logo" style="background:' + esc(l.cor || '#1d1a16') + '">' + esc(ini) + '</div>';
 }
+function acoesHtml() {
+var a = '';
+if (linkOk(loja.menu)) a += '<a class="acao" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>';
+if (loja.wifiRede && loja.wifiSenha) a += '<button class="acao" data-a="verwifi">' + (IC.wifi || '') + L.wifi + '</button>';
+if (loja.instagram && linkOk(loja.instagram.url)) a += '<a class="acao" href="' + esc(loja.instagram.url) + '" target="_blank" rel="noopener" data-k="instagram">' + IG + 'Instagram</a>';
+if (loja.botao && loja.botao.texto && linkOk(loja.botao.link)) a += '<a class="acao" href="' + esc(linkOk(loja.botao.link)) + '" target="_blank" rel="noopener" data-k="botao">' + icBotao(loja.botao.link) + esc(loja.botao.texto) + '</a>';
+return a ? '<div class="acoes">' + a + '</div>' : '';
+}
+function icBotao(u) { return /^tel:/i.test(u) ? (IC.tel || '') : /wa\.me|whatsapp/i.test(u) ? (IC.chat || '') : (IC.link || ''); }
 function topo(grande) {
-if (!loja) return '<div class="topo"><div class="logo esq"></div><span class="esq" style="display:block;width:150px;height:18px"></span></div>';
-if (grande && loja.capa) {
-return '<div class="capa" style="background-image:url(\'' + esc(loja.capa).replace(/'/g, '%27') + '\')">' + logoHtml(loja) + '</div>' +
-'<b class="nomeCapa">' + esc(loja.nome) + '</b>' + (loja.slogan ? '<p style="font-size:13px;line-height:1.4;color:#8a837a;font-style:italic;margin:-14px 0 20px 92px">' + esc(loja.slogan) + '</p>' : '');
+if (!loja) return grande ? '<div class="band esq-band"></div>' : '<div class="topo"><div class="logo esq"></div><span class="esq" style="display:block;width:150px;height:18px"></span></div>';
+if (grande) {
+return '<div class="band' + (loja.capa ? ' foto' : '') + '"' + (loja.capa ? ' style="background-image:url(\'' + esc(loja.capa).replace(/'/g, '%27') + '\')"' : '') + '>' +
+'<div class="band-in">' + logoHtml(loja) + '<div><b class="nome">' + esc(loja.nome) + '</b>' + (loja.slogan ? '<p class="slogan">' + esc(loja.slogan) + '</p>' : '') + '</div></div>' + acoesHtml() + '</div>';
 }
-return '<div class="topo">' + logoHtml(loja) + '<b>' + esc(loja.nome) + '</b></div>' + (grande && loja.slogan ? '<p style="font-size:13px;line-height:1.4;color:#8a837a;font-style:italic;margin:-12px 0 20px">' + esc(loja.slogan) + '</p>' : '');
+return '<div class="topo">' + logoHtml(loja) + '<b>' + esc(loja.nome) + '</b></div>';
 }
-function rodape() { return '<p class="rodape">TapUp \u00b7 <a href="' + esc(PRIVACIDADE) + '" target="_blank" rel="noopener">' + L.privacidade + '</a></p>'; }
+function rodape() { return '<p class="rodape"><a href="' + esc(PRIVACIDADE) + '" target="_blank" rel="noopener">' + L.privacidade + '</a><a href="./" target="_blank" rel="noopener">' + (L.feito || 'TapUp') + '</a></p>'; }
 function chip(grupo, valor, texto, sel) { return '<button class="chip' + (sel ? ' sel' : '') + '" data-g="' + grupo + '" data-v="' + esc(valor) + '">' + esc(texto) + '</button>'; }
-function extrasHtml() {
+function extrasHtml(semAtalhos) {
 var h = '', d = loja.destaque || {};
 if (d.titulo || d.texto) {
 h += '<div class="destaque"><small>' + esc(d.etiqueta || L.destaque) + '</small>' + (d.titulo ? '<b>' + esc(d.titulo) + '</b>' : '') +
 (d.texto ? '<p>' + esc(d.texto) + '</p>' : '') +
-(linkOk(d.link) ? '<a href="' + esc(linkOk(d.link)) + '" target="_blank" rel="noopener" data-k="destaque">' + L.saberMais + ' \u2192</a>' : '') + '</div>';
+(linkOk(d.link) ? '<a href="' + esc(linkOk(d.link)) + '" target="_blank" rel="noopener" data-k="destaque">' + L.saberMais + '</a>' : '') + '</div>';
 }
 var at = linkOk(loja.menu) ? '<a class="atalho" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>' : '';
 if (loja.instagram && linkOk(loja.instagram.url)) at += '<a class="atalho" href="' + esc(loja.instagram.url) + '" target="_blank" rel="noopener" data-k="instagram">' + IG + esc(loja.instagram.nome) + '</a>';
-if (loja.botao && loja.botao.texto && linkOk(loja.botao.link)) at += '<a class="atalho" href="' + esc(linkOk(loja.botao.link)) + '" target="_blank" rel="noopener" data-k="botao">' + esc(loja.botao.texto) + ' \u2192</a>';
-if (at) h += '<div class="atalhos">' + at + '</div>';
+if (loja.botao && loja.botao.texto && linkOk(loja.botao.link)) at += '<a class="atalho" href="' + esc(linkOk(loja.botao.link)) + '" target="_blank" rel="noopener" data-k="botao">' + icBotao(loja.botao.link) + esc(loja.botao.texto) + '</a>';
+if (at && !semAtalhos) h += '<div class="atalhos">' + at + '</div>';
 if (loja.wifiRede && loja.wifiSenha) {
-h += '<div class="wifi"><div><b>Wi-Fi</b> \u00b7 ' + esc(loja.wifiRede) + (loja.wifiSenha ? '<br><span>' + L.senha + ': ' + esc(loja.wifiSenha) + '</span>' : '') + '</div>' +
+h += '<div class="wifi" id="tapup-wifi">' + (IC.wifi || '') + '<div><b>Wi-Fi</b> ' + esc(loja.wifiRede) + (loja.wifiSenha ? '<br><span>' + L.senha + ': ' + esc(loja.wifiSenha) + '</span>' : '') + '</div>' +
 (loja.wifiSenha ? '<button data-a="copiar">' + L.copiar + '</button>' : '') + '</div>';
 }
 return h;
 }
 function mostrar(nome, html, comBarra) {
 ecraAtual = nome; window.TAPUP_LOJA = loja;
+if (loja && loja.nome) document.title = loja.nome;
 raiz.innerHTML = '<div class="ecra">' + html + '</div>';
 definirBarra(comBarra);
 if (nome !== 'caras') window.scrollTo(0, 0);
@@ -282,9 +478,9 @@ barra.style.setProperty('display', 'block', 'important');
 raiz.style.paddingBottom = '150px';
 }
 function ecraCaras() {
-var h = topo(true) + (loja && linkOk(loja.menu) ? '<a class="menuBtn" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>' : '') + '<h2>' + ((loja && L['como_' + loja.tipo]) || L.como) + '</h2><div class="caras">';
+var h = topo(true) + '<h2>' + ((loja && L['como_' + loja.tipo]) || L.como) + '</h2><div class="caras">';
 [1, 2, 3, 4].forEach(function (n) { h += '<button class="cara' + (estado.cara === n ? ' sel' : '') + '" data-cara="' + n + '" aria-label="' + L.caras[n - 1] + '">' + cara(n) + '<span>' + L.caras[n - 1] + '</span></button>'; });
-h += '</div>' + (loja && loja.google ? '<button class="link" data-a="direto">' + L.soGoogle + '</button>' : '') + '<p class="nota">' + L.nota + '</p>' + rodape();
+h += '</div>' + (loja && loja.google ? '<button class="gbtn" data-a="direto"><span class="est">\u2605\u2605\u2605\u2605\u2605</span>' + L.soGoogle + '</button>' : '') + '<p class="nota">' + L.nota + '</p>' + (loja ? extrasHtml(true) : '') + rodape();
 mostrar('caras', h, false);
 }
 function ecraDetalhes() {
@@ -316,7 +512,7 @@ var d = txt('dono');
 mostrar('privado', topo(false) + '<h2>' + L.privTitulo(d) + '</h2><div id="tapup-caixa"></div>' +
 '<p class="lbl">' + L.contacto + ' <i>' + L.opcional + '</i></p><div id="tapup-contacto"></div>' +
 '<p class="nota">' + L.contactoNota + '</p>' +
-'<button class="prim" data-a="enviar" style="background:#1d1a16">' + L.enviar + '</button><button class="sec" data-a="voltar">' + L.voltar + '</button>' + rodape(), false);
+'<button class="prim" data-a="enviar" style="background:#1b1a18">' + L.enviar + '</button><button class="sec" data-a="voltar">' + L.voltar + '</button>' + rodape(), false);
 var t = document.createElement('textarea'); t.id = 'tapup-msg'; t.placeholder = L.escreva; t.maxLength = 1000;
 forcar(t, CAIXA); forcar(t, { height: '130px', 'min-height': '130px', resize: 'vertical' });
 document.getElementById('tapup-caixa').appendChild(t);
@@ -325,7 +521,7 @@ forcar(c, CAIXA); forcar(c, { height: '48px' });
 document.getElementById('tapup-contacto').appendChild(c);
 }
 function ecraFim() {
-mostrar('fim', '<div class="centro"><div class="ok">\u2713</div><h2>' + L.fimT + '</h2><p class="sub" style="margin:0">' + L.fimS(txt('dono')) + '</p></div>' +
+mostrar('fim', '<div class="centro"><div class="ok">' + (IC.check || '\u2713') + '</div><h2>' + L.fimT + '</h2><p class="sub" style="margin:0">' + L.fimS(txt('dono')) + '</p></div>' +
 (loja.google ? '<button class="prim" data-a="google"><span class="est">\u2605\u2605\u2605\u2605\u2605</span>' + L.google + '</button>' : '') + extrasHtml() + rodape(), false);
 }
 function ecraAviso(texto, comBotao) {
@@ -383,6 +579,7 @@ if (acao === 'direto' || acao === 'google') irAoGoogle();
 if (acao === 'privado') ecraPrivado();
 if (acao === 'voltar') ecraDetalhes();
 if (acao === 'recarregar') location.reload();
+if (acao === 'verwifi') { var w = document.getElementById('tapup-wifi'); if (w) { w.scrollIntoView({ behavior: 'smooth', block: 'center' }); w.classList.add('pisca'); setTimeout(function () { w.classList.remove('pisca'); }, 1400); } }
 if (acao === 'copiar') {
 enviar({ clique: 'wifi' });
 var ok = function () { b.textContent = L.copiada; };
@@ -397,14 +594,13 @@ ecraFim();
 }
 }
 raiz.addEventListener('click', clique);
-if (!slug) { ondeEsta(); return; }
+if (!slug) { if (document.getElementById('tl') && !params.get('lista')) return; ondeEsta(); return; }
 loja = lerGuardado();
 aplicarCores(raiz);
 ecraCaras();
 buscar(API + '?cliente=' + encodeURIComponent(slug), function (r) {
 if (r && r.ok === false) { guardar(null); loja = null; ecraAviso(L.inativo, false); return; }
 if (!r || !r.cliente) { if (!loja) ecraAviso(L.semNet, true); return; }
-if (r.cliente.fim && r.cliente.google) { location.replace(r.cliente.google); return; }
 var mudou = JSON.stringify(r.cliente) !== JSON.stringify(loja);
 loja = r.cliente;
 guardar(loja);
@@ -415,7 +611,7 @@ if (pendente) { pendente = false; ecraDetalhes(); }
 })();
 </script>
 
-<!-- TapUp v5 PARTE C (painel do dono e demonstracoes; o estilo esta na Parte A). Carrd: Embed > Type: Code > Style: Hidden -->
+<!-- TapUp v7 PARTE C (painel do dono e demonstracoes; o estilo esta na Parte A). Carrd: Embed > Type: Code > Style: Hidden -->
 <script>
 (function tapupC() {
 var q = new URLSearchParams(location.search);
@@ -449,7 +645,7 @@ raiz.style.setProperty('--cor-forte', '#' + k.map(function (v) { return ('0' + v
 }
 function logo(c) {
 if (c.logo) return '<div class="logo" style="width:48px;height:48px;border:1.5px solid ' + esc(c.cor || '#e4dfd7') + '"><img src="' + esc(c.logo) + '" alt=""></div>';
-return '<div class="logo" style="width:48px;height:48px;background:' + esc(c.cor || '#1d1a16') + '">' + esc(String(c.nome || '?').charAt(0).toUpperCase()) + '</div>';
+return '<div class="logo" style="width:48px;height:48px;background:' + esc(c.cor || '#1d1a16') + '">' + esc(String(c.nome || '?').replace(/^(o|a|os|as|the)\s+/i, '').charAt(0).toUpperCase()) + '</div>';
 }
 function zap(t) { t = String(t || '').replace(/\D/g, ''); if (t.length === 9) t = '351' + t; return t.length >= 11 ? t : ''; }
 function kpis(s, a) {
@@ -463,7 +659,7 @@ var t = c[1] + c[2] + c[3] + c[4], b = '', l = '';
 if (!t) return '';
 for (var i = 1; i < 5; i++) {
 if (c[i]) b += '<i style="width:' + (100 * c[i] / t) + '%;background:' + CC[i] + '"></i>';
-l += '<span><i style="background:' + CC[i] + '"></i>' + CN[i] + ' \u00b7 ' + c[i] + '</span>';
+l += '<span><i style="background:' + CC[i] + '"></i>' + CN[i] + ': ' + c[i] + '</span>';
 }
 return card('Como correu', '<div class="pn-bar">' + b + '</div><div class="pn-leg">' + l + '</div>');
 }
@@ -477,13 +673,13 @@ return h ? '<div class="pn-two">' + h + '</div>' : '';
 function equipa(e) {
 var a = Object.keys(e || {}).map(function (n) { return [n, e[n]]; }).sort(function (x, y) { return y[1].n - x[1].n; });
 if (!a.length) return '';
-return card('Equipa \u00b7 clientes satisfeitos', barras(a.map(function (x) { var p = Math.round(100 * x[1].ok / x[1].n); return [x[0] + ' (' + x[1].n + ')', p, p + '%']; }), 100));
+return card('Clientes satisfeitos, por pessoa da equipa', barras(a.map(function (x) { var p = Math.round(100 * x[1].ok / x[1].n); return [x[0] + ' (' + x[1].n + ')', p, p + '%']; }), 100));
 }
 function novos(s) {
 if (!s.novos) return '';
 var o = topo(s.origem, 5), t = 0;
 o.forEach(function (x) { t += x[1]; });
-return card(s.novos + ' clientes novos \u00b7 como chegaram', barras(o.map(function (x) { var p = Math.round(100 * x[1] / (t || 1)); return [x[0], p, p + '%']; }), 100));
+return card('Como chegaram os ' + s.novos + ' clientes novos', barras(o.map(function (x) { var p = Math.round(100 * x[1] / (t || 1)); return [x[0], p, p + '%']; }), 100));
 }
 function cliques(c) {
 var nm = { menu: 'Abriram o menu', instagram: 'Foram ao Instagram', botao: 'Carregaram no bot\u00e3o', destaque: 'Abriram a novidade', wifi: 'Copiaram o Wi-Fi' };
@@ -497,9 +693,9 @@ if (!a.length) return '';
 a.sort(function (x, y) { return (parseInt(x[0], 10) || 0) - (parseInt(y[0], 10) || 0) || (x[0] > y[0] ? 1 : -1); });
 var mx = Math.max.apply(null, a.map(function (x) { return x[1].google; }).concat([1]));
 var top = a.slice().sort(function (x, y) { return y[1].google - x[1].google; })[0];
-return card('Por mesa \u00b7 avalia\u00e7\u00f5es no Google', barras(a.map(function (x) {
+return card('Avalia\u00e7\u00f5es no Google, por mesa', barras(a.map(function (x) {
 var v = x[1], p = v.respostas ? Math.round(100 * v.ok / v.respostas) + '% satisf.' : '';
-return ['Mesa ' + x[0], v.google, v.google + ' Google' + (p ? ' \u00b7 ' + p : '')];
+return ['Mesa ' + x[0], v.google, v.google + ' Google' + (p ? ', ' + p : '')];
 }), mx) + (a.length > 1 && top[1].google ? '<p class="pn-s" style="margin-top:6px">A mesa ' + esc(top[0]) + ' \u00e9 a que mais avalia\u00e7\u00f5es traz.</p>' : ''));
 }
 function botoes(ct) {
@@ -511,7 +707,7 @@ return d ? '<a class="pn-a" target="_blank" rel="noopener" href="https://wa.me/'
 function msgs(m) {
 if (!m || !m.length) return '';
 return card('Mensagens privadas', m.map(function (x) {
-return '<div class="pn-m"><small>' + esc(x.quando) + (x.mesa ? ' \u00b7 Mesa ' + esc(x.mesa) : '') + (x.cara ? ' \u00b7 ' + CN[x.cara] : '') + '</small><p>\u201c' + esc(x.texto) + '\u201d</p>' +
+return '<div class="pn-m"><small>' + esc(x.quando) + (x.mesa ? ', mesa ' + esc(x.mesa) : '') + (x.cara ? ', ' + CN[x.cara].toLowerCase() : '') + '</small><p>\u201c' + esc(x.texto) + '\u201d</p>' +
 (x.contacto ? '<small>Contacto: ' + esc(x.contacto) + '</small><br>' + botoes(x.contacto) : '') + '</div>';
 }).join(''));
 }
@@ -528,7 +724,7 @@ function raiox(g, nome, titulo) {
 if (!g || g.avaliacoes == null) return '';
 var l = [[nome, g.avaliacoes, g.nota, 1]].concat((g.concorrentes || []).map(function (c) { return [c.nome, c.avaliacoes, c.nota, 0]; }));
 var mx = Math.max.apply(null, l.map(function (x) { return x[1] || 0; }).concat([1]));
-var h = barras(l.map(function (x) { return [x[0], x[1], (x[1] == null ? '?' : x[1]) + ' \u00b7 ' + num(x[2]) + '\u2605', x[3], !x[3]]; }), mx);
+var h = barras(l.map(function (x) { return [x[0], x[1], num(x[2]) + '\u2605 (' + (x[1] == null ? '?' : x[1]) + ')', x[3], !x[3]]; }), mx);
 var acima = l.slice(1).filter(function (x) { return x[1] > g.avaliacoes; }).sort(function (a, b) { return a[1] - b[1]; });
 var alvo = acima[0], lider = acima[acima.length - 1];
 if (alvo) {
@@ -540,7 +736,7 @@ if (lider !== alvo) h += '<p class="pn-p"><b>' + esc(lider[0]) + '</b> lidera, c
 var melhor = l.slice(1).filter(function (x) { return x[2] != null && g.nota != null && x[2] > g.nota; }).length;
 if (melhor) h += '<p class="pn-p">' + melhor + (melhor > 1 ? ' concorrentes t\u00eam' : ' concorrente tem') + ' melhor nota. Saber o que corre mal antes de chegar ao Google \u00e9 o que faz a nota subir.</p>';
 else if (g.nota != null && l.length > 1) h += '<p class="pn-p">A sua nota est\u00e1 entre as melhores da zona. O que falta \u00e9 volume de avalia\u00e7\u00f5es.</p>';
-return card(titulo || 'Raio-X do seu Google \u00b7 hoje', h + '<p class="pn-s" style="margin-top:10px">Segundo a pr\u00f3pria Google, o n\u00famero de avalia\u00e7\u00f5es e a nota contam para a posi\u00e7\u00e3o no Google Maps.</p>');
+return card(titulo || 'O seu Google hoje, ao lado dos vizinhos', h + '<p class="pn-s" style="margin-top:10px">Segundo a pr\u00f3pria Google, o n\u00famero de avalia\u00e7\u00f5es e a nota contam para a posi\u00e7\u00e3o no Google Maps.</p>');
 }
 function demo(r) {
 var c = r.cliente, ex = r.exemplo, base = r.base || 'https://tapup.carrd.co/', m = (ex.msgs || [])[0] || {};
@@ -549,12 +745,12 @@ h += card('A p\u00e1gina dos seus clientes', '<p class="pn-p" style="margin-top:
 '<a class="pn-big" target="_blank" rel="noopener" href="' + esc(base) + '?l=' + encodeURIComponent(c.slug) + '">Experimentar a sua p\u00e1gina</a>');
 h += '<p class="pn-tt">Quando algu\u00e9m sai insatisfeito, sabe na hora</p><p class="pn-s">Recebe um email no telem\u00f3vel, com o motivo e, se o cliente quiser, o contacto para lhe responder.</p>';
 h += '<div class="pn-c"><span class="pn-pill" style="background:' + CC[1] + '">Mal</span><p class="pn-p">Motivo: ' + esc(Object.keys(ex.neg || {})[0] || 'Demora') + '</p>' +
-(m.mesa ? '<p class="pn-p" style="margin-top:2px"><b>Mesa ' + esc(m.mesa) + '</b> \u00b7 o cliente ainda est\u00e1 sentado</p>' : '') + '<div class="pn-q">\u201c' + esc(m.texto || '') + '\u201d</div><span class="pn-a">Responder no WhatsApp</span><span class="pn-a">Ligar</span></div>';
+(m.mesa ? '<p class="pn-p" style="margin-top:2px"><b>Mesa ' + esc(m.mesa) + '</b>, com o cliente ainda sentado</p>' : '') + '<div class="pn-q">\u201c' + esc(m.texto || '') + '\u201d</div><span class="pn-a">Responder no WhatsApp</span><span class="pn-a">Ligar</span></div>';
 h += '<p class="pn-tt">E todas as semanas, o seu painel</p><span class="pn-x">Exemplo com n\u00fameros fict\u00edcios</span>' + painelCompleto(ex, ex.anterior);
 var z = zap(r.contacto);
 h += '<div class="pn-c" style="border-color:var(--cor-forte);margin-top:18px"><h3>Para come\u00e7ar</h3><p style="font-size:28px;font-weight:800">' + esc(r.preco) + '</p>' +
 '<p class="pn-p" style="margin-top:2px">Pre\u00e7o de fundador, fixo durante 12 meses, s\u00f3 para os primeiros 20 neg\u00f3cios.</p>' +
-'<ul class="pn-ok"><li>1.\u00ba m\u00eas gr\u00e1tis</li><li>Sem fideliza\u00e7\u00e3o: cancela quando quiser</li><li>A placa fica sua, aconte\u00e7a o que acontecer</li><li>N\u00f3s instalamos tudo, n\u00e3o tem de fazer nada</li></ul>' +
+'<ul class="pn-ok"><li>1.\u00ba m\u00eas gr\u00e1tis</li><li>Sem fideliza\u00e7\u00e3o: cancela quando quiser</li><li>Atualizamos o menu e respondemos \u00e0s avalia\u00e7\u00f5es por si</li><li>N\u00f3s instalamos tudo, n\u00e3o tem de fazer nada</li></ul>' +
 (z ? '<a class="pn-big" target="_blank" rel="noopener" href="https://wa.me/' + z + '?text=' + encodeURIComponent('Ol\u00e1 ' + r.vendedor + '! Quero come\u00e7ar com a TapUp (' + c.nome + ').') + '">Quero come\u00e7ar</a>' : '') + '</div>';
 return h;
 }
@@ -565,12 +761,12 @@ if (!r || !r.ok) { raiz.innerHTML = '<p class="pn-p" style="text-align:center;pa
 var c = r.cliente, d = r.estado === 'demo';
 cores(c.cor);
 var h = '<div class="ecra"><div class="pn-h">' + logo(c) + '<b>' + esc(c.nome) + '</b></div><p class="pn-sub">' +
-(d ? 'Preparado para si por ' + esc(r.vendedor) + ' \u00b7 TapUp' : 'Painel TapUp \u00b7 \u00faltimos 30 dias') + '</p>';
+(d ? 'Preparado para si por ' + esc(r.vendedor) + ', da TapUp' : 'Painel TapUp dos \u00faltimos 30 dias') + '</p>';
 if (d) h += demo(r);
 else {
 var s = r.mes;
 if (!s.respostas && !s.google && !s.mensagens) h += card('Ainda sem respostas', '<p class="pn-p" style="margin-top:0">Quando os clientes come\u00e7arem a encostar o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
-h += painelCompleto(s, r.anterior) + google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e a concorr\u00eancia \u00b7 este m\u00eas') : '');
+h += painelCompleto(s, r.anterior) + google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
 }
 raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
 })
@@ -578,37 +774,43 @@ raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
 })();
 </script>
 
-<!-- TapUp v6 PARTE D (menu, servicos e pratos da casa). Carrd: Embed > Type: Code > Style: Hidden -->
+<!-- TapUp v7 PARTE D (menu, servicos e pratos da casa). Carrd: Embed > Type: Code > Style: Hidden -->
 <style>
-#tapup .tpd-tit{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 10px}
-#tapup .tpd-tit b{font-size:17px}
-#tapup .tpd-tit a{font-size:14px;font-weight:700;color:var(--cor-forte);text-decoration:none;cursor:pointer}
-#tapup .tpd-fila{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+/* fila dos pratos da casa (primeiro ecr\u00e3) */
+#tapup .tpd-tit{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 12px}
+#tapup .tpd-tit b{font-size:18px;letter-spacing:-.01em}
+#tapup .tpd-tit a{font-size:14px;font-weight:650;color:var(--cor-forte);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#tapup .tpd-fila{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 12px;scroll-padding:0 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #tapup .tpd-fila::-webkit-scrollbar{display:none}
-#tapup .tpd-c{flex:none;display:block;width:148px;scroll-snap-align:start;border:1.5px solid var(--linha);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;color:var(--tinta);text-decoration:none}
-#tapup .tpd-c i{display:flex;align-items:center;justify-content:center;height:100px;background:var(--cor-clara) center/cover no-repeat;color:var(--cor-forte)}
-#tapup .tpd-c i svg{width:34px;height:34px;opacity:.75}
-#tapup .tpd-c span{display:block;padding:9px 10px 2px;font-size:14px;font-weight:700;line-height:1.25}
-#tapup .tpd-c small{display:block;padding:0 10px 10px;font-size:13px;color:var(--suave)}
-#tapup-d{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:2147483000 !important;background:#fff !important;overflow-y:auto !important;display:none !important;-webkit-overflow-scrolling:touch;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1d1a16;text-align:left;margin:0 !important}
+#tapup .tpd-c{flex:none;display:flex;flex-direction:column;width:158px;min-height:150px;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--cor-clara);cursor:pointer;color:var(--tinta);text-decoration:none}
+#tapup .tpd-c i{display:block;height:104px;background:#e9e8e5 center/cover no-repeat}
+#tapup .tpd-c span{display:block;padding:12px 12px 2px;font-size:15px;font-weight:700;line-height:1.25;letter-spacing:-.005em}
+#tapup .tpd-c small{display:block;padding:0 12px;font-size:13px;line-height:1.35;color:#4f4a44;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+#tapup .tpd-c em{display:block;margin-top:auto;padding:10px 12px 12px;font-style:normal;font-size:14px;font-weight:700;color:var(--cor-forte)}
+/* a carta (abre por cima da p\u00e1gina) */
+#tapup-d{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:2147483000 !important;background:#fff !important;overflow-y:auto !important;display:none !important;-webkit-overflow-scrolling:touch;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1b1a18;text-align:left;margin:0 !important;-webkit-font-smoothing:antialiased}
 #tapup-d.on{display:block !important}
-#tapup-d .in{max-width:460px;margin:0 auto;padding:0 18px 40px}
-#tapup-d .hd{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 12px;border-bottom:1px solid #e4dfd7;z-index:2}
-#tapup-d .hd b{font-size:18px;line-height:1.25}
-#tapup-d .x{flex:none;border:1.5px solid #e4dfd7;background:#fff;border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1;cursor:pointer;color:#1d1a16;padding:0}
-#tapup-d .tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
-#tapup-d .tabs a{flex:none;border:1.5px solid #e4dfd7;border-radius:20px;padding:7px 13px;font-size:14px;font-weight:600;color:#1d1a16;text-decoration:none;cursor:pointer}
-#tapup-d h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--dcor);margin:26px 0 2px;font-weight:700}
-#tapup-d .it{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid #f0ece6}
-#tapup-d .it.alvo{background:var(--dclara);margin:0 -10px;padding:14px 10px;border-radius:12px}
-#tapup-d .it div{flex:1;min-width:0}
-#tapup-d .it b{display:block;font-size:16px;line-height:1.3}
-#tapup-d .it p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#6b645b}
-#tapup-d .it em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap;padding-top:1px}
-#tapup-d .it img{width:78px;height:78px;border-radius:12px;object-fit:cover;flex:none}
-#tapup-d .st{display:inline-block;font-size:11px;font-weight:700;color:var(--dcor);background:var(--dclara);border-radius:10px;padding:2px 7px;margin-left:6px;vertical-align:2px}
-#tapup-d .vol{display:block;width:100%;margin-top:24px;background:var(--dcor);color:#fff;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit}
-#tapup-d .rod{margin:14px 0 0;font-size:12px;color:#8a837a;text-align:center}
+#tapup-d .in{max-width:520px;margin:0 auto;padding:0 20px 44px}
+#tapup-d .hd{position:sticky;top:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;z-index:2}
+#tapup-d .hd small{display:block;font-size:13px;color:#5e5952;margin-bottom:2px}
+#tapup-d .hd b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+#tapup-d .x{flex:none;border:1.5px solid #e7e5e1;background:#fff;border-radius:50%;width:42px;height:42px;font-size:22px;line-height:1;cursor:pointer;color:#1b1a18;padding:0}
+#tapup-d .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none;position:sticky;top:74px;background:rgba(255,255,255,.94);z-index:1}
+#tapup-d .tabs::-webkit-scrollbar{display:none}
+#tapup-d .tabs a{flex:none;border:1.5px solid #e7e5e1;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;color:#1b1a18;text-decoration:none;cursor:pointer;background:#fff}
+#tapup-d h3{font-size:17px;color:var(--dcor);margin:28px 0 4px;font-weight:750;letter-spacing:-.01em;padding-bottom:8px;border-bottom:1px solid #e7e5e1}
+#tapup-d .it{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid #f1f0ed}
+#tapup-d .it.alvo{background:var(--dclara);margin:0 -12px;padding:14px 12px;border-radius:14px;border-bottom-color:transparent}
+#tapup-d .it > div{flex:1;min-width:0}
+#tapup-d .ln{display:flex;align-items:baseline;gap:8px}
+#tapup-d .ln b{font-size:16px;line-height:1.3;font-weight:650}
+#tapup-d .ln i{flex:1;min-width:16px;border-bottom:2px dotted #cfcbc5;transform:translateY(-4px)}
+#tapup-d .ln em{font-style:normal;font-weight:700;font-size:15.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tapup-d .it p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#5e5952}
+#tapup-d .it img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none}
+#tapup-d .st{display:inline-block;font-size:12px;font-weight:650;color:var(--dcor);background:var(--dclara);border-radius:999px;padding:2px 8px;margin-top:6px}
+#tapup-d .vol{display:block;width:100%;margin-top:26px;background:#fff;color:#1b1a18;border:1.5px solid #e7e5e1;border-radius:14px;padding:15px;font-weight:650;font-size:16px;cursor:pointer;font-family:inherit}
+#tapup-d .rod{margin:14px 0 0;font-size:12.5px;color:#8a857e;text-align:center}
 </style>
 <script>
 (function tapupD() {
@@ -616,10 +818,10 @@ var q = new URLSearchParams(location.search);
 if (q.get('painel')) return;
 var pt = (q.get('lang') || navigator.language || 'pt').slice(0, 2).toLowerCase() === 'pt';
 var T = pt ? { menu: 'Ver o menu', servicos: 'Servi\u00e7os e pre\u00e7os', menuT: 'Menu', servicosT: 'Servi\u00e7os', pratos: 'Pratos da casa',
-favoritos: 'Os nossos favoritos', destaques: 'Destaques', verTudo: 'Ver tudo', casa: 'da casa', fechar: 'Fechar',
+favoritos: 'Os nossos favoritos', destaques: 'Destaques', verTudo: 'Ver tudo', casa: 'Da casa', fechar: 'Fechar',
 voltar: 'Voltar', rod: 'Pre\u00e7os e disponibilidade podem variar. Pergunte-nos.' }
 : { menu: 'See the menu', servicos: 'Services & prices', menuT: 'Menu', servicosT: 'Services', pratos: 'House specials',
-favoritos: 'Our favourites', destaques: 'Highlights', verTudo: 'See all', casa: 'house special', fechar: 'Close',
+favoritos: 'Our favourites', destaques: 'Highlights', verTudo: 'See all', casa: 'House special', fechar: 'Close',
 voltar: 'Back', rod: 'Prices and availability may vary. Just ask us.' };
 var IC_PRATO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5M5 4v5M4 9v11M20 4c-1.5 1-2 3-2 5h2v11"/></svg>';
 var IC_TESOURA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>';
@@ -628,7 +830,7 @@ function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function
 function comida(t) { return t === 'restaurante' || t === 'cafe'; }
 function rotulos(l) {
 var t = l.tipo;
-return { botao: comida(t) ? T.menu : T.servicos, titulo: comida(t) ? T.menuT : T.servicosT,
+return { botao: comida(t) ? T.menu : T.servicos, curto: comida(t) ? T.menuT : T.servicosT, titulo: comida(t) ? T.menuT : T.servicosT,
 fila: t === 'restaurante' ? T.pratos : t === 'cafe' ? T.favoritos : T.destaques, ic: comida(t) ? IC_PRATO : IC_TESOURA };
 }
 function loja() { var l = window.TAPUP_LOJA; return l && l.carta && l.carta.length ? l : null; }
@@ -650,15 +852,16 @@ if (!ov) { ov = document.createElement('div'); ov.id = 'tapup-d'; document.body.
 cores(ov);
 var r = rotulos(l), sec = [], por = {};
 l.carta.forEach(function (x, i) { var s = x.s || ''; if (!por.hasOwnProperty(s)) { por[s] = []; sec.push(s); } por[s].push([x, i]); });
-var h = '<div class="in"><div class="hd"><b>' + esc(l.nome) + ' \u00b7 ' + r.titulo + '</b><button class="x" data-x="1" aria-label="' + T.fechar + '">\u00d7</button></div>';
+var h = '<div class="in"><div class="hd"><div><small>' + esc(l.nome) + '</small><b>' + r.titulo + '</b></div><button class="x" data-x="1" aria-label="' + T.fechar + '">\u00d7</button></div>';
 if (sec.length > 1) h += '<div class="tabs">' + sec.map(function (s, k) { return s ? '<a data-ir="' + k + '">' + esc(s) + '</a>' : ''; }).join('') + '</div>';
 sec.forEach(function (s, k) {
 if (s) h += '<h3 id="tpd-s' + k + '">' + esc(s) + '</h3>';
 por[s].forEach(function (p) {
 var x = p[0];
-h += '<div class="it' + (alvo === p[1] ? ' alvo' : '') + '" id="tpd-i' + p[1] + '"><div><b>' + esc(x.n) + (x.x ? '<span class="st">\u2605 ' + T.casa + '</span>' : '') + '</b>' +
-(x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' + (preco(x.p) ? '<em>' + esc(preco(x.p)) + '</em>' : '') +
-(x.f ? '<img src="' + esc(x.f) + '" alt="" loading="lazy">' : '') + '</div>';
+var pr = preco(x.p);
+h += '<div class="it' + (alvo === p[1] ? ' alvo' : '') + '" id="tpd-i' + p[1] + '">' + (x.f ? '<img src="' + esc(x.f) + '" alt="" loading="lazy">' : '') +
+'<div><div class="ln"><b>' + esc(x.n) + '</b>' + (pr ? '<i></i><em>' + esc(pr) + '</em>' : '') + '</div>' +
+(x.d ? '<p>' + esc(x.d) + '</p>' : '') + (x.x ? '<span class="st">' + T.casa + '</span>' : '') + '</div></div>';
 });
 });
 h += '<button class="vol" data-x="1">' + T.voltar + '</button><p class="rod">' + T.rod + '</p></div>';
@@ -694,22 +897,22 @@ if (!raiz || !l) return;
 var r = rotulos(l);
 Array.prototype.forEach.call(raiz.querySelectorAll('a[data-k="menu"]:not([data-tpd-ok])'), function (a) {
 a.setAttribute('data-tpd-ok', '1'); a.removeAttribute('target');
-var svg = a.querySelector('svg'); a.innerHTML = (svg ? svg.outerHTML : '') + esc(r.botao);
+var svg = a.querySelector('svg'); a.innerHTML = (svg ? svg.outerHTML : '') + esc(a.classList.contains('acao') ? r.curto : r.botao);
 });
 var caras = raiz.querySelector('.caras');
 if (caras && !raiz.querySelector('.tpd-fila')) {
 var d = destaques(l);
 if (d.length) {
 var w = document.createElement('div');
-w.innerHTML = '<div class="tpd-tit"><b>' + r.fila + '</b><a data-k="menu" data-tpd-ok="1">' + T.verTudo + ' \u2192</a></div><div class="tpd-fila">' +
+w.innerHTML = '<div class="tpd-tit"><b>' + r.fila + '</b><a data-k="menu" data-tpd-ok="1">' + T.verTudo + '</a></div><div class="tpd-fila">' +
 d.map(function (x) {
 var i = l.carta.indexOf(x);
 return '<a class="tpd-c" data-k="menu" data-tpd-ok="1" data-tpd="' + i + '">' +
-(x.f ? '<i style="background-image:url(\'' + esc(x.f).replace(/'/g, '%27') + '\')"></i>' : '<i>' + r.ic + '</i>') +
-'<span>' + esc(x.n) + '</span>' + (preco(x.p) ? '<small>' + esc(preco(x.p)) + '</small>' : '<small>&nbsp;</small>') + '</a>';
+(x.f ? '<i style="background-image:url(\'' + esc(x.f).replace(/'/g, '%27') + '\')"></i>' : '') +
+'<span>' + esc(x.n) + '</span>' + (x.d && !x.f ? '<small>' + esc(x.d) + '</small>' : '') + (preco(x.p) ? '<em>' + esc(preco(x.p)) + '</em>' : '<em></em>') + '</a>';
 }).join('') + '</div>';
-var rod = raiz.querySelector('.rodape');
-if (rod) rod.parentNode.insertBefore(w, rod); else caras.parentNode.appendChild(w);
+var nota = raiz.querySelector('.nota'), rod = raiz.querySelector('.rodape');
+if (nota) nota.parentNode.insertBefore(w, nota.nextSibling); else if (rod) rod.parentNode.insertBefore(w, rod); else caras.parentNode.appendChild(w);
 }
 }
 if (!jaAbriu && q.get('ver') === 'carta') { jaAbriu = true; abrir(null); }
