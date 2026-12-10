@@ -114,7 +114,7 @@
   var IC_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h5"/></svg>';
   window.TAPUP_TX = {
     pt: {
-      como: 'Como correu hoje?', caras: ['Mal', 'Mais ou menos', 'Bem', 'Muito bem'],
+      como: 'Como correu hoje?', como_academia: 'Como está a correr na academia?', caras: ['Mal', 'Mais ou menos', 'Bem', 'Muito bem'],
       soGoogle: 'Só quero avaliar no Google →', nota: 'Um toque · sem conta, sem app',
       t_pos: 'Que bom! 😊', t_neu: 'Obrigado pela sinceridade', t_neg: 'Lamentamos muito 😔',
       s_pos: 'O que gostou mais?', s_neu: 'O que podíamos melhorar?', s_neg: 'O que correu mal?', multi: '· pode escolher vários',
@@ -134,7 +134,7 @@
       menu: IC_MENU + 'Ver o menu'
     },
     en: {
-      como: 'How was your visit today?', caras: ['Bad', 'Okay', 'Good', 'Great'],
+      como: 'How was your visit today?', como_academia: 'How is it going at the academy?', caras: ['Bad', 'Okay', 'Good', 'Great'],
       soGoogle: 'Just leave a Google review →', nota: 'One tap · no account, no app',
       t_pos: 'Glad to hear! 😊', t_neu: 'Thanks for your honesty', t_neg: 'We\'re so sorry 😔',
       s_pos: 'What did you like most?', s_neu: 'What could we do better?', s_neg: 'What went wrong?', multi: '· choose any',
@@ -181,7 +181,7 @@ if (new URLSearchParams(location.search).get('painel')) return;
 if (!window.TAPUP_TX || !document.getElementById('tapup')) { var t = (window.TAPUP_TENT = (window.TAPUP_TENT || 0) + 1); if (t < 100) setTimeout(tapupB, 50); return; }
 var TX = window.TAPUP_TX, MOTIVOS = window.TAPUP_MOTIVOS, IG = window.TAPUP_IG;
 var API = 'https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQes-PIdpN5zrkeSUveg8k-VmRqoY5TtzbxpwBM/exec';
-var PRIVACIDADE = '#'; // link da pol\u00edtica de privacidade (quando existir)
+var PRIVACIDADE = 'privacidade.html'; // politica de privacidade (pagina ao lado desta)
 var raiz = document.getElementById('tapup');
 var params = new URLSearchParams(location.search);
 var slug = (params.get('l') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
@@ -282,7 +282,7 @@ barra.style.setProperty('display', 'block', 'important');
 raiz.style.paddingBottom = '150px';
 }
 function ecraCaras() {
-var h = topo(true) + (loja && linkOk(loja.menu) ? '<a class="menuBtn" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>' : '') + '<h2>' + L.como + '</h2><div class="caras">';
+var h = topo(true) + (loja && linkOk(loja.menu) ? '<a class="menuBtn" href="' + esc(linkOk(loja.menu)) + '" target="_blank" rel="noopener" data-k="menu">' + L.menu + '</a>' : '') + '<h2>' + ((loja && L['como_' + loja.tipo]) || L.como) + '</h2><div class="caras">';
 [1, 2, 3, 4].forEach(function (n) { h += '<button class="cara' + (estado.cara === n ? ' sel' : '') + '" data-cara="' + n + '" aria-label="' + L.caras[n - 1] + '">' + cara(n) + '<span>' + L.caras[n - 1] + '</span></button>'; });
 h += '</div>' + (loja && loja.google ? '<button class="link" data-a="direto">' + L.soGoogle + '</button>' : '') + '<p class="nota">' + L.nota + '</p>' + rodape();
 mostrar('caras', h, false);
@@ -404,6 +404,7 @@ ecraCaras();
 buscar(API + '?cliente=' + encodeURIComponent(slug), function (r) {
 if (r && r.ok === false) { guardar(null); loja = null; ecraAviso(L.inativo, false); return; }
 if (!r || !r.cliente) { if (!loja) ecraAviso(L.semNet, true); return; }
+if (r.cliente.fim && r.cliente.google) { location.replace(r.cliente.google); return; }
 var mudou = JSON.stringify(r.cliente) !== JSON.stringify(loja);
 loja = r.cliente;
 guardar(loja);
