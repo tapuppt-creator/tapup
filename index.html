@@ -187,7 +187,8 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 /* letreiro (primeiro ecrã) */
 #tapup .band{position:relative;margin:-18px -18px 26px;padding:22px 18px 18px;background:var(--cor-forte) center/cover no-repeat;color:var(--sobre);border-radius:0 0 26px 26px;overflow:hidden}
 #tapup .band.foto{padding-top:120px}
-#tapup .band.foto:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.28) 55%,rgba(0,0,0,.05) 100%)}
+#tapup .band.foto:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.22) 72%,rgba(0,0,0,.30) 100%);background:linear-gradient(to top,color-mix(in srgb,var(--cor-forte) 55%,#000) 0%,color-mix(in srgb,var(--cor-forte) 35%,rgba(0,0,0,.6)) 40%,rgba(0,0,0,.18) 74%,rgba(0,0,0,.30) 100%)}
+#tapup .band.foto .nome,#tapup .band.foto .slogan{text-shadow:0 1px 12px rgba(0,0,0,.45)}
 #tapup .band > *{position:relative}
 #tapup .band-in{display:flex;align-items:center;gap:14px}
 #tapup .band .logo{width:58px;height:58px;font-size:25px;background:#fff !important;color:var(--cor-forte);box-shadow:0 0 0 3px rgba(255,255,255,.3)}
@@ -485,7 +486,9 @@ while (1.05 / (lum(forte) + 0.05) < 4.6 && f < 0.8) { f += 0.05; forte = mistura
 el.style.setProperty('--cor', hex(base));
 el.style.setProperty('--cor-forte', hex(forte));
 el.style.setProperty('--cor-clara', hex(mistura(base, [255, 255, 255], 0.86)));
-if (el === raiz && loja) { var m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = hex(forte); }
+if (el === raiz && loja) { var m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = hex(forte);
+// o \u00edcone do separador passa a ser o log\u00f3tipo do neg\u00f3cio
+if (loja.logo && /^(data:image\/|https:\/\/)/.test(loja.logo)) { var ic = document.querySelector('link[rel=icon]'); if (ic) ic.href = loja.logo; } }
 }
 function enviar(extra) {
 if (!slug) return;
@@ -631,7 +634,11 @@ mostrar('onde', h + '</div>' + rodape(), false);
 function irAoGoogle() {
 if (!loja || !linkOk(loja.google)) return;
 enviar({ google: true });
-setTimeout(function () { location.href = linkOk(loja.google); }, 250);
+var url = linkOk(loja.google);
+// dentro de outra p\u00e1gina (ex.: Google Sites) o Google n\u00e3o abre na moldura: abre num separador novo
+var emMoldura = false; try { emMoldura = window.self !== window.top; } catch (e) { emMoldura = true; }
+if (emMoldura) { var w = window.open(url, '_blank', 'noopener'); if (w) return; }
+setTimeout(function () { location.href = url; }, 250);
 }
 function clique(ev) {
 var a = ev.target.closest('a[data-k]');
