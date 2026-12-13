@@ -164,7 +164,7 @@ html,body{margin:0;padding:0;background:#fff}
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  if (!q.get('l') && !q.get('painel') && !q.get('lista')) document.getElementById('tl').className = 'on';
+  if (!q.get('l') && !q.get('painel') && !q.get('lista') && !q.get('porta')) document.getElementById('tl').className = 'on';
   else {
     var t = document.getElementById('tl'); t.parentNode.removeChild(t);
     // as páginas dos clientes e os painéis não aparecem nas pesquisas do Google
@@ -382,7 +382,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Enviar', voltar: 'Voltar', fimT: 'Obrigado!',
       fimS: function (d) { return 'A sua mensagem já chegou ' + d + '.'; },
       senha: 'Senha', copiar: 'Copiar senha', copiada: 'Copiada ✓', privacidade: 'Privacidade',
-      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.',
+      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Encoste o telemóvel à placa, ou toque no sítio onde está.',
       destaque: 'Novidade', saberMais: 'Saber mais', aCarregar: 'Só um segundo…',
       semNet: 'Não foi possível abrir a página.', tentar: 'Tentar de novo', inativo: 'Esta página não está disponível.',
       menu: IC_MENU + 'Ver o menu', wifi: 'Wi-Fi', feito: 'Feito com TapUp',
@@ -404,7 +404,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Send', voltar: 'Back', fimT: 'Thank you!',
       fimS: function () { return 'Your message has reached the manager.'; },
       senha: 'Password', copiar: 'Copy password', copiada: 'Copied ✓', privacidade: 'Privacy',
-      onde: 'Where are you?', ondeS: 'Tap the place you are at.',
+      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Hold your phone to the plate, or tap the place you are at.',
       destaque: 'What\'s new', saberMais: 'Find out more', aCarregar: 'One second…',
       semNet: 'The page could not be opened.', tentar: 'Try again', inativo: 'This page is not available.',
       menu: IC_MENU + 'See the menu', wifi: 'Wi-Fi', feito: 'Made with TapUp',
@@ -631,6 +631,19 @@ r.lista.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURICompo
 mostrar('onde', h + '</div>' + rodape(), false);
 }, 2);
 }
+// porta: o QR igual em todas as placas abre esta p\u00e1gina (dentro do Google Sites).
+// Com um s\u00f3 cliente ativo vai logo para ele; com mais, mostra "Onde est\u00e1?". L\u00ea a lista est\u00e1tica (r\u00e1pida) e s\u00f3 usa o c\u00e9rebro se faltar.
+function porta() {
+var desenhar = function (lista) {
+if (lista.length === 1) { location.replace('?l=' + encodeURIComponent(lista[0].slug)); return; }
+var h = '<h2>' + L.onde + '</h2><p class="sub" style="margin:0 0 16px">' + L.portaS + '</p><div class="lista">';
+lista.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURIComponent(c.slug) + '">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b></a>'; });
+mostrar('onde', h + '</div>' + rodape(), false);
+};
+fetch('d/_lista.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
+if (r && r.lista && r.lista.length) desenhar(r.lista); else ondeEsta();
+}, function () { ondeEsta(); });
+}
 function irAoGoogle() {
 if (!loja || !linkOk(loja.google)) return;
 enviar({ google: true });
@@ -693,7 +706,7 @@ ecraFim();
 }
 }
 raiz.addEventListener('click', clique);
-if (!slug) { if (document.getElementById('tl') && !params.get('lista')) return; ondeEsta(); return; }
+if (!slug) { if (params.get('porta')) { porta(); return; } if (document.getElementById('tl') && !params.get('lista')) return; ondeEsta(); return; }
 loja = lerGuardado();
 aplicarCores(raiz);
 ecraCaras();
