@@ -321,6 +321,12 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .pn-foto img{width:96px;height:64px;object-fit:cover;border-radius:10px;background:#efeeeb}
 #tapup .pn-b2{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;border:1.5px solid var(--linha);background:#fff;color:var(--tinta);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
 #tapup .pn-lim{display:block;width:100%;margin-top:2px;background:none;border:0;color:var(--suave);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+#tapup .pn-vis{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fff;border:1.5px dashed var(--linha);border-radius:14px;padding:10px 12px;margin:0 0 14px}
+#tapup .pn-vis p{margin:0;font-size:13.5px;line-height:1.35;color:var(--suave)}
+#tapup .pn-vis p b{color:var(--tinta);display:block;font-size:14px}
+#tapup .pn-vis button{flex:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;font-size:13.5px;background:var(--cor-forte);color:#fff;cursor:pointer}
+#tapup .pn-vis.on{border-style:solid;border-color:var(--cor-forte)}
+#tapup .pn-vis.on button{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
 #tapup .pn-msg{font-size:14px;line-height:1.45;color:var(--suave);min-height:20px}
 #tapup .pn-msg.bom{color:#2e7d4f;font-weight:650}
 #tapup .pn-c .pn-k{grid-template-columns:1fr 1fr !important}
@@ -382,7 +388,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Enviar', voltar: 'Voltar', fimT: 'Obrigado!',
       fimS: function (d) { return 'A sua mensagem já chegou ' + d + '.'; },
       senha: 'Senha', copiar: 'Copiar senha', copiada: 'Copiada ✓', privacidade: 'Privacidade',
-      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Encoste o telemóvel à placa, ou toque no sítio onde está.',
+      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Encoste o telemóvel à placa, ou toque no sítio onde está.', outro: 'Não está aqui? Escolher outro sítio',
       destaque: 'Novidade', saberMais: 'Saber mais', aCarregar: 'Só um segundo…',
       semNet: 'Não foi possível abrir a página.', tentar: 'Tentar de novo', inativo: 'Esta página não está disponível.',
       menu: IC_MENU + 'Ver o menu', wifi: 'Wi-Fi', feito: 'Feito com TapUp',
@@ -404,7 +410,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Send', voltar: 'Back', fimT: 'Thank you!',
       fimS: function () { return 'Your message has reached the manager.'; },
       senha: 'Password', copiar: 'Copy password', copiada: 'Copied ✓', privacidade: 'Privacy',
-      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Hold your phone to the plate, or tap the place you are at.',
+      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Hold your phone to the plate, or tap the place you are at.', outro: 'Not here? Choose another place',
       destaque: 'What\'s new', saberMais: 'Find out more', aCarregar: 'One second…',
       semNet: 'The page could not be opened.', tentar: 'Try again', inativo: 'This page is not available.',
       menu: IC_MENU + 'See the menu', wifi: 'Wi-Fi', feito: 'Made with TapUp',
@@ -529,7 +535,7 @@ return '<div class="band' + (loja.capa ? ' foto' : '') + '"' + (loja.capa ? ' st
 }
 return '<div class="topo">' + logoHtml(loja) + '<b>' + esc(loja.nome) + '</b></div>';
 }
-function rodape() { return '<p class="rodape"><a href="' + esc(PRIVACIDADE) + '" target="_blank" rel="noopener">' + L.privacidade + '</a><a href="./" target="_blank" rel="noopener">' + (L.feito || 'TapUp') + '</a></p>'; }
+function rodape() { var via = params.get('via'); return (slug && (via === 'visita' || via === 'porta') ? '<p class="rodape"><a href="?porta=1&escolher=1">' + L.outro + '</a></p>' : '') + '<p class="rodape"><a href="' + esc(PRIVACIDADE) + '" target="_blank" rel="noopener">' + L.privacidade + '</a><a href="./" target="_blank" rel="noopener">' + (L.feito || 'TapUp') + '</a></p>'; }
 function chip(grupo, valor, texto, sel) { return '<button class="chip' + (sel ? ' sel' : '') + '" data-g="' + grupo + '" data-v="' + esc(valor) + '">' + esc(texto) + '</button>'; }
 function extrasHtml(semAtalhos) {
 var h = '', d = loja.destaque || {};
@@ -631,18 +637,37 @@ r.lista.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURICompo
 mostrar('onde', h + '</div>' + rodape(), false);
 }, 2);
 }
-// porta: o QR igual em todas as placas abre esta p\u00e1gina (dentro do Google Sites).
-// Com um s\u00f3 cliente ativo vai logo para ele; com mais, mostra "Onde est\u00e1?". L\u00ea a lista est\u00e1tica (r\u00e1pida) e s\u00f3 usa o c\u00e9rebro se faltar.
+// porta: o QR \u00e9 igual em todas as placas e abre esta p\u00e1gina (dentro do Google Sites).
+// 1) h\u00e1 uma visita a decorrer (modo visita, ligado no painel da demonstra\u00e7\u00e3o) -> abre esse neg\u00f3cio;
+// 2) s\u00f3 h\u00e1 um cliente -> abre-o; 3) h\u00e1 v\u00e1rios -> "Onde est\u00e1?". Se o c\u00e9rebro demorar, usa a lista est\u00e1tica.
 function porta() {
-var desenhar = function (lista) {
-if (lista.length === 1) { location.replace('?l=' + encodeURIComponent(lista[0].slug)); return; }
+var escolher = params.get('escolher') === '1', feito = false, estatica = null, esperaEstatica = false;
+mostrar('onde', '<p class="aviso" style="padding-top:60px">' + L.aCarregar + '</p>', false);
+var ir = function (s, via) { feito = true; location.replace('?l=' + encodeURIComponent(s) + (via ? '&via=' + via : '') + (params.get('lang') ? '&lang=' + lang : '')); };
+var desenhar = function (lista, visita) {
+if (feito) return;
+if (!escolher && visita) { ir(visita.slug, 'visita'); return; }
+if (!escolher && lista.length === 1) { ir(lista[0].slug, ''); return; }
+var todos = (visita ? [visita] : []).concat(lista.filter(function (c) { return !visita || c.slug !== visita.slug; }));
+if (!todos.length) { feito = true; ondeEsta(); return; }
+feito = true;
 var h = '<h2>' + L.onde + '</h2><p class="sub" style="margin:0 0 16px">' + L.portaS + '</p><div class="lista">';
-lista.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURIComponent(c.slug) + '">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b></a>'; });
+todos.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURIComponent(c.slug) + '&via=porta">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b></a>'; });
 mostrar('onde', h + '</div>' + rodape(), false);
 };
+var usarEstatica = function () {
+if (feito) return;
+if (estatica === null) { esperaEstatica = true; return; }
+if (estatica.length) desenhar(estatica, null); else { feito = true; ondeEsta(); }
+};
 fetch('d/_lista.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
-if (r && r.lista && r.lista.length) desenhar(r.lista); else ondeEsta();
-}, function () { ondeEsta(); });
+estatica = (r && r.lista) || []; if (esperaEstatica) usarEstatica();
+}, function () { estatica = []; if (esperaEstatica) usarEstatica(); });
+var relogio = setTimeout(usarEstatica, 5000);
+buscar(API + '?porta=1', function (r) {
+clearTimeout(relogio);
+if (r && r.ok && r.lista) desenhar(r.lista, r.visita || null); else usarEstatica();
+}, 0);
 }
 function irAoGoogle() {
 if (!loja || !linkOk(loja.google)) return;
@@ -937,6 +962,28 @@ if (e === 'chave') return 'Este link j\u00e1 n\u00e3o \u00e9 v\u00e1lido. Pe\u00
 if (e && /foto|imagem/.test(e)) return 'N\u00e3o foi poss\u00edvel usar essa foto. Experimente outra.';
 return 'N\u00e3o foi poss\u00edvel guardar. Verifique a internet e tente de novo.';
 }
+// modo visita: o vendedor liga a placa de demonstra\u00e7\u00e3o a esta p\u00e1gina durante 20 minutos
+function ligarVisita(ate) {
+var el = document.getElementById('pn-vis'), relogio = null;
+var hora = function (t) { var d = new Date(t); return d.getHours() + 'h' + ('0' + d.getMinutes()).slice(-2); };
+var desenhar = function (t, aviso) {
+clearTimeout(relogio);
+var on = t > Date.now();
+el.className = 'pn-vis' + (on ? ' on' : '');
+el.innerHTML = '<p><b>' + (on ? 'Placa ligada at\u00e9 \u00e0s ' + hora(t) : 'Placa de demonstra\u00e7\u00e3o') + '</b>' +
+(aviso || (on ? 'O QR e o NFC da placa abrem esta p\u00e1gina.' : 'Ligue-a e o QR da placa abre esta p\u00e1gina durante 20 minutos.')) + '</p>' +
+'<button type="button">' + (on ? 'Desligar' : 'Ligar a placa') + '</button>';
+el.querySelector('button').onclick = function () {
+var b = this; b.disabled = true; b.textContent = 'Um segundo\u2026';
+pedir({ acao: on ? 'visita_fim' : 'visita' }, function (j) {
+if (j && j.ok) desenhar(j.visitaAte || 0);
+else desenhar(t, 'N\u00e3o foi poss\u00edvel. Verifique a internet e tente de novo.');
+});
+};
+if (on) relogio = setTimeout(function () { desenhar(0); }, Math.min(t - Date.now() + 500, 2147483000));
+};
+desenhar(ate);
+}
 function ligarEditor(r) {
 var $ = function (id) { return document.getElementById(id); };
 var msg = function (el, t, tipo) { el.textContent = t; el.className = 'pn-msg' + (tipo ? ' ' + tipo : ''); };
@@ -1040,6 +1087,7 @@ return;
 }
 var h = '<div class="ecra"><div class="pn-h">' + logo(c) + '<b>' + esc(c.nome) + '</b></div><p class="pn-sub">' +
 (d ? 'Preparado para si por ' + esc(r.vendedor) + ', da TapUp' : 'Painel TapUp dos \u00faltimos 30 dias') + '</p>';
+if (r.exemplo && parseFloat(r.versao) >= 2.8) h += '<div class="pn-vis" id="pn-vis"></div>';
 if (r.exemplo) h += demo(r);
 else if (!r.mes) h += card('Demonstra\u00e7\u00e3o', '<p class="pn-p" style="margin-top:0">Esta demonstra\u00e7\u00e3o ainda n\u00e3o est\u00e1 pronta.</p>');
 else {
@@ -1051,6 +1099,7 @@ if (versaoOk(r)) h += linksRelatorio(r);
 }
 raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
 if (versaoOk(r)) ligarEditor(r);
+if (document.getElementById('pn-vis')) ligarVisita(r.visitaAte || 0);
 })
 .catch(function () { raiz.innerHTML = '<p class="pn-p" style="text-align:center;padding:60px 0">Sem liga\u00e7\u00e3o. Tente de novo daqui a pouco.</p>'; });
 })();
