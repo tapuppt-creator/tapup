@@ -1087,7 +1087,7 @@ return;
 }
 var h = '<div class="ecra"><div class="pn-h">' + logo(c) + '<b>' + esc(c.nome) + '</b></div><p class="pn-sub">' +
 (d ? 'Preparado para si por ' + esc(r.vendedor) + ', da TapUp' : 'Painel TapUp dos \u00faltimos 30 dias') + '</p>';
-if (r.exemplo && parseFloat(r.versao) >= 2.8) h += '<div class="pn-vis" id="pn-vis"></div>';
+if (r.exemplo && parseFloat(r.versao) >= 2.8 && q.get('v') === '1') h += '<div class="pn-vis" id="pn-vis"></div>';
 if (r.exemplo) h += demo(r);
 else if (!r.mes) h += card('Demonstra\u00e7\u00e3o', '<p class="pn-p" style="margin-top:0">Esta demonstra\u00e7\u00e3o ainda n\u00e3o est\u00e1 pronta.</p>');
 else {
