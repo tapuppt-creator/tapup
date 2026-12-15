@@ -327,6 +327,15 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .pn-vis button{flex:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;font-size:13.5px;background:var(--cor-forte);color:#fff;cursor:pointer}
 #tapup .pn-vis.on{border-style:solid;border-color:var(--cor-forte)}
 #tapup .pn-vis.on button{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
+#tapup .pn-reg{margin:22px 0 6px;border-top:1px solid var(--linha);padding-top:10px;font-size:13.5px}
+#tapup .pn-reg summary{cursor:pointer;color:var(--suave);font-size:13px}
+#tapup .pn-reg-est{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#tapup .pn-reg-est button{border:1.5px solid var(--linha);background:#fff;border-radius:999px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--tinta)}
+#tapup .pn-reg-est button.sel{background:var(--cor-forte);border-color:var(--cor-forte);color:#fff}
+#tapup .pn-reg input,#tapup .pn-reg textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--linha);border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;margin:0 0 8px;background:#fff;color:var(--tinta)}
+#tapup .pn-reg-d{display:block;color:var(--suave);font-size:12.5px}
+#tapup .pn-reg-d input{margin-top:4px}
+#tapup .pn-reg-ok{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;background:var(--cor-forte);color:#fff;cursor:pointer;width:100%}
 #tapup .pn-msg{font-size:14px;line-height:1.45;color:var(--suave);min-height:20px}
 #tapup .pn-msg.bom{color:#2e7d4f;font-weight:650}
 #tapup .pn-c .pn-k{grid-template-columns:1fr 1fr !important}
@@ -984,6 +993,34 @@ if (on) relogio = setTimeout(function () { desenhar(0); }, Math.min(t - Date.now
 };
 desenhar(ate);
 }
+// registo da visita (s\u00f3 no link das rotas, &v=1): escreve o resultado no separador Prospe\u00e7\u00e3o
+function registo() {
+var ops = [['interessado', 'Interessado'], ['quase sim', 'Quase sim'], ['cliente', 'Fechou!'], ['dono ausente', 'Dono ausente'], ['voltar', 'Voltar'], ['n\u00e3o', 'N\u00e3o']];
+return '<details class="pn-reg" id="pn-reg"><summary>Registo da visita</summary>' +
+'<div class="pn-reg-est">' + ops.map(function (o) { return '<button type="button" data-e="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+'<input id="rg-quem" maxlength="120" placeholder="Com quem falei (ex.: o dono, a filha)">' +
+'<textarea id="rg-disse" maxlength="500" rows="2" placeholder="O que disse / obje\u00e7\u00e3o"></textarea>' +
+'<input id="rg-prox" maxlength="300" placeholder="Pr\u00f3ximo passo">' +
+'<label class="pn-reg-d">Data do pr\u00f3ximo passo <input id="rg-data" type="date"></label>' +
+'<button type="button" id="rg-ok" class="pn-reg-ok">Guardar na folha</button><p class="pn-msg" id="rg-msg"></p></details>';
+}
+function ligarRegisto() {
+var el = document.getElementById('pn-reg'); if (!el) return;
+var estado = '', msg = document.getElementById('rg-msg');
+[].forEach.call(el.querySelectorAll('.pn-reg-est button'), function (b) {
+b.onclick = function () { estado = b.getAttribute('data-e'); [].forEach.call(el.querySelectorAll('.pn-reg-est button'), function (x) { x.className = x === b ? 'sel' : ''; }); };
+});
+document.getElementById('rg-ok').onclick = function () {
+if (!estado) { msg.textContent = 'Escolha primeiro como correu.'; msg.className = 'pn-msg erro'; return; }
+var b = this; b.disabled = true; msg.textContent = 'A guardar\u2026'; msg.className = 'pn-msg';
+pedir({ acao: 'registo', estado: estado, quem: document.getElementById('rg-quem').value, disse: document.getElementById('rg-disse').value,
+proximo: document.getElementById('rg-prox').value, data: document.getElementById('rg-data').value }, function (j) {
+b.disabled = false;
+if (j && j.ok) { msg.textContent = 'Guardado na folha.'; msg.className = 'pn-msg bom'; }
+else { msg.textContent = j && j.erro === 'limite' ? 'Muitos registos hoje.' : 'N\u00e3o foi poss\u00edvel guardar. Verifique a internet.'; msg.className = 'pn-msg erro'; }
+});
+};
+}
 function ligarEditor(r) {
 var $ = function (id) { return document.getElementById(id); };
 var msg = function (el, t, tipo) { el.textContent = t; el.className = 'pn-msg' + (tipo ? ' ' + tipo : ''); };
@@ -1097,8 +1134,10 @@ if (!s.respostas && !s.google && !s.mensagens) h += card('Ainda sem respostas', 
 h += painelCompleto(s, r.anterior) + google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
 if (versaoOk(r)) h += linksRelatorio(r);
 }
+if (r.exemplo && parseFloat(r.versao) >= 2.9 && q.get('v') === '1') h += registo();
 raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
 if (versaoOk(r)) ligarEditor(r);
+ligarRegisto();
 if (document.getElementById('pn-vis')) ligarVisita(r.visitaAte || 0);
 })
 .catch(function () { raiz.innerHTML = '<p class="pn-p" style="text-align:center;padding:60px 0">Sem liga\u00e7\u00e3o. Tente de novo daqui a pouco.</p>'; });
