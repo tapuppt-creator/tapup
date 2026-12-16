@@ -327,14 +327,42 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .pn-vis button{flex:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;font-size:13.5px;background:var(--cor-forte);color:#fff;cursor:pointer}
 #tapup .pn-vis.on{border-style:solid;border-color:var(--cor-forte)}
 #tapup .pn-vis.on button{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
-#tapup .dm-t{margin:28px 0 8px;font-size:15px;color:var(--suave);font-weight:600}
-#tapup .dm-q{width:100%;box-sizing:border-box;border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;margin:0 0 8px;background:#fff;color:var(--tinta)}
-#tapup .dm-z{border-top:1px solid var(--linha);padding:10px 0}
-#tapup .dm-z summary{cursor:pointer;font-weight:600;font-size:15px}
-#tapup .dm-z summary span{color:var(--suave);font-weight:400;font-size:13px;margin-left:4px}
-#tapup .dm-l{display:flex;flex-direction:column;margin-top:6px}
-#tapup .dm{display:block;padding:9px 2px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linha);font-size:15px}
-#tapup .dm i{display:inline-block;min-width:28px;font-style:normal;color:var(--suave);font-size:13px}
+#tapup .pt{max-width:460px;margin:0 auto;padding:8px 2px 8px}
+#tapup .pt-marca{font-weight:800;letter-spacing:-.02em;font-size:15px;margin:4px 0 22px;color:var(--tinta)}
+#tapup .pt-marca::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--cor-forte);margin-right:7px;vertical-align:1px}
+#tapup .pt-h{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+#tapup .pt-sub{color:var(--suave);font-size:15px;line-height:1.45;margin:0 0 20px;max-width:34ch}
+#tapup .pt-lista{display:grid;gap:10px}
+#tapup .pt-loja{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--linha);border-radius:16px;padding:14px;text-decoration:none;color:var(--tinta);min-height:44px;transition:border-color .15s}
+#tapup .pt-loja b{flex:1;font-size:17px}
+#tapup .pt-loja:hover,#tapup .pt-loja:focus-visible{border-color:var(--cor-forte)}
+#tapup .pt-seta{width:20px;height:20px;color:var(--fraco);flex:none}
+#tapup .pt-demos{margin-top:38px;padding-top:22px;border-top:1px solid var(--linha)}
+#tapup .pt-agora{display:flex;align-items:center;gap:12px;background:var(--cor-clara);border:1.5px solid var(--cor-forte);border-radius:14px;padding:12px 14px;margin:0 0 18px;text-decoration:none;color:var(--tinta)}
+#tapup .pt-agora span{font-size:12px;font-weight:700;color:var(--cor-forte);white-space:nowrap}
+#tapup .pt-agora b{flex:1;font-size:15px}
+#tapup .pt-dh{display:flex;align-items:baseline;gap:8px}
+#tapup .pt-dh h3{font-size:17px;margin:0}
+#tapup .pt-dh span{font-size:13px;color:var(--fraco)}
+#tapup .pt-ds{font-size:13.5px;color:var(--suave);margin:4px 0 12px}
+#tapup .pt-q{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:0 12px;margin:0 0 6px}
+#tapup .pt-q:focus-within{border-color:var(--cor-forte)}
+#tapup .pt-q svg{width:18px;height:18px;color:var(--fraco);flex:none}
+#tapup .pt-q input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;padding:12px 0;color:var(--tinta);min-width:0}
+#tapup .pt-nada{font-size:14px;color:var(--suave);margin:10px 0}
+#tapup .dm-z{border-bottom:1px solid var(--linha)}
+#tapup .dm-z summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 2px;cursor:pointer;font-weight:600;font-size:15.5px}
+#tapup .dm-z summary::-webkit-details-marker{display:none}
+#tapup .dm-z summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--fraco);border-bottom:2px solid var(--fraco);transform:rotate(45deg);margin:0 4px 4px auto;transition:transform .15s}
+#tapup .dm-z[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+#tapup .dm-zn{flex:0 1 auto}
+#tapup .dm-c{font-size:12px;font-weight:600;color:var(--suave);background:var(--fundo);border-radius:999px;padding:2px 8px}
+#tapup .dm-l{display:grid;padding:0 0 10px}
+#tapup .dm{display:flex;align-items:center;gap:10px;padding:11px 4px;color:var(--tinta);text-decoration:none;font-size:15px;border-radius:10px;min-height:44px;box-sizing:border-box}
+#tapup .dm:hover,#tapup .dm:focus-visible{background:var(--fundo)}
+#tapup .dm i{font-style:normal;font-size:12px;font-weight:700;color:var(--suave);background:var(--fundo);border-radius:8px;min-width:30px;text-align:center;padding:3px 0;flex:none}
+#tapup .dm i:empty{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#tapup .dm-z summary::after,#tapup .pt-loja{transition:none}}
 #tapup .pn-reg{margin:22px 0 6px;border-top:1px solid var(--linha);padding-top:10px;font-size:13.5px}
 #tapup .pn-reg summary{cursor:pointer;color:var(--suave);font-size:13px}
 #tapup .pn-reg-est{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -405,7 +433,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Enviar', voltar: 'Voltar', fimT: 'Obrigado!',
       fimS: function (d) { return 'A sua mensagem já chegou ' + d + '.'; },
       senha: 'Senha', copiar: 'Copiar senha', copiada: 'Copiada ✓', privacidade: 'Privacidade',
-      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Encoste o telemóvel à placa, ou toque no sítio onde está.', outro: 'Não está aqui? Escolher outro sítio', demos: 'Demonstrações', demosQ: 'Procurar pelo nome',
+      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Toque no sítio onde está para dar a sua opinião, ver o menu ou ligar-se ao Wi-Fi.', outro: 'Não está aqui? Escolher outro sítio', demos: 'Demonstrações', demosQ: 'Procurar pelo nome', demosS: 'Páginas de exemplo preparadas para negócios da zona.', demosNada: 'Nenhuma demonstração com esse nome.', agora: 'A visitar agora',
       destaque: 'Novidade', saberMais: 'Saber mais', aCarregar: 'Só um segundo…',
       semNet: 'Não foi possível abrir a página.', tentar: 'Tentar de novo', inativo: 'Esta página não está disponível.',
       menu: IC_MENU + 'Ver o menu', wifi: 'Wi-Fi', feito: 'Feito com TapUp',
@@ -427,7 +455,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Send', voltar: 'Back', fimT: 'Thank you!',
       fimS: function () { return 'Your message has reached the manager.'; },
       senha: 'Password', copiar: 'Copy password', copiada: 'Copied ✓', privacidade: 'Privacy',
-      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Hold your phone to the plate, or tap the place you are at.', outro: 'Not here? Choose another place', demos: 'Demos', demosQ: 'Search by name',
+      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Tap the place you are at to leave feedback, see the menu or get the Wi-Fi.', outro: 'Not here? Choose another place', demos: 'Demos', demosQ: 'Search by name', demosS: 'Sample pages prepared for local businesses.', demosNada: 'No demo with that name.', agora: 'Visiting now',
       destaque: 'What\'s new', saberMais: 'Find out more', aCarregar: 'One second…',
       semNet: 'The page could not be opened.', tentar: 'Try again', inativo: 'This page is not available.',
       menu: IC_MENU + 'See the menu', wifi: 'Wi-Fi', feito: 'Made with TapUp',
@@ -658,46 +686,54 @@ mostrar('onde', h + '</div>' + rodape(), false);
 // 1) h\u00e1 uma visita a decorrer (modo visita, ligado no painel da demonstra\u00e7\u00e3o) -> abre esse neg\u00f3cio;
 // 2) s\u00f3 h\u00e1 um cliente -> abre-o; 3) h\u00e1 v\u00e1rios -> "Onde est\u00e1?". Se o c\u00e9rebro demorar, usa a lista est\u00e1tica.
 function porta() {
-var escolher = params.get('escolher') === '1', feito = false, estatica = null, esperaEstatica = false;
-mostrar('onde', '<p class="aviso" style="padding-top:60px">' + L.aCarregar + '</p>', false);
-var ir = function (s, via) { feito = true; location.replace('?l=' + encodeURIComponent(s) + (via ? '&via=' + via : '') + (params.get('lang') ? '&lang=' + lang : '')); };
+// o QR comum das placas abre SEMPRE esta escolha: clientes em cima, demonstra\u00e7\u00f5es por zona em baixo
+var feito = false, estatica = null, esperaEstatica = false;
+document.title = 'TapUp \u00b7 Onde est\u00e1?';
+mostrar('onde', '<div class="pt"><p class="pt-marca">TapUp</p><p class="aviso" style="padding-top:40px">' + L.aCarregar + '</p></div>', false);
+var seta = '<svg class="pt-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var desenhar = function (lista, visita) {
 if (feito) return;
-if (!escolher && visita) { ir(visita.slug, 'visita'); return; }
-var todos = (visita ? [visita] : []).concat(lista.filter(function (c) { return !visita || c.slug !== visita.slug; }));
 feito = true;
-var h = '<h2>' + L.onde + '</h2><p class="sub" style="margin:0 0 16px">' + L.portaS + '</p><div class="lista">';
-todos.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURIComponent(c.slug) + '&via=porta">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b></a>'; });
-h += '</div><div id="demos"></div>';
-mostrar('onde', h + rodape(), false);
+var h = '<div class="pt"><p class="pt-marca">TapUp</p><h2 class="pt-h">' + L.onde + '</h2><p class="pt-sub">' + L.portaS + '</p>';
+if (lista.length) {
+h += '<div class="pt-lista">';
+lista.forEach(function (c) { h += '<a class="pt-loja" href="?l=' + encodeURIComponent(c.slug) + '&via=porta">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b>' + seta + '</a>'; });
+h += '</div>';
+}
+h += '<section class="pt-demos" id="demos" aria-label="' + L.demos + '">' + (visita ? '<a class="pt-agora" href="?l=' + encodeURIComponent(visita.slug) + '&via=porta"><span>' + L.agora + '</span><b>' + esc(visita.nome) + '</b>' + seta + '</a>' : '') + '</section>';
+mostrar('onde', h + '</div>' + rodape(), false);
 demos();
 };
-// sec\u00e7\u00e3o das demonstra\u00e7\u00f5es (para as visitas): por zona e pela ordem da rota, com pesquisa
+// sec\u00e7\u00e3o das demonstra\u00e7\u00f5es: por zona e pela ordem da rota, com pesquisa
 var demos = function () {
 fetch('d/_demos.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
 var el = document.getElementById('demos'); if (!el || !r || !r.zonas) return;
-var h = '<h3 class="dm-t">' + L.demos + '</h3><input id="dm-q" class="dm-q" type="search" placeholder="' + L.demosQ + '" autocomplete="off">';
+var total = 0; r.zonas.forEach(function (z) { total += (z.demos || []).length; });
+var h = '<div class="pt-dh"><h3>' + L.demos + '</h3><span>' + total + '</span></div><p class="pt-ds">' + L.demosS + '</p>' +
+'<label class="pt-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="dm-q" type="search" placeholder="' + L.demosQ + '" autocomplete="off" aria-label="' + L.demosQ + '"></label><p class="pt-nada" id="dm-nada" hidden>' + L.demosNada + '</p>';
 r.zonas.forEach(function (z) {
 if (!z.demos || !z.demos.length) return;
-h += '<details class="dm-z"><summary>' + esc(z.zona) + ' <span>' + z.demos.length + '</span></summary><div class="dm-l">';
-z.demos.forEach(function (d) { h += '<a class="dm" data-n="' + esc((d.nome || '').toLowerCase()) + '" href="?l=' + encodeURIComponent(d.slug) + '&via=porta">' + (d.n ? '<i>' + d.n + '</i>' : '') + esc(d.nome) + '</a>'; });
+h += '<details class="dm-z"><summary><span class="dm-zn">' + esc(z.zona) + '</span><span class="dm-c">' + z.demos.length + '</span></summary><div class="dm-l">';
+z.demos.forEach(function (d) { h += '<a class="dm" data-n="' + esc((d.nome || '').toLowerCase()) + '" href="?l=' + encodeURIComponent(d.slug) + '&via=porta">' + (d.n ? '<i>' + d.n + '</i>' : '<i></i>') + '<span>' + esc(d.nome) + '</span></a>'; });
 h += '</div></details>';
 });
-el.innerHTML = h;
+el.insertAdjacentHTML('beforeend', h);
+var nada = document.getElementById('dm-nada');
 document.getElementById('dm-q').oninput = function () {
-var q = this.value.trim().toLowerCase();
+var q = this.value.trim().toLowerCase(), algum = 0;
 [].forEach.call(el.querySelectorAll('.dm-z'), function (z) {
 var vis = 0;
 [].forEach.call(z.querySelectorAll('.dm'), function (a) { var ok = !q || a.getAttribute('data-n').indexOf(q) >= 0; a.style.display = ok ? '' : 'none'; if (ok) vis++; });
-z.style.display = vis ? '' : 'none'; if (q) z.open = vis > 0;
+z.style.display = vis ? '' : 'none'; z.open = !!q && vis > 0; algum += vis;
 });
+nada.hidden = !q || algum > 0;
 };
 }, function () {});
 };
 var usarEstatica = function () {
 if (feito) return;
 if (estatica === null) { esperaEstatica = true; return; }
-if (estatica.length) desenhar(estatica, null); else { feito = true; ondeEsta(); }
+desenhar(estatica, null);
 };
 fetch('d/_lista.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
 estatica = (r && r.lista) || []; if (esperaEstatica) usarEstatica();
@@ -1009,9 +1045,9 @@ var desenhar = function (t, aviso) {
 clearTimeout(relogio);
 var on = t > Date.now();
 el.className = 'pn-vis' + (on ? ' on' : '');
-el.innerHTML = '<p><b>' + (on ? 'Placa ligada at\u00e9 \u00e0s ' + hora(t) : 'Placa de demonstra\u00e7\u00e3o') + '</b>' +
-(aviso || (on ? 'O QR e o NFC da placa abrem esta p\u00e1gina.' : 'Ligue-a e o QR da placa abre esta p\u00e1gina durante 20 minutos.')) + '</p>' +
-'<button type="button">' + (on ? 'Desligar' : 'Ligar a placa') + '</button>';
+el.innerHTML = '<p><b>' + (on ? 'No topo da lista da placa at\u00e9 \u00e0s ' + hora(t) : 'Placa de demonstra\u00e7\u00e3o') + '</b>' +
+(aviso || (on ? 'Quem ler o QR da placa v\u00ea este s\u00edtio logo em cima, nas demonstra\u00e7\u00f5es.' : 'P\u00f5e este s\u00edtio no topo da lista da placa durante 20 minutos.')) + '</p>' +
+'<button type="button">' + (on ? 'Tirar do topo' : 'P\u00f4r no topo da placa') + '</button>';
 el.querySelector('button').onclick = function () {
 var b = this; b.disabled = true; b.textContent = 'Um segundo\u2026';
 pedir({ acao: on ? 'visita_fim' : 'visita' }, function (j) {
