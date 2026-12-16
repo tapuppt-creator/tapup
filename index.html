@@ -327,6 +327,14 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .pn-vis button{flex:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;font-size:13.5px;background:var(--cor-forte);color:#fff;cursor:pointer}
 #tapup .pn-vis.on{border-style:solid;border-color:var(--cor-forte)}
 #tapup .pn-vis.on button{background:#fff;color:var(--tinta);border:1.5px solid var(--linha)}
+#tapup .dm-t{margin:28px 0 8px;font-size:15px;color:var(--suave);font-weight:600}
+#tapup .dm-q{width:100%;box-sizing:border-box;border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;margin:0 0 8px;background:#fff;color:var(--tinta)}
+#tapup .dm-z{border-top:1px solid var(--linha);padding:10px 0}
+#tapup .dm-z summary{cursor:pointer;font-weight:600;font-size:15px}
+#tapup .dm-z summary span{color:var(--suave);font-weight:400;font-size:13px;margin-left:4px}
+#tapup .dm-l{display:flex;flex-direction:column;margin-top:6px}
+#tapup .dm{display:block;padding:9px 2px;color:var(--tinta);text-decoration:none;border-bottom:1px solid var(--linha);font-size:15px}
+#tapup .dm i{display:inline-block;min-width:28px;font-style:normal;color:var(--suave);font-size:13px}
 #tapup .pn-reg{margin:22px 0 6px;border-top:1px solid var(--linha);padding-top:10px;font-size:13.5px}
 #tapup .pn-reg summary{cursor:pointer;color:var(--suave);font-size:13px}
 #tapup .pn-reg-est{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -397,7 +405,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Enviar', voltar: 'Voltar', fimT: 'Obrigado!',
       fimS: function (d) { return 'A sua mensagem já chegou ' + d + '.'; },
       senha: 'Senha', copiar: 'Copiar senha', copiada: 'Copiada ✓', privacidade: 'Privacidade',
-      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Encoste o telemóvel à placa, ou toque no sítio onde está.', outro: 'Não está aqui? Escolher outro sítio',
+      onde: 'Onde está?', ondeS: 'Toque no sítio onde está agora.', portaS: 'Encoste o telemóvel à placa, ou toque no sítio onde está.', outro: 'Não está aqui? Escolher outro sítio', demos: 'Demonstrações', demosQ: 'Procurar pelo nome',
       destaque: 'Novidade', saberMais: 'Saber mais', aCarregar: 'Só um segundo…',
       semNet: 'Não foi possível abrir a página.', tentar: 'Tentar de novo', inativo: 'Esta página não está disponível.',
       menu: IC_MENU + 'Ver o menu', wifi: 'Wi-Fi', feito: 'Feito com TapUp',
@@ -419,7 +427,7 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
       enviar: 'Send', voltar: 'Back', fimT: 'Thank you!',
       fimS: function () { return 'Your message has reached the manager.'; },
       senha: 'Password', copiar: 'Copy password', copiada: 'Copied ✓', privacidade: 'Privacy',
-      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Hold your phone to the plate, or tap the place you are at.', outro: 'Not here? Choose another place',
+      onde: 'Where are you?', ondeS: 'Tap the place you are at.', portaS: 'Hold your phone to the plate, or tap the place you are at.', outro: 'Not here? Choose another place', demos: 'Demos', demosQ: 'Search by name',
       destaque: 'What\'s new', saberMais: 'Find out more', aCarregar: 'One second…',
       semNet: 'The page could not be opened.', tentar: 'Try again', inativo: 'This page is not available.',
       menu: IC_MENU + 'See the menu', wifi: 'Wi-Fi', feito: 'Made with TapUp',
@@ -656,13 +664,35 @@ var ir = function (s, via) { feito = true; location.replace('?l=' + encodeURICom
 var desenhar = function (lista, visita) {
 if (feito) return;
 if (!escolher && visita) { ir(visita.slug, 'visita'); return; }
-if (!escolher && lista.length === 1) { ir(lista[0].slug, ''); return; }
 var todos = (visita ? [visita] : []).concat(lista.filter(function (c) { return !visita || c.slug !== visita.slug; }));
-if (!todos.length) { feito = true; ondeEsta(); return; }
 feito = true;
 var h = '<h2>' + L.onde + '</h2><p class="sub" style="margin:0 0 16px">' + L.portaS + '</p><div class="lista">';
 todos.forEach(function (c) { h += '<a class="loja" href="?l=' + encodeURIComponent(c.slug) + '&via=porta">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b></a>'; });
-mostrar('onde', h + '</div>' + rodape(), false);
+h += '</div><div id="demos"></div>';
+mostrar('onde', h + rodape(), false);
+demos();
+};
+// sec\u00e7\u00e3o das demonstra\u00e7\u00f5es (para as visitas): por zona e pela ordem da rota, com pesquisa
+var demos = function () {
+fetch('d/_demos.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
+var el = document.getElementById('demos'); if (!el || !r || !r.zonas) return;
+var h = '<h3 class="dm-t">' + L.demos + '</h3><input id="dm-q" class="dm-q" type="search" placeholder="' + L.demosQ + '" autocomplete="off">';
+r.zonas.forEach(function (z) {
+if (!z.demos || !z.demos.length) return;
+h += '<details class="dm-z"><summary>' + esc(z.zona) + ' <span>' + z.demos.length + '</span></summary><div class="dm-l">';
+z.demos.forEach(function (d) { h += '<a class="dm" data-n="' + esc((d.nome || '').toLowerCase()) + '" href="?l=' + encodeURIComponent(d.slug) + '&via=porta">' + (d.n ? '<i>' + d.n + '</i>' : '') + esc(d.nome) + '</a>'; });
+h += '</div></details>';
+});
+el.innerHTML = h;
+document.getElementById('dm-q').oninput = function () {
+var q = this.value.trim().toLowerCase();
+[].forEach.call(el.querySelectorAll('.dm-z'), function (z) {
+var vis = 0;
+[].forEach.call(z.querySelectorAll('.dm'), function (a) { var ok = !q || a.getAttribute('data-n').indexOf(q) >= 0; a.style.display = ok ? '' : 'none'; if (ok) vis++; });
+z.style.display = vis ? '' : 'none'; if (q) z.open = vis > 0;
+});
+};
+}, function () {});
 };
 var usarEstatica = function () {
 if (feito) return;
