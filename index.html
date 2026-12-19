@@ -687,13 +687,17 @@ mostrar('onde', h + '</div>' + rodape(), false);
 // 2) s\u00f3 h\u00e1 um cliente -> abre-o; 3) h\u00e1 v\u00e1rios -> "Onde est\u00e1?". Se o c\u00e9rebro demorar, usa a lista est\u00e1tica.
 function porta() {
 // o QR comum das placas abre SEMPRE esta escolha: clientes em cima, demonstra\u00e7\u00f5es por zona em baixo
-var feito = false, estatica = null, esperaEstatica = false;
+var mostrada = null, daApi = false, estatica = null;
 document.title = 'TapUp \u00b7 Onde est\u00e1?';
 mostrar('onde', '<div class="pt"><p class="pt-marca">TapUp</p><p class="aviso" style="padding-top:40px">' + L.aCarregar + '</p></div>', false);
 var seta = '<svg class="pt-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var desenhar = function (lista, visita) {
-if (feito) return;
-feito = true;
+var desenhar = function (lista, visita, api) {
+// a c\u00f3pia do site desenha logo; o c\u00e9rebro s\u00f3 redesenha se trouxer algo diferente (ex.: a demo da visita)
+if (daApi) return;
+if (api) daApi = true;
+var assinatura = JSON.stringify([(lista || []).map(function (c) { return c.slug; }), visita ? visita.slug : '']);
+if (assinatura === mostrada) return;
+mostrada = assinatura;
 var h = '<div class="pt"><p class="pt-marca">TapUp</p><h2 class="pt-h">' + L.onde + '</h2><p class="pt-sub">' + L.portaS + '</p>';
 if (lista.length) {
 h += '<div class="pt-lista">';
@@ -707,7 +711,7 @@ demos();
 // sec\u00e7\u00e3o das demonstra\u00e7\u00f5es: por zona e pela ordem da rota, com pesquisa
 var demos = function () {
 fetch('d/_demos.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
-var el = document.getElementById('demos'); if (!el || !r || !r.zonas) return;
+var el = document.getElementById('demos'); if (!el || !r || !r.zonas || el.querySelector('.pt-dh')) return;
 var total = 0; r.zonas.forEach(function (z) { total += (z.demos || []).length; });
 var h = '<div class="pt-dh"><h3>' + L.demos + '</h3><span>' + total + '</span></div><p class="pt-ds">' + L.demosS + '</p>' +
 '<label class="pt-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="dm-q" type="search" placeholder="' + L.demosQ + '" autocomplete="off" aria-label="' + L.demosQ + '"></label><p class="pt-nada" id="dm-nada" hidden>' + L.demosNada + '</p>';
@@ -730,18 +734,13 @@ nada.hidden = !q || algum > 0;
 };
 }, function () {});
 };
-var usarEstatica = function () {
-if (feito) return;
-if (estatica === null) { esperaEstatica = true; return; }
-desenhar(estatica, null);
-};
 fetch('d/_lista.json', { credentials: 'omit' }).then(function (x) { return x.ok ? x.json() : null; }).then(function (r) {
-estatica = (r && r.lista) || []; if (esperaEstatica) usarEstatica();
-}, function () { estatica = []; if (esperaEstatica) usarEstatica(); });
-var relogio = setTimeout(usarEstatica, 5000);
+estatica = (r && r.lista) || [];
+if (!daApi) desenhar(estatica, null, false);
+}, function () { estatica = []; });
 buscar(API + '?porta=1', function (r) {
-clearTimeout(relogio);
-if (r && r.ok && r.lista) desenhar(r.lista, r.visita || null); else usarEstatica();
+if (r && r.ok && r.lista) desenhar(r.lista, r.visita || null, true);
+else if (mostrada === null) desenhar(estatica || [], null, false);
 }, 0);
 }
 function irAoGoogle() {
