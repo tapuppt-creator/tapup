@@ -331,6 +331,26 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .pn-f label i{font-style:normal;font-weight:400;color:var(--fraco)}
 #tapup .pn-f input[type=text],#tapup .pn-f select,#tapup .pn-f textarea{width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--tinta);background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:11px 12px;line-height:1.35}
 #tapup .pn-f textarea{resize:vertical;min-height:84px}
+#tapup .pn-f input[type=email],#tapup .pn-f input[type=tel]{width:100%;font:inherit;font-size:16px;font-weight:400;color:var(--tinta);background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:11px 12px;line-height:1.35}
+#tapup .fi-cor{grid-template-columns:1fr auto;align-items:center}
+#tapup .fi-cor input{width:56px;height:40px;border:1.5px solid var(--linha);border-radius:10px;padding:2px;background:#fff}
+#tapup .fi-dias{display:grid;gap:10px}
+#tapup .fi-dia{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:6px;font-size:14px}
+#tapup .fi-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#tapup .fi-h input{font:inherit;font-size:15px;border:1.5px solid var(--linha);border-radius:10px;padding:7px 4px;background:#fff;color:var(--tinta);width:84px}
+#tapup .fi-p2{display:none}
+#tapup .fi-dia.com-pausa .fi-p2{display:inline}
+#tapup .fi-dia.com-pausa .fi-mais{display:none}
+#tapup .fi-mais{border:0;background:none;color:var(--cor-forte);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:4px}
+#tapup .fi-dia.fechado .fi-h{opacity:.3;pointer-events:none}
+#tapup .fi-fech{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--fraco)}
+#tapup .fi-fech input{width:18px;height:18px;accent-color:var(--cor-forte)}
+#tapup .fi-item{display:grid;grid-template-columns:104px 1fr 76px 30px;grid-template-areas:"n n p x" "s d d d";gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--linha)}
+#tapup .fi-item input{font:inherit;font-size:15px;border:1.5px solid var(--linha);border-radius:10px;padding:9px 10px;background:#fff;color:var(--tinta);min-width:0}
+#tapup .fi-item .fi-n{grid-area:n}#tapup .fi-item .fi-p{grid-area:p}#tapup .fi-item .fi-s{grid-area:s;font-size:13px}#tapup .fi-item .fi-d{grid-area:d}
+#tapup .fi-x{grid-area:x;border:0;background:none;font-size:22px;line-height:1;color:var(--fraco);cursor:pointer}
+#tapup .fi-prev{display:flex;gap:8px;flex-wrap:wrap}
+#tapup .fi-prev img{width:72px;height:72px;object-fit:cover;border-radius:10px}
 #tapup .pn-f .pn-chk{display:flex;align-items:center;gap:10px;font-weight:500}
 #tapup .pn-f .pn-chk input{width:20px;height:20px;accent-color:var(--cor-forte)}
 #tapup .pn-foto{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -898,6 +918,7 @@ var API = 'https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQ
 var CC = ['', '#b24a32', '#e3b6a3', '#a7cbb4', '#2e7a52'], CN = ['', 'Mal', 'Mais ou menos', 'Bem', 'Muito bem'];
 var MESES = ['janeiro', 'fevereiro', 'mar\u00e7o', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 var rel = /^\d{4}-\d{2}$/.test(q.get('relatorio') || '') ? q.get('relatorio') : '';
+var ficha = q.get('ficha') === '1';
 raiz.style.maxWidth = '760px';
 raiz.innerHTML = '<p class="pn-p" style="text-align:center;padding:60px 0">A carregar\u2026</p>';
 try { var mr = document.createElement('meta'); mr.name = 'robots'; mr.content = 'noindex'; document.head.appendChild(mr); } catch (e) {}
@@ -1199,6 +1220,145 @@ if (j && j.ok) { $('cp-img').style.display = 'none'; b.style.display = 'none'; m
 });
 });
 }
+// ---------- ficha da p\u00e1gina (v3.1): o dono preenche os dados verdadeiros e a TapUp rev\u00ea antes de publicar ----------
+var DIAS_F = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'S\u00e1b', 'Dom'];
+function fichaUrl() { return '?painel=' + encodeURIComponent(slug) + '&chave=' + encodeURIComponent(chave) + '&ficha=1'; }
+function fichaOk(r) { return parseFloat(r && r.versao) >= 3.1; }
+// "Seg a Sex: 9:00\u201313:00 e 14:30\u201319:00; S\u00e1b: 9:00\u201313:00; Dom: Fechado" -> um valor por dia (Seg..Dom)
+function horarioParaDias(txt) {
+var res = DIAS_F.map(function () { return null; });
+var idx = function (t) { return ['seg', 'ter', 'qua', 'qui', 'sex', 'sab', 'dom'].indexOf(String(t).trim().toLowerCase().slice(0, 3).replace('\u00e1', 'a')); };
+String(txt || '').split(/[;\n]/).forEach(function (parte) {
+var i = parte.indexOf(':'); if (i < 0) return;
+var dias = parte.slice(0, i), hs = parte.slice(i + 1), lista = [];
+dias.split(/,|\se\s/).forEach(function (pd) {
+var r = pd.split(/\sa\s/).map(idx);
+if (r.length === 2 && r[0] >= 0 && r[1] >= 0) { for (var k = r[0], n = 0; n < 7; k = (k + 1) % 7, n++) { lista.push(k); if (k === r[1]) break; } }
+else if (r[0] >= 0) lista.push(r[0]);
+});
+var t = hs.match(/\d{1,2}:\d{2}/g) || [];
+var v = /fechad/i.test(hs) ? { fechado: true } : { a1: t[0] || '', f1: t[1] || '', a2: t[2] || '', f2: t[3] || '' };
+lista.forEach(function (k) { res[k] = v; });
+});
+return res;
+}
+function diasParaHorario(arr) {
+var hm = function (x) { return String(x || '').replace(/^0(\d)/, '$1'); };
+var txt = function (v) {
+if (!v) return '';
+if (v.fechado) return 'Fechado';
+var s = v.a1 && v.f1 ? hm(v.a1) + '\u2013' + hm(v.f1) : '';
+if (v.a2 && v.f2) s += (s ? ' e ' : '') + hm(v.a2) + '\u2013' + hm(v.f2);
+return s;
+};
+var grupos = [];
+arr.forEach(function (v, i) { var t = txt(v), g = grupos[grupos.length - 1]; if (g && g.t === t && g.fim === i - 1) g.fim = i; else grupos.push({ ini: i, fim: i, t: t }); });
+return grupos.filter(function (g) { return g.t; }).map(function (g) {
+var d = g.ini === g.fim ? DIAS_F[g.ini] : (g.fim === g.ini + 1 ? DIAS_F[g.ini] + ' e ' + DIAS_F[g.fim] : DIAS_F[g.ini] + ' a ' + DIAS_F[g.fim]);
+return d + ': ' + g.t;
+}).join('; ');
+}
+function linhaCarta(i) {
+i = i || {};
+return '<div class="fi-item"><input type="text" class="fi-s" maxlength="40" placeholder="Sec\u00e7\u00e3o" value="' + esc(i.s) + '">' +
+'<input type="text" class="fi-n" maxlength="80" placeholder="Nome (ex.: Corte e barba)" value="' + esc(i.n) + '">' +
+'<input type="text" class="fi-p" maxlength="30" placeholder="Pre\u00e7o" value="' + esc(i.p) + '">' +
+'<input type="text" class="fi-d" maxlength="200" placeholder="Descri\u00e7\u00e3o (opcional)" value="' + esc(i.d) + '">' +
+'<button type="button" class="fi-x" aria-label="Tirar esta linha">\u00d7</button></div>';
+}
+function fichaHtml(r) {
+var c = r.cliente || {}, dias = horarioParaDias(c.horario), ig = c.instagram && (c.instagram.url || c.instagram) || '';
+var restaurante = c.tipo === 'restaurante' || c.tipo === 'cafe';
+var h = '<div class="pn-h">' + logo(c) + '<b>' + esc(c.nome) + '</b></div><p class="pn-sub">Os dados da sua p\u00e1gina</p>';
+h += '<p class="pn-p" style="margin-top:0">Preencha o que souber. Nada muda sozinho: a TapUp rev\u00ea tudo e deixa a p\u00e1gina pronta. Demora uns 5 minutos.</p>';
+h += card('O neg\u00f3cio', '<div class="pn-f">' +
+'<label>Nome, como quer que apare\u00e7a<input type="text" id="fi-nome" maxlength="80" value="' + esc(c.nome) + '"></label>' +
+'<label><span>Frase curta <i>(aparece por baixo do nome)</i></span><input type="text" id="fi-slogan" maxlength="120" placeholder="Ex.: Barbearia de bairro desde 2015" value="' + esc(c.slogan) + '"></label>' +
+'<label class="fi-cor">Cor da p\u00e1gina<input type="color" id="fi-cor" value="' + esc(/^#[0-9a-f]{6}$/i.test(c.cor || '') ? c.cor : '#1d1a16') + '"></label>' +
+'<label><span>Log\u00f3tipo <i>(opcional)</i></span><input type="file" accept="image/*" id="fi-logo"></label></div>');
+h += card('Hor\u00e1rio', '<p class="pn-s" style="margin:-4px 0 10px">Deixe em branco os dias que n\u00e3o souber. Se fecha para almo\u00e7o, carregue em \u00ab+ pausa\u00bb.</p><div class="fi-dias">' +
+DIAS_F.map(function (d, i) {
+var v = dias[i] || {}, f = !!v.fechado;
+return '<div class="fi-dia' + (f ? ' fechado' : '') + (v.a2 ? ' com-pausa' : '') + '" data-i="' + i + '"><b>' + d + '</b>' +
+'<span class="fi-h"><input type="time" class="a1" value="' + esc(v.a1 && v.a1.length === 4 ? '0' + v.a1 : v.a1) + '"> \u2013 <input type="time" class="f1" value="' + esc(v.f1 && v.f1.length === 4 ? '0' + v.f1 : v.f1) + '">' +
+'<span class="fi-p2"> e <input type="time" class="a2" value="' + esc(v.a2 && v.a2.length === 4 ? '0' + v.a2 : v.a2) + '"> \u2013 <input type="time" class="f2" value="' + esc(v.f2 && v.f2.length === 4 ? '0' + v.f2 : v.f2) + '"></span>' +
+'<button type="button" class="fi-mais">+ pausa</button></span>' +
+'<label class="fi-fech"><input type="checkbox" class="fe"' + (f ? ' checked' : '') + '> Fechado</label></div>';
+}).join('') + '</div>');
+h += card('Contactos', '<div class="pn-f">' +
+'<label><span>Morada <i>(para o bot\u00e3o \u00abComo chegar\u00bb)</i></span><input type="text" id="fi-morada" maxlength="160" value="' + esc(c.morada) + '"></label>' +
+'<label><span>Telefone <i>(para o bot\u00e3o \u00abLigar\u00bb)</i></span><input type="tel" id="fi-tel" maxlength="30" value="' + esc(c.telefone) + '"></label>' +
+'<label><span>Instagram <i>(opcional)</i></span><input type="text" id="fi-ig" maxlength="120" placeholder="@conta" value="' + esc(ig) + '"></label>' +
+'<label><span>Email do respons\u00e1vel <i>(recebe os avisos e o relat\u00f3rio; n\u00e3o aparece na p\u00e1gina)</i></span><input type="email" id="fi-email" maxlength="120"></label>' +
+'<label><span>WhatsApp do respons\u00e1vel <i>(s\u00f3 para a TapUp; n\u00e3o aparece na p\u00e1gina)</i></span><input type="tel" id="fi-whats" maxlength="30"></label>' +
+'<label><span>Wi-Fi para os clientes <i>(opcional)</i></span><input type="text" id="fi-wrede" maxlength="60" placeholder="Nome da rede" value="' + esc(c.wifiRede) + '"></label>' +
+'<label><span>Senha do Wi-Fi <i>(opcional)</i></span><input type="text" id="fi-wsenha" maxlength="60"></label>' +
+'<label><span>Nomes da equipa <i>(para saber quem atendeu; separados por v\u00edrgulas)</i></span><input type="text" id="fi-equipa" maxlength="300" value="' + esc((c.equipa || []).join(', ')) + '"></label></div>');
+h += card(restaurante ? 'Menu e pre\u00e7os' : 'Servi\u00e7os e pre\u00e7os', '<p class="pn-s" style="margin:-4px 0 10px">Uma linha por ' + (restaurante ? 'prato ou bebida' : 'servi\u00e7o') + '. Pode deixar o pre\u00e7o em branco.</p>' +
+'<div id="fi-carta">' + ((c.carta || []).length ? c.carta.map(function (i) { return linhaCarta({ s: i.s, n: i.n, p: i.p, d: i.d }); }).join('') : linhaCarta() + linhaCarta()) + '</div>' +
+'<button type="button" class="pn-b2" id="fi-add">+ Acrescentar linha</button>');
+h += card('Fotos', '<div class="pn-f"><label><span>At\u00e9 3 fotos <i>(o espa\u00e7o, a montra, trabalhos ou pratos)</i></span><input type="file" accept="image/*" multiple id="fi-fotos"></label>' +
+'<div class="fi-prev" id="fi-prev"></div>' +
+'<label><span>Mais alguma coisa que queira na p\u00e1gina? <i>(opcional)</i></span><textarea id="fi-notas" maxlength="1000" rows="3"></textarea></label></div>');
+h += '<button type="button" class="pn-big" id="fi-ok">Enviar para a TapUp</button><p class="pn-msg" id="fi-msg"></p>';
+return h;
+}
+function ligarFicha(r) {
+var $ = function (id) { return document.getElementById(id); };
+var msg = function (t, tipo) { var el = $('fi-msg'); el.textContent = t; el.className = 'pn-msg' + (tipo ? ' ' + tipo : ''); };
+var ligarLinha = function (el) { el.querySelector('.fi-x').onclick = function () { el.parentNode.removeChild(el); }; };
+[].forEach.call(document.querySelectorAll('.fi-item'), ligarLinha);
+$('fi-add').onclick = function () {
+var d = document.createElement('div'); d.innerHTML = linhaCarta(); var el = d.firstChild;
+$('fi-carta').appendChild(el); ligarLinha(el); el.querySelector('.fi-n').focus();
+};
+[].forEach.call(document.querySelectorAll('.fi-dia'), function (el) {
+el.querySelector('.fe').onchange = function () { el.className = el.className.replace(' fechado', '') + (this.checked ? ' fechado' : ''); };
+el.querySelector('.fi-mais').onclick = function () { el.className += ' com-pausa'; };
+});
+$('fi-fotos').onchange = function () {
+var fs = [].slice.call(this.files || [], 0, 3);
+$('fi-prev').innerHTML = fs.map(function (f) { return '<img alt="" src="' + URL.createObjectURL(f) + '">'; }).join('');
+if ((this.files || []).length > 3) msg('S\u00f3 v\u00e3o as 3 primeiras fotos.');
+};
+var reduzirTodas = function (files, cb, acc) {
+acc = acc || [];
+if (!files.length) return cb(acc);
+reduzir(files[0], function (u) { if (u) acc.push(u); reduzirTodas(files.slice(1), cb, acc); });
+};
+$('fi-ok').onclick = function () {
+var b = this, nome = $('fi-nome').value.trim(), email = $('fi-email').value.trim();
+if (!nome) { msg('Escreva o nome do neg\u00f3cio.', 'erro'); $('fi-nome').focus(); return; }
+if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('O email n\u00e3o parece certo. Confirme, por favor.', 'erro'); $('fi-email').focus(); return; }
+var dias = [].map.call(document.querySelectorAll('.fi-dia'), function (el) {
+var g = function (k) { return el.querySelector('.' + k).value; };
+if (el.querySelector('.fe').checked) return { fechado: true };
+return g('a1') || g('a2') ? { a1: g('a1'), f1: g('f1'), a2: g('a2'), f2: g('f2') } : null;
+});
+var carta = [].map.call(document.querySelectorAll('.fi-item'), function (el) {
+var g = function (k) { return el.querySelector('.' + k).value.trim(); };
+return { s: g('fi-s'), n: g('fi-n'), p: g('fi-p'), d: g('fi-d') };
+}).filter(function (i) { return i.n; });
+var dados = { nome: nome, slogan: $('fi-slogan').value.trim(), cor: $('fi-cor').value, horario: diasParaHorario(dias), morada: $('fi-morada').value.trim(),
+telefone: $('fi-tel').value.trim(), instagram: $('fi-ig').value.trim(), email: email, whatsapp: $('fi-whats').value.trim(),
+wifi_rede: $('fi-wrede').value.trim(), wifi_senha: $('fi-wsenha').value.trim(), equipa: $('fi-equipa').value.trim(), notas: $('fi-notas').value.trim(), carta: carta };
+var logoF = $('fi-logo').files && $('fi-logo').files[0], fotosF = [].slice.call($('fi-fotos').files || [], 0, 3);
+b.disabled = true; msg(logoF || fotosF.length ? 'A preparar as fotos\u2026' : 'A enviar\u2026');
+reduzirTodas(logoF ? [logoF] : [], function (lg) {
+reduzirTodas(fotosF, function (fts) {
+msg('A enviar\u2026 (com fotos pode demorar uns segundos)');
+pedir({ acao: 'ficha', dados: dados, logo: lg[0] || '', fotos: fts }, function (j) {
+b.disabled = false;
+if (j && j.ok) {
+raiz.innerHTML = '<div class="ecra"><div class="pn-c" id="fi-feito" style="margin-top:40px"><h3>Recebido, obrigado!</h3><p class="pn-p" style="margin-top:0">A TapUp vai rever os dados e deixar a p\u00e1gina de ' + esc(nome) + ' pronta. Avisamos quando estiver.</p>' +
+'<a class="pn-big" href="' + esc(baseDe(r)) + '?l=' + encodeURIComponent(slug) + '">Ver a p\u00e1gina</a></div><p class="rodape">TapUp</p></div>';
+window.scrollTo(0, 0);
+} else msg(j && j.erro === 'vazio' ? 'Escreva o nome do neg\u00f3cio.' : erroTxt(j), 'erro');
+});
+});
+});
+};
+}
 function linksRelatorio(r) {
 var hoje = new Date(), este = mesChave(hoje), ant = mesChave(new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1));
 var url = function (k) { return '?painel=' + encodeURIComponent(slug) + '&chave=' + encodeURIComponent(chave) + '&relatorio=' + k; };
@@ -1217,6 +1377,7 @@ h += '<div class="pn-c"><span class="pn-pill" style="background:' + CC[1] + '">M
 (m.mesa ? '<p class="pn-p" style="margin-top:2px"><b>Mesa ' + esc(m.mesa) + '</b>, com o cliente ainda sentado</p>' : '') + '<div class="pn-q">\u201c' + esc(m.texto || '') + '\u201d</div><span class="pn-a">Responder no WhatsApp</span><span class="pn-a">Ligar</span></div>';
 h += '<p class="pn-tt">E todas as semanas, o seu painel</p><span class="pn-x">Exemplo com n\u00fameros fict\u00edcios</span>' + painelCompleto(ex, ex.anterior);
 if (versaoOk(r)) h += linksRelatorio(r).replace('Relat\u00f3rio do m\u00eas', 'E todos os meses, um relat\u00f3rio para guardar');
+if (fichaOk(r)) h += card('A sua p\u00e1gina a s\u00e9rio', '<p class="pn-p" style="margin-top:0">Preencha aqui os dados verdadeiros (hor\u00e1rio, servi\u00e7os e pre\u00e7os, fotos) e n\u00f3s deixamos a p\u00e1gina pronta. S\u00e3o uns 5 minutos.</p><a class="pn-big" id="pn-ficha" href="' + fichaUrl() + '">Preencher os dados da minha p\u00e1gina</a>');
 var z = zap(r.contacto);
 h += '<div class="pn-c" style="border-color:var(--cor-forte);margin-top:18px"><h3>Para come\u00e7ar</h3><p style="font-size:28px;font-weight:800">' + esc(r.preco) + '</p>' +
 '<p class="pn-p" style="margin-top:2px">Pre\u00e7o de fundador, fixo durante 12 meses, s\u00f3 para os primeiros 20 neg\u00f3cios.</p>' +
@@ -1247,6 +1408,12 @@ if (!r || !r.ok) { raiz.innerHTML = '<p class="pn-p" style="text-align:center;pa
 var c = r.cliente, d = !!r.exemplo || r.estado === 'demo' || r.estado === 'exemplo';
 cores(c.cor);
 document.title = c.nome + ' \u00b7 ' + (r.relatorio ? 'Relat\u00f3rio' : 'Painel TapUp');
+if (ficha && fichaOk(r) && !r.relatorio) {
+document.title = c.nome + ' \u00b7 Dados da p\u00e1gina';
+raiz.innerHTML = '<div class="ecra">' + fichaHtml(r) + '<p class="rodape">TapUp</p></div>';
+ligarFicha(r);
+return;
+}
 if (r.relatorio) {
 raiz.innerHTML = '<div class="ecra">' + relatorio(r) + '</div>';
 var b = document.getElementById('rel-pdf'); if (b) b.addEventListener('click', function () { window.print(); });
@@ -1265,6 +1432,7 @@ if (!temDados && !novo) h += card('Ainda sem respostas', '<p class="pn-p" style=
 if (temDados || !novo) h += painelCompleto(s, r.anterior);
 h += google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
 if (versaoOk(r)) h += linksRelatorio(r);
+if (fichaOk(r)) h += card('Mudar a p\u00e1gina', '<p class="pn-s" style="margin:-4px 0 0">Novo hor\u00e1rio, servi\u00e7os, pre\u00e7os ou fotos? <a href="' + fichaUrl() + '">Envie-nos aqui</a> e n\u00f3s tratamos.</p>');
 }
 if (r.exemplo && parseFloat(r.versao) >= 2.9 && q.get('v') === '1') h += registo();
 raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
