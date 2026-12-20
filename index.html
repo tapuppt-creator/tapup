@@ -313,6 +313,10 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .pn-ok{margin:10px 0 0;padding:0;list-style:none}
 #tapup .pn-ok li{margin:9px 0;font-size:15px;padding-left:24px;position:relative}
 #tapup .pn-ok li:before{content:"";position:absolute;left:2px;top:5px;width:12px;height:7px;border-left:2px solid var(--cor-forte);border-bottom:2px solid var(--cor-forte);transform:rotate(-45deg)}
+#tapup .pn-passos{margin:14px 0 4px;padding:0;list-style:none;counter-reset:passo}
+#tapup .pn-passos li{counter-increment:passo;position:relative;padding:0 0 0 38px;margin:0 0 12px;font-size:15px;line-height:1.45;color:#46423c}
+#tapup .pn-passos li:before{content:counter(passo);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--cor-forte);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+#tapup .pn-passos b{color:#1d1a16}
 #tapup .pn-two{display:grid;grid-template-columns:1fr;gap:0 12px}
 #tapup .pn-pill{display:inline-block;padding:5px 11px;border-radius:999px;color:#fff;font-weight:700;font-size:13px}
 #tapup .pn-q{margin:10px 0;padding:12px 14px;border-left:3px solid #b3412e;background:var(--fundo);border-radius:4px 12px 12px 4px;font-size:15px;line-height:1.45}
@@ -994,6 +998,19 @@ var d = g.avaliacoesInicio != null ? g.avaliacoes - g.avaliacoesInicio : null;
 return card('Google', '<div class="pn-k" style="margin:0">' + tile(num(g.nota) + ' \u2605', 'nota') +
 tile(g.avaliacoes + (d > 0 ? ' <span class="up">+' + d + '</span>' : ''), 'avalia\u00e7\u00f5es' + (g.avaliacoesInicio != null ? ' (eram ' + g.avaliacoesInicio + ')' : '')) + '</div>');
 }
+// cliente novo (menos de 5 respostas em 60 dias): boas-vindas e primeiros passos em vez de n\u00fameros a zero
+function boasVindas(r, s, a) {
+var c = r.cliente, g = r.google || {}, z = zap(r.contacto);
+if ((s.respostas || 0) + ((a && a.respostas) || 0) >= 5) return '';
+var h = '<p class="pn-p" style="margin-top:0">A placa j\u00e1 est\u00e1 a trabalhar. Cada cliente que encosta o telem\u00f3vel conta aqui: como correu, o que elogiam, do que se queixam e quem foi avaliar ao Google.</p>' +
+'<ol class="pn-passos"><li><b>Placa \u00e0 vista de quem paga.</b> Ao lado da caixa ou no balc\u00e3o, virada para o cliente.</li>' +
+'<li><b>Convidar todos os clientes, n\u00e3o s\u00f3 os contentes.</b> Uma frase chega: \u00abSe puder, diga-nos como correu. Demora 10 segundos.\u00bb</li>' +
+'<li><b>Experimentar uma vez.</b> Encoste o seu telem\u00f3vel \u00e0 placa e escolha uma cara para ver o que o cliente v\u00ea.</li></ol>' +
+(s.respostas ? '<p class="pn-s">J\u00e1 ' + (s.respostas === 1 ? 'chegou 1 resposta' : 'chegaram ' + s.respostas + ' respostas') + '. Os gr\u00e1ficos ficam completos a partir das 5.</p>' : '<p class="pn-s">Os n\u00fameros aparecem aqui logo a seguir \u00e0s primeiras respostas.</p>');
+if (g.avaliacoes != null) h += '<p class="pn-s" style="margin-top:6px">Ponto de partida no Google: ' + num(g.notaInicio != null ? g.notaInicio : g.nota) + ' \u2605 com ' + (g.avaliacoesInicio != null ? g.avaliacoesInicio : g.avaliacoes) + ' avalia\u00e7\u00f5es. Daqui para a frente mostramos quantas a placa trouxe.</p>';
+if (z) h += '<a class="pn-big" target="_blank" rel="noopener" href="https://wa.me/' + z + '?text=' + encodeURIComponent('Ol\u00e1 ' + r.vendedor + '! Tenho uma d\u00favida sobre o painel da TapUp (' + c.nome + ').') + '">Falar com o ' + esc(r.vendedor) + '</a>';
+return card(s.respostas ? 'Os primeiros dias' : 'Bem-vindo \u00e0 TapUp', h, 'pn-novo');
+}
 function painelCompleto(s, a) {
 return kpis(s, a) + caras(s.caras) + motivos(s) + mesas(s.mesas) + equipa(s.equipa) + novos(s) + msgs(s.msgs) + cliques(s.cliques);
 }
@@ -1209,8 +1226,8 @@ function relatorio(r) {
 var c = r.cliente, R = r.relatorio, s = R.atual, a = R.anterior || {};
 var h = '<div class="rel-h">' + logo(c, 52) + '<div><b>' + esc(c.nome) + '</b><span>Relat\u00f3rio de ' + mesTxt(R.mes) + '</span></div></div>';
 if (R.exemplo) h += '<span class="pn-x">Exemplo com n\u00fameros fict\u00edcios</span>';
-if (!s.respostas && !s.google && !s.mensagens) h += card('Sem respostas neste m\u00eas', '<p class="pn-p" style="margin-top:0">Quando os clientes encostarem o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
-h += kpis(s, a) + caras(s.caras) + motivos(s) + mesas(s.mesas) + equipa(s.equipa) + novos(s) + cliques(s.cliques);
+if (!R.exemplo && !s.respostas && !s.google && !s.mensagens) h += card('Sem respostas neste m\u00eas', '<p class="pn-p" style="margin-top:0">Quando os clientes encostarem o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui. Fica abaixo o ponto de partida no Google, para comparar no pr\u00f3ximo relat\u00f3rio.</p>');
+else h += kpis(s, a) + caras(s.caras) + motivos(s) + mesas(s.mesas) + equipa(s.equipa) + novos(s) + cliques(s.cliques);
 if (!R.exemplo) h += google(r.google);
 if (r.google && (r.google.concorrentes || []).length) h += raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos');
 var con = conselhos(s, a);
@@ -1238,10 +1255,12 @@ if (r.exemplo && parseFloat(r.versao) >= 2.8 && q.get('v') === '1') h += '<div c
 if (r.exemplo) h += demo(r);
 else if (!r.mes) h += card('Demonstra\u00e7\u00e3o', '<p class="pn-p" style="margin-top:0">Esta demonstra\u00e7\u00e3o ainda n\u00e3o est\u00e1 pronta.</p>');
 else {
-var s = r.mes;
+var s = r.mes, novo = boasVindas(r, s, r.anterior), temDados = s.respostas || s.google || s.mensagens;
+h += novo;
 if (versaoOk(r)) h += editor(r) + editorCapa(r);
-if (!s.respostas && !s.google && !s.mensagens) h += card('Ainda sem respostas', '<p class="pn-p" style="margin-top:0">Quando os clientes come\u00e7arem a encostar o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
-h += painelCompleto(s, r.anterior) + google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
+if (!temDados && !novo) h += card('Ainda sem respostas', '<p class="pn-p" style="margin-top:0">Quando os clientes come\u00e7arem a encostar o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
+if (temDados || !novo) h += painelCompleto(s, r.anterior);
+h += google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
 if (versaoOk(r)) h += linksRelatorio(r);
 }
 if (r.exemplo && parseFloat(r.versao) >= 2.9 && q.get('v') === '1') h += registo();
