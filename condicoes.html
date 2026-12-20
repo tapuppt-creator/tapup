@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TapUp · Condições do serviço</title>
+<meta property="og:title" content="TapUp · Condições do serviço">
+<meta property="og:description" content="10 € por mês, sem fidelização. Tudo o que inclui, como se paga e como se cancela.">
+<link rel="icon" href="logo.png">
+<style>
+body{margin:0;background:#fff;color:#1d1a16;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:17px;margin:28px 0 6px}
+p,li{font-size:15.5px;color:#3a352f}
+ul{padding-left:20px}
+li{margin:4px 0}
+small{color:#8a837a}
+a{color:#1d1a16}
+.box{background:#f6f3ee;border-radius:14px;padding:14px 16px;margin-top:16px}
+.box p{margin:0}
+.precos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.precos div{border:1px solid #e6e1d8;border-radius:14px;padding:12px 14px}
+.precos b{display:block;font-size:24px;letter-spacing:-.01em}
+.precos span{font-size:13.5px;color:#6b645b}
+@media print{.box{border:1px solid #ccc}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Condições do serviço</h1>
+<small>Última atualização: 20 de dezembro de 2026 (versão 1)</small>
+
+<div class="box"><p><b>Em resumo:</b> 10 € por mês, sem fidelização. A placa paga-se uma vez. <span data-ate="2026-12-31">Quem começar em dezembro só paga a primeira mensalidade em fevereiro.</span> Cancela quando quiser, com uma mensagem.</p></div>
+
+<h2>O que inclui</h2>
+<ul>
+<li>A placa TapUp no balcão (encostar o telemóvel ou ler o QR), instalada por nós.</li>
+<li>A página do seu negócio: horário, morada com o caminho, contactos, menu ou serviços com preços, Wi-Fi, destaque do dia e o botão para avaliar no Google.</li>
+<li>O painel com as respostas dos seus clientes, atualizado na hora, e o relatório do mês para guardar em PDF.</li>
+<li>Um aviso por email quando um cliente sai insatisfeito ou deixa uma mensagem.</li>
+<li>Mudanças na página feitas por nós sempre que pedir (menu, preços, horário, fotos). O destaque e a foto de capa pode mudá-los sozinho no painel.</li>
+</ul>
+
+<h2>Preço</h2>
+<div class="precos">
+<div><b>10 €</b><span>por mês. Preço de fundador, só para os primeiros 20 negócios e fixo durante 12 meses.</span></div>
+<div><b>25 €</b><span>por placa, pago uma vez. Placas extra (por exemplo, nas mesas) também a 25 € cada.</span></div>
+</div>
+<p data-ate="2026-12-31">Oferta de dezembro: quem começar até 31 de dezembro de 2026 não paga mensalidade até 31 de janeiro de 2027. A primeira mensalidade é a de fevereiro.</p>
+
+<h2>Pagamento</h2>
+<ul>
+<li>Por MB Way ou transferência bancária, no início de cada mês.</li>
+<li>Mandamos um lembrete no dia 1 e outro no dia 5, se ainda faltar.</li>
+<li>Passamos fatura de todos os pagamentos.</li>
+</ul>
+
+<h2>Sem fidelização</h2>
+<p>Pode cancelar quando quiser, por mensagem ou email. Não há multas nem prazo mínimo. O mês já pago mantém-se até ao fim. Depois disso a página e o painel deixam de funcionar: a placa fica consigo, mas deixa de abrir a página.</p>
+
+<h2>Se um pagamento falhar</h2>
+<p>Avisamos primeiro. Se a mensalidade não estiver paga até ao dia 15, a página e o painel ficam suspensos. Voltam a funcionar no dia em que o pagamento chegar, sem perder nada.</p>
+
+<h2>Exclusividade na zona</h2>
+<p>Enquanto for cliente, não instalamos a TapUp noutro negócio do mesmo tipo na sua zona.</p>
+
+<h2>Os dados dos seus clientes</h2>
+<p>As respostas e mensagens dos seus clientes pertencem ao seu negócio. A TapUp trata-as em seu nome, só para o painel, os avisos e o relatório, como manda o RGPD. Não as vendemos nem as partilhamos. Pode pedir uma cópia, ou que sejam apagadas, quando quiser. O que os seus clientes leem sobre isto está na <a href="privacidade.html">página de privacidade</a>.</p>
+
+<h2>O que não prometemos</h2>
+<ul>
+<li>Não garantimos um número de avaliações nem uma nota no Google. Isso depende dos seus clientes.</li>
+<li>Nunca escrevemos avaliações falsas nem escolhemos quem pode avaliar: o botão do Google está disponível para todos, como a Google exige.</li>
+</ul>
+
+<h2>Contacto</h2>
+<p>Mateus Alves, TapUp. WhatsApp <a href="https://wa.me/351911110578">911 110 578</a> · <a href="mailto:tapup.pt@gmail.com">tapup.pt@gmail.com</a></p>
+</main>
+<script>
+// a oferta de dezembro desaparece sozinha depois da data
+(function () { var h = new Date(); [].forEach.call(document.querySelectorAll('[data-ate]'), function (e) { var d = e.getAttribute('data-ate').split('-'); if (h > new Date(+d[0], +d[1] - 1, +d[2], 23, 59, 59)) e.parentNode.removeChild(e); }); })();
+</script>
+</body>
+</html>

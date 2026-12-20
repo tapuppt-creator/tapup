@@ -145,12 +145,14 @@ html,body{margin:0;padding:0;background:#fff}
   <section><div class="w">
     <h2>Preço de fundador.</h2>
     <div class="preco">
-      <div class="valor">9,90 €<small>por mês</small></div>
+      <div class="valor">10 €<small>por mês</small></div>
       <div class="condicoes">
         <span>Só para os primeiros 20 negócios, fixo durante 12 meses</span>
-        <span>O primeiro mês é grátis</span>
+        <span data-ate="2026-12-31">Quem começar em dezembro só paga a partir de fevereiro</span>
+        <span>Placa a 25 €, paga uma vez</span>
         <span>Sem fidelização</span>
         <span>Instalação e atualizações incluídas</span>
+        <span><a href="condicoes.html">Ver as condições todas</a></span>
       </div>
     </div>
     <div class="ctas"><a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20experimentar%20a%20TapUp." target="_blank" rel="noopener">Quero experimentar</a></div>
@@ -158,7 +160,7 @@ html,body{margin:0;padding:0;background:#fff}
 
   <footer><div class="w">
     <span>TapUp, Matosinhos</span>
-    <nav><a href="mailto:tapup.pt@gmail.com">tapup.pt@gmail.com</a><a href="privacidade.html">Privacidade</a><a href="?lista=1">Está num cliente TapUp?</a></nav>
+    <nav><a href="mailto:tapup.pt@gmail.com">tapup.pt@gmail.com</a><a href="condicoes.html">Condições</a><a href="privacidade.html">Privacidade</a><a href="?lista=1">Está num cliente TapUp?</a></nav>
   </div></footer>
 </main>
 <script>
@@ -1218,7 +1220,8 @@ if (versaoOk(r)) h += linksRelatorio(r).replace('Relat\u00f3rio do m\u00eas', 'E
 var z = zap(r.contacto);
 h += '<div class="pn-c" style="border-color:var(--cor-forte);margin-top:18px"><h3>Para come\u00e7ar</h3><p style="font-size:28px;font-weight:800">' + esc(r.preco) + '</p>' +
 '<p class="pn-p" style="margin-top:2px">Pre\u00e7o de fundador, fixo durante 12 meses, s\u00f3 para os primeiros 20 neg\u00f3cios.</p>' +
-'<ul class="pn-ok"><li>1.\u00ba m\u00eas gr\u00e1tis</li><li>Sem fideliza\u00e7\u00e3o: cancela quando quiser</li><li>Atualizamos o menu e respondemos \u00e0s avalia\u00e7\u00f5es por si</li><li>N\u00f3s instalamos tudo, n\u00e3o tem de fazer nada</li></ul>' +
+'<ul class="pn-ok"><li>' + (new Date() < new Date(2027, 0, 1) ? 'Gr\u00e1tis at\u00e9 31 de janeiro' : '1.\u00ba m\u00eas gr\u00e1tis') + '</li><li>Placa a 25 \u20ac, paga uma vez</li><li>Sem fideliza\u00e7\u00e3o: cancela quando quiser</li><li>Atualizamos o menu e respondemos \u00e0s avalia\u00e7\u00f5es por si</li><li>N\u00f3s instalamos tudo, n\u00e3o tem de fazer nada</li></ul>' +
+'<p class="pn-s" style="margin-top:10px"><a href="' + esc(base) + 'condicoes.html" target="_blank" rel="noopener">Ver as condi\u00e7\u00f5es do servi\u00e7o</a></p>' +
 (z ? '<a class="pn-big" target="_blank" rel="noopener" href="https://wa.me/' + z + '?text=' + encodeURIComponent('Ol\u00e1 ' + r.vendedor + '! Quero come\u00e7ar com a TapUp (' + c.nome + ').') + '">Quero come\u00e7ar</a>' : '') + '</div>';
 return h;
 }
@@ -1431,5 +1434,6 @@ ligar();
 })();
 </script>
 
+<script>/* a oferta de dezembro desaparece sozinha depois da data */(function(){var h=new Date();[].forEach.call(document.querySelectorAll('[data-ate]'),function(e){var d=e.getAttribute('data-ate').split('-');if(h>new Date(+d[0],+d[1]-1,+d[2],23,59,59))e.parentNode.removeChild(e);});})();</script>
 </body>
 </html>
