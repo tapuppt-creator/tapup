@@ -1,0 +1,54 @@
+name: Verificar TapUp
+
+# Testa todos os dias o site, as páginas e o "cérebro" (Apps Script). Só lê, não muda nada.
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verificar.yml']
+
+permissions: {}
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Testar os seis endereços
+        shell: bash
+        run: |
+          SITE='https://tapuppt-creator.github.io/tapup'
+          CEREBRO='https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQes-PIdpN5zrkeSUveg8k-VmRqoY5TtzbxpwBM/exec'
+          falhas=0
+
+          # testar NOME ENDEREÇO TEXTO... : segue redirecionamentos, exige 200 e todos os textos; tenta duas vezes
+          testar() {
+            local nome="$1" url="$2" tentativa info erro t
+            shift 2
+            for tentativa in 1 2; do
+              erro=''
+              : > corpo
+              info=$(curl -sSL --max-time 45 -o corpo -w '%{http_code} %{url_effective}' "$url" 2> erro.txt) || erro="ligação: $(tr '\n' ' ' < erro.txt)"
+              if [ -z "$erro" ] && [ "${info%% *}" != 200 ]; then erro="HTTP ${info%% *}"; fi
+              if [ -z "$erro" ]; then
+                for t in "$@"; do grep -qF -- "$t" corpo || erro="falta o texto $t"; done
+              fi
+              if [ -z "$erro" ]; then echo "OK     $nome (tentativa $tentativa)"; return; fi
+              echo "FALHA  $nome (tentativa $tentativa): $erro"
+              if [ "$tentativa" = 1 ]; then sleep 20; fi
+            done
+            echo "::error title=Falhou: $nome::$erro"
+            falhas=$((falhas + 1))
+          }
+
+          testar 'Site'             "$SITE/"                    'TapUp'
+          testar 'Dados da Alecrim' "$SITE/d/alecrim.json"      'Academia Alecrim'
+          testar 'Cérebro'          "$CEREBRO?cliente=alecrim"  '"ok":true' '"versao"'
+          testar 'Porta do QR'      "$CEREBRO?porta=1"          '"ok":true'
+          testar 'Endereço curto'   "$SITE/alecrim/"            'Academia Alecrim'
+          testar 'Condições'        "$SITE/condicoes.html"      'TapUp'
+
+          if [ "$falhas" -gt 0 ]; then echo "$falhas teste(s) falharam."; exit 1; fi
+          echo 'Tudo a funcionar.'
