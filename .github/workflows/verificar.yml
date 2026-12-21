@@ -19,7 +19,7 @@ jobs:
       - name: Testar os seis endereços
         shell: bash
         run: |
-          SITE='https://tapuppt-creator.github.io/tapup'
+          SITE='https://tapup.pt'
           CEREBRO='https://script.google.com/macros/s/AKfycbxMVHjBervwLB9EVt8x9z-2BbxjqQes-PIdpN5zrkeSUveg8k-VmRqoY5TtzbxpwBM/exec'
           falhas=0
 
