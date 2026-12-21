@@ -6,10 +6,10 @@
 <title>TapUp · O balcão digital do seu negócio</title>
 <meta name="description" content="Uma placa no balcão que abre, no telemóvel do cliente, o menu, o Wi-Fi, o Instagram e as reservas do seu negócio. E diz-lhe como os clientes saíram.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://tapuppt-creator.github.io/tapup/">
+<meta property="og:url" content="https://tapup.pt/">
 <meta property="og:title" content="TapUp · O balcão digital do seu negócio">
 <meta property="og:description" content="Menu, Wi-Fi, reservas e a opinião dos clientes, num toque no balcão.">
-<meta property="og:image" content="https://tapuppt-creator.github.io/tapup/partilha.png">
+<meta property="og:image" content="https://tapup.pt/partilha.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_PT">
@@ -350,6 +350,8 @@ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Hel
 #tapup .fi-item .fi-n{grid-area:n}#tapup .fi-item .fi-p{grid-area:p}#tapup .fi-item .fi-s{grid-area:s;font-size:13px}#tapup .fi-item .fi-d{grid-area:d}
 #tapup .fi-x{grid-area:x;border:0;background:none;font-size:22px;line-height:1;color:var(--fraco);cursor:pointer}
 #tapup .fi-prev{display:flex;gap:8px;flex-wrap:wrap}
+#tapup .pn-aviso{border-color:#d9a441;background:#fdf6e7}
+#tapup .pn-aviso h3{color:#8a5a00}
 #tapup .fi-prev img{width:72px;height:72px;object-fit:cover;border-radius:10px}
 #tapup .pn-f .pn-chk{display:flex;align-items:center;gap:10px;font-weight:500}
 #tapup .pn-f .pn-chk input{width:20px;height:20px;accent-color:var(--cor-forte)}
@@ -771,12 +773,18 @@ if (assinatura === mostrada) return;
 mostrada = assinatura;
 var h = '<div class="pt"><p class="pt-marca">TapUp</p><h2 class="pt-h">' + L.onde + '</h2><p class="pt-sub">' + L.portaS + '</p>';
 if (lista.length) {
+// n.\u00ba 20: com muitos clientes aparece uma pesquisa por cima da lista (por ordem alfab\u00e9tica)
+var muitos = lista.length >= 6;
+if (muitos) { lista = lista.slice().sort(function (a, b) { return String(a.nome).localeCompare(String(b.nome), 'pt'); });
+h += '<label class="pt-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="pt-q" type="search" placeholder="' + L.demosQ + '" autocomplete="off" aria-label="' + L.demosQ + '"></label>'; }
 h += '<div class="pt-lista">';
-lista.forEach(function (c) { h += '<a class="pt-loja" href="?l=' + encodeURIComponent(c.slug) + '&via=porta">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b>' + seta + '</a>'; });
+lista.forEach(function (c) { h += '<a class="pt-loja" data-n="' + esc(String(c.nome || '').toLowerCase()) + '" href="?l=' + encodeURIComponent(c.slug) + '&via=porta">' + logoHtml(c) + '<b>' + esc(c.nome) + '</b>' + seta + '</a>'; });
 h += '</div>';
 }
 h += '<section class="pt-demos" id="demos" aria-label="' + L.demos + '">' + (visita ? '<a class="pt-agora" href="?l=' + encodeURIComponent(visita.slug) + '&via=porta"><span>' + L.agora + '</span><b>' + esc(visita.nome) + '</b>' + seta + '</a>' : '') + '</section>';
 mostrar('onde', h + '</div>' + rodape(), false);
+var pq = document.getElementById('pt-q');
+if (pq) pq.oninput = function () { var q = this.value.trim().toLowerCase(); [].forEach.call(document.querySelectorAll('.pt-loja'), function (a) { a.style.display = !q || a.getAttribute('data-n').indexOf(q) >= 0 ? '' : 'none'; }); };
 demos();
 };
 // sec\u00e7\u00e3o das demonstra\u00e7\u00f5es: por zona e pela ordem da rota, com pesquisa
@@ -1118,6 +1126,7 @@ var e = j && j.erro;
 if (e === 'vazio') return 'Escreva pelo menos o t\u00edtulo.';
 if (e === 'limite') return 'Muitas mudan\u00e7as hoje. Tente amanh\u00e3 ou fale com a TapUp.';
 if (e === 'chave') return 'Este link j\u00e1 n\u00e3o \u00e9 v\u00e1lido. Pe\u00e7a um novo \u00e0 TapUp.';
+if (e === 'suspenso') return 'O servi\u00e7o est\u00e1 em pausa at\u00e9 a mensalidade ser paga.';
 if (e && /foto|imagem/.test(e)) return 'N\u00e3o foi poss\u00edvel usar essa foto. Experimente outra.';
 return 'N\u00e3o foi poss\u00edvel guardar. Verifique a internet e tente de novo.';
 }
@@ -1258,6 +1267,29 @@ var d = g.ini === g.fim ? DIAS_F[g.ini] : (g.fim === g.ini + 1 ? DIAS_F[g.ini] +
 return d + ': ' + g.t;
 }).join('; ');
 }
+function diasHtml(dias) {
+return '<div class="fi-dias">' + DIAS_F.map(function (d, i) {
+var v = dias[i] || {}, f = !!v.fechado;
+return '<div class="fi-dia' + (f ? ' fechado' : '') + (v.a2 ? ' com-pausa' : '') + '" data-i="' + i + '"><b>' + d + '</b>' +
+'<span class="fi-h"><input type="time" class="a1" value="' + esc(v.a1 && v.a1.length === 4 ? '0' + v.a1 : v.a1) + '"> \u2013 <input type="time" class="f1" value="' + esc(v.f1 && v.f1.length === 4 ? '0' + v.f1 : v.f1) + '">' +
+'<span class="fi-p2"> e <input type="time" class="a2" value="' + esc(v.a2 && v.a2.length === 4 ? '0' + v.a2 : v.a2) + '"> \u2013 <input type="time" class="f2" value="' + esc(v.f2 && v.f2.length === 4 ? '0' + v.f2 : v.f2) + '"></span>' +
+'<button type="button" class="fi-mais">+ pausa</button></span>' +
+'<label class="fi-fech"><input type="checkbox" class="fe"' + (f ? ' checked' : '') + '> Fechado</label></div>';
+}).join('') + '</div>';
+}
+function ligarDias(raizDias) {
+[].forEach.call(raizDias.querySelectorAll('.fi-dia'), function (el) {
+el.querySelector('.fe').onchange = function () { el.className = el.className.replace(' fechado', '') + (this.checked ? ' fechado' : ''); };
+el.querySelector('.fi-mais').onclick = function () { el.className += ' com-pausa'; };
+});
+}
+function lerDias(raizDias) {
+return [].map.call(raizDias.querySelectorAll('.fi-dia'), function (el) {
+var g = function (k) { return el.querySelector('.' + k).value; };
+if (el.querySelector('.fe').checked) return { fechado: true };
+return g('a1') || g('a2') ? { a1: g('a1'), f1: g('f1'), a2: g('a2'), f2: g('f2') } : null;
+});
+}
 function linhaCarta(i) {
 i = i || {};
 return '<div class="fi-item"><input type="text" class="fi-s" maxlength="40" placeholder="Sec\u00e7\u00e3o" value="' + esc(i.s) + '">' +
@@ -1276,15 +1308,7 @@ h += card('O neg\u00f3cio', '<div class="pn-f">' +
 '<label><span>Frase curta <i>(aparece por baixo do nome)</i></span><input type="text" id="fi-slogan" maxlength="120" placeholder="Ex.: Barbearia de bairro desde 2015" value="' + esc(c.slogan) + '"></label>' +
 '<label class="fi-cor">Cor da p\u00e1gina<input type="color" id="fi-cor" value="' + esc(/^#[0-9a-f]{6}$/i.test(c.cor || '') ? c.cor : '#1d1a16') + '"></label>' +
 '<label><span>Log\u00f3tipo <i>(opcional)</i></span><input type="file" accept="image/*" id="fi-logo"></label></div>');
-h += card('Hor\u00e1rio', '<p class="pn-s" style="margin:-4px 0 10px">Deixe em branco os dias que n\u00e3o souber. Se fecha para almo\u00e7o, carregue em \u00ab+ pausa\u00bb.</p><div class="fi-dias">' +
-DIAS_F.map(function (d, i) {
-var v = dias[i] || {}, f = !!v.fechado;
-return '<div class="fi-dia' + (f ? ' fechado' : '') + (v.a2 ? ' com-pausa' : '') + '" data-i="' + i + '"><b>' + d + '</b>' +
-'<span class="fi-h"><input type="time" class="a1" value="' + esc(v.a1 && v.a1.length === 4 ? '0' + v.a1 : v.a1) + '"> \u2013 <input type="time" class="f1" value="' + esc(v.f1 && v.f1.length === 4 ? '0' + v.f1 : v.f1) + '">' +
-'<span class="fi-p2"> e <input type="time" class="a2" value="' + esc(v.a2 && v.a2.length === 4 ? '0' + v.a2 : v.a2) + '"> \u2013 <input type="time" class="f2" value="' + esc(v.f2 && v.f2.length === 4 ? '0' + v.f2 : v.f2) + '"></span>' +
-'<button type="button" class="fi-mais">+ pausa</button></span>' +
-'<label class="fi-fech"><input type="checkbox" class="fe"' + (f ? ' checked' : '') + '> Fechado</label></div>';
-}).join('') + '</div>');
+h += card('Hor\u00e1rio', '<p class="pn-s" style="margin:-4px 0 10px">Deixe em branco os dias que n\u00e3o souber. Se fecha para almo\u00e7o, carregue em \u00ab+ pausa\u00bb.</p>' + diasHtml(dias));
 h += card('Contactos', '<div class="pn-f">' +
 '<label><span>Morada <i>(para o bot\u00e3o \u00abComo chegar\u00bb)</i></span><input type="text" id="fi-morada" maxlength="160" value="' + esc(c.morada) + '"></label>' +
 '<label><span>Telefone <i>(para o bot\u00e3o \u00abLigar\u00bb)</i></span><input type="tel" id="fi-tel" maxlength="30" value="' + esc(c.telefone) + '"></label>' +
@@ -1312,10 +1336,7 @@ $('fi-add').onclick = function () {
 var d = document.createElement('div'); d.innerHTML = linhaCarta(); var el = d.firstChild;
 $('fi-carta').appendChild(el); ligarLinha(el); el.querySelector('.fi-n').focus();
 };
-[].forEach.call(document.querySelectorAll('.fi-dia'), function (el) {
-el.querySelector('.fe').onchange = function () { el.className = el.className.replace(' fechado', '') + (this.checked ? ' fechado' : ''); };
-el.querySelector('.fi-mais').onclick = function () { el.className += ' com-pausa'; };
-});
+ligarDias(raiz);
 $('fi-fotos').onchange = function () {
 var fs = [].slice.call(this.files || [], 0, 3);
 $('fi-prev').innerHTML = fs.map(function (f) { return '<img alt="" src="' + URL.createObjectURL(f) + '">'; }).join('');
@@ -1330,11 +1351,7 @@ $('fi-ok').onclick = function () {
 var b = this, nome = $('fi-nome').value.trim(), email = $('fi-email').value.trim();
 if (!nome) { msg('Escreva o nome do neg\u00f3cio.', 'erro'); $('fi-nome').focus(); return; }
 if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg('O email n\u00e3o parece certo. Confirme, por favor.', 'erro'); $('fi-email').focus(); return; }
-var dias = [].map.call(document.querySelectorAll('.fi-dia'), function (el) {
-var g = function (k) { return el.querySelector('.' + k).value; };
-if (el.querySelector('.fe').checked) return { fechado: true };
-return g('a1') || g('a2') ? { a1: g('a1'), f1: g('f1'), a2: g('a2'), f2: g('f2') } : null;
-});
+var dias = lerDias(raiz);
 var carta = [].map.call(document.querySelectorAll('.fi-item'), function (el) {
 var g = function (k) { return el.querySelector('.' + k).value.trim(); };
 return { s: g('fi-s'), n: g('fi-n'), p: g('fi-p'), d: g('fi-d') };
@@ -1358,6 +1375,38 @@ window.scrollTo(0, 0);
 });
 });
 };
+}
+function infoOk(r) { return parseFloat(r && r.versao) >= 3.2; }
+function editorInfo(r) {
+var c = r.cliente || {};
+return card('Hor\u00e1rio, telefone e Wi-Fi', '<p class="pn-s" style="margin:-4px 0 10px">O que mudar aqui aparece logo na p\u00e1gina.</p><div id="in-dias">' + diasHtml(horarioParaDias(c.horario)) + '</div>' +
+'<div class="pn-f" style="margin-top:14px"><label><span>Telefone <i>(bot\u00e3o \u00abLigar\u00bb)</i></span><input type="tel" id="in-tel" maxlength="30" value="' + esc(c.telefone) + '"></label>' +
+'<label><span>Rede Wi-Fi <i>(opcional)</i></span><input type="text" id="in-wr" maxlength="60" value="' + esc(c.wifiRede) + '"></label>' +
+'<label><span>Senha do Wi-Fi <i>(opcional)</i></span><input type="text" id="in-ws" maxlength="60" value="' + esc(c.wifiSenha) + '"></label>' +
+'<button type="button" class="pn-big" id="in-ok">Guardar na p\u00e1gina</button><p class="pn-msg" id="in-msg"></p></div>', 'pn-info');
+}
+function ligarInfo(r) {
+var el = document.getElementById('pn-info'); if (!el) return;
+ligarDias(el);
+document.getElementById('in-ok').onclick = function () {
+var b = this, m = document.getElementById('in-msg');
+b.disabled = true; m.textContent = 'A guardar\u2026'; m.className = 'pn-msg';
+pedir({ acao: 'info', horario: diasParaHorario(lerDias(document.getElementById('in-dias'))), telefone: document.getElementById('in-tel').value.trim(),
+wifi_rede: document.getElementById('in-wr').value.trim(), wifi_senha: document.getElementById('in-ws').value.trim() }, function (j) {
+b.disabled = false;
+if (j && j.ok) { r.cliente = j.cliente; m.textContent = 'Guardado. J\u00e1 aparece na p\u00e1gina.'; m.className = 'pn-msg bom'; }
+else { m.textContent = erroTxt(j); m.className = 'pn-msg erro'; }
+});
+};
+}
+function suspensoHtml(r) {
+var c = r.cliente, z = zap(r.contacto);
+return card('Servi\u00e7o em pausa', '<p class="pn-p" style="margin-top:0">A p\u00e1gina e o painel de ' + esc(c.nome) + ' est\u00e3o em pausa porque a mensalidade ficou por pagar. N\u00e3o se perdeu nada: volta tudo no dia em que o pagamento chegar.</p>' +
+(z ? '<a class="pn-big" target="_blank" rel="noopener" href="https://wa.me/' + z + '?text=' + encodeURIComponent('Ol\u00e1 ' + r.vendedor + '! Quero reativar a p\u00e1gina da TapUp (' + c.nome + ').') + '">Falar com o ' + esc(r.vendedor) + '</a>' : ''), 'pn-susp');
+}
+function avisoPagamentoHtml(r) {
+var d = String(r.avisoPagamento || '').split('-');
+return '<div class="pn-c pn-aviso" id="pn-aviso"><h3>Mensalidade por pagar</h3><p class="pn-p" style="margin-top:0">Para a p\u00e1gina n\u00e3o parar, fa\u00e7a o pagamento at\u00e9 ' + d[2] + '/' + d[1] + ' (MB Way ou transfer\u00eancia). Se j\u00e1 pagou, ignore esta mensagem.</p></div>';
 }
 function linksRelatorio(r) {
 var hoje = new Date(), este = mesChave(hoje), ant = mesChave(new Date(hoje.getFullYear(), hoje.getMonth() - 1, 1));
@@ -1422,12 +1471,15 @@ return;
 var h = '<div class="ecra"><div class="pn-h">' + logo(c) + '<b>' + esc(c.nome) + '</b></div><p class="pn-sub">' +
 (d ? 'Preparado para si por ' + esc(r.vendedor) + ', da TapUp' : 'Painel TapUp dos \u00faltimos 30 dias') + '</p>';
 if (r.exemplo && parseFloat(r.versao) >= 2.8 && q.get('v') === '1') h += '<div class="pn-vis" id="pn-vis"></div>';
-if (r.exemplo) h += demo(r);
+if (r.suspenso) h += suspensoHtml(r);
+else if (r.exemplo) h += demo(r);
 else if (!r.mes) h += card('Demonstra\u00e7\u00e3o', '<p class="pn-p" style="margin-top:0">Esta demonstra\u00e7\u00e3o ainda n\u00e3o est\u00e1 pronta.</p>');
 else {
 var s = r.mes, novo = boasVindas(r, s, r.anterior), temDados = s.respostas || s.google || s.mensagens;
+if (r.avisoPagamento) h += avisoPagamentoHtml(r);
 h += novo;
 if (versaoOk(r)) h += editor(r) + editorCapa(r);
+if (infoOk(r)) h += editorInfo(r);
 if (!temDados && !novo) h += card('Ainda sem respostas', '<p class="pn-p" style="margin-top:0">Quando os clientes come\u00e7arem a encostar o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
 if (temDados || !novo) h += painelCompleto(s, r.anterior);
 h += google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
@@ -1436,7 +1488,8 @@ if (fichaOk(r)) h += card('Mudar a p\u00e1gina', '<p class="pn-s" style="margin:
 }
 if (r.exemplo && parseFloat(r.versao) >= 2.9 && q.get('v') === '1') h += registo();
 raiz.innerHTML = h + '<p class="rodape">TapUp</p></div>';
-if (versaoOk(r)) ligarEditor(r);
+if (versaoOk(r) && !r.suspenso) ligarEditor(r);
+if (!r.suspenso) ligarInfo(r);
 ligarRegisto();
 if (document.getElementById('pn-vis')) ligarVisita(r.visitaAte || 0);
 })
