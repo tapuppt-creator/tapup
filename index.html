@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TapUp · O balcão digital do seu negócio</title>
-<meta name="description" content="Uma placa no balcão que abre, no telemóvel do cliente, o menu, o Wi-Fi, o Instagram e as reservas do seu negócio. E diz-lhe como os clientes saíram.">
+<title>TapUp · Ouça cada cliente. Cresça com cada visita.</title>
+<meta name="description" content="Uma placa no balcão que abre a página do seu negócio no telemóvel do cliente, recolhe a opinião de cada visita e traz mais avaliações no Google.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tapup.pt/">
-<meta property="og:title" content="TapUp · O balcão digital do seu negócio">
-<meta property="og:description" content="Menu, Wi-Fi, reservas e a opinião dos clientes, num toque no balcão.">
+<meta property="og:title" content="TapUp · Ouça cada cliente. Cresça com cada visita.">
+<meta property="og:description" content="A opinião de cada cliente e mais avaliações no Google, num toque no balcão.">
 <meta property="og:image" content="https://tapup.pt/partilha.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -87,23 +87,41 @@ html,body{margin:0;padding:0;background:#fff}
   #tl section{padding:84px 0}
 }
 @media (min-width:1000px){#tl .grelha.q{grid-template-columns:repeat(4,1fr)}}
+#tl h1{max-width:16ch}
+#tl .setor{display:grid;gap:14px;margin-top:30px}
+#tl .setor .item{padding:26px;display:flex;flex-direction:column}
+#tl .setor h3{font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-bottom:16px}
+#tl .lista{list-style:none;display:grid;gap:10px;margin-bottom:22px;flex:1}
+#tl .lista li{display:flex;gap:11px;align-items:baseline;font-size:15px;color:var(--s)}
+#tl .lista li:before{content:"";flex:none;width:10px;height:6px;border-left:2px solid #000;border-bottom:2px solid #000;transform:translateY(-3px) rotate(-45deg)}
+#tl .setor .b2{align-self:flex-start}
+#tl .depois{font-size:16px;color:var(--s);margin-top:30px;max-width:56ch;border-left:3px solid #000;padding-left:16px}
+#tl .faq{margin-top:26px;max-width:760px}
+#tl .faq details{border-top:1px solid var(--l);padding:18px 0}
+#tl .faq details:last-child{border-bottom:1px solid var(--l)}
+#tl .faq summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:18px}
+#tl .faq summary::-webkit-details-marker{display:none}
+#tl .faq summary:after{content:"+";font-weight:400;font-size:24px;line-height:1;flex:none}
+#tl .faq details[open] summary:after{content:"\2013"}
+#tl .faq p{font-size:15px;color:var(--s);margin-top:10px;max-width:62ch}
+@media (min-width:760px){#tl .setor{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){#tl .grelha.t{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <main id="tl">
   <header><div class="w">
     <a class="marca" href="./"><img src="logo.png" alt="">TapUp</a>
-    <a class="falar" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20saber%20mais%20sobre%20a%20TapUp." target="_blank" rel="noopener">Falar connosco</a>
+    <a class="falar" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Gostava%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20da%20TapUp." target="_blank" rel="noopener">Falar connosco</a>
   </div></header>
 
   <div class="hero"><div class="w">
     <div>
-      <h1>O balcão digital do seu negócio.</h1>
-      <p class="lead">Uma placa no balcão abre, no telemóvel do cliente, o seu menu, o Wi-Fi, o Instagram e as reservas. E diz-lhe, todos os dias, como os clientes saíram.</p>
+      <h1>Ouça cada cliente.<br>Cresça com cada&nbsp;visita.</h1>
+      <p class="lead">Uma placa no balcão que abre a página do seu negócio no telemóvel do cliente. Ele diz como foi atendido e deixa a avaliação no Google. O seu negócio fica a saber, todos os dias, o que os clientes pensam.</p>
       <div class="ctas">
-        <a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20saber%20mais%20sobre%20a%20TapUp." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>Falar com o Mateus</a>
-        <a class="b2" href="?l=cafe-demo">Exemplo: café</a>
-        <a class="b2" href="?l=barbearia-demo">Exemplo: barbearia</a>
+        <a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Gostava%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20da%20TapUp." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>Marcar uma demonstração</a>
+        <a class="b2" href="#setores">Ver exemplos</a>
       </div>
     </div>
     <div class="cena" aria-hidden="true">
@@ -113,50 +131,79 @@ html,body{margin:0;padding:0;background:#fff}
   </div></div>
 
   <section class="cinza"><div class="w">
-    <h2>O que o seu cliente encontra.</h2>
-    <p class="intro">Encosta o telemóvel à placa ou lê o QR. Não precisa de conta nem de aplicação.</p>
-    <div class="grelha q">
-      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h5"/></svg><b>O menu e os pratos da casa</b><p>Com preços e fotos, sempre atualizado. Num barbeiro, os serviços e preços.</p></div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.3" r="1.1" fill="currentColor"/></svg><b>O Wi-Fi, sem perguntar</b><p>A rede e a senha à mão, com um botão para copiar.</p></div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 3.5 6.2 2.5 2.5 0 0 1 5 3.5z"/></svg><b>Horário, caminho e contacto</b><p>Aberto hoje até que horas e «Ligar» num toque; quem recebe o link por WhatsApp ou Instagram tem também «Como chegar». E reservar, marcar o próximo corte ou seguir no Instagram.</p></div>
-      <div class="item"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="17"/><circle cx="14.6" cy="16.4" r="1.3" fill="currentColor"/><circle cx="25.4" cy="16.4" r="1.3" fill="currentColor"/><path d="M13.5 24.2 Q20 29.6 26.5 24.2"/></svg><b>Dizer como correu</b><p>Em dois segundos. E, a quem quiser, um toque para avaliar no Google.</p></div>
-    </div>
-  </div></section>
-
-  <section><div class="w">
-    <h2>O que o dono recebe.</h2>
-    <p class="intro">Sem instalar nada e sem mudar a maneira de trabalhar.</p>
-    <div class="grelha">
-      <div class="item"><b>Um aviso quando alguém sai insatisfeito</b><p>Por email, com o motivo e, se o cliente quiser, o contacto para lhe responder.</p></div>
-      <div class="item"><b>Um resumo todas as segundas-feiras</b><p>Quantos clientes responderam, o que mais elogiam e do que se queixam.</p></div>
-      <div class="item"><b>Mais clientes novos pelo Google</b><p>Mais avaliações e melhor nota ajudam a aparecer primeiro a quem procura na zona.</p></div>
-      <div class="item"><b>O seu negócio ao lado dos vizinhos</b><p>Todos os meses, a sua nota e as suas avaliações comparadas com as da concorrência.</p></div>
-    </div>
-  </div></section>
-
-  <section class="cinza"><div class="w">
-    <h2>Como começa.</h2>
+    <h2>Como funciona.</h2>
+    <p class="intro">Três passos, menos de um minuto. O cliente não precisa de instalar nada nem de criar conta.</p>
     <ol class="passos">
-      <li><div><b>Montamos a sua página e instalamos a placa</b><p>Preenche os dados num formulário de 5 minutos (ou dá-nos o menu ao balcão) e instalamos a placa em 15 minutos.</p></div></li>
-      <li><div><b>Os clientes encostam o telemóvel</b><p>Funciona em iPhone e Android, e quem não tem NFC lê o QR.</p></div></li>
-      <li><div><b>Recebe os avisos e o resumo</b><p>O horário, o Wi-Fi e o destaque muda-os sozinho no painel. Menu ou preços novos? Envia pelo painel e nós tratamos.</p></div></li>
+      <li><div><b>O cliente encosta o telemóvel à placa</b><p>Ou aponta a câmara ao código QR. Funciona em qualquer iPhone ou Android.</p></div></li>
+      <li><div><b>Abre a página do seu negócio</b><p>Com a informação que os clientes procuram: menu ou serviços com preços, horário, Wi-Fi, contactos e as novidades da casa.</p></div></li>
+      <li><div><b>Diz como correu</b><p>Escolhe como foi atendido, em dois segundos, e pode deixar a avaliação no Google com um toque. Se algo correu mal, pode escrever-lhe uma mensagem privada.</p></div></li>
     </ol>
   </div></section>
 
   <section><div class="w">
+    <h2>O que o seu negócio ganha.</h2>
+    <p class="intro">A opinião dos clientes deixa de se perder à porta e passa a trabalhar para si.</p>
+    <div class="grelha t">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><b>Mais avaliações no Google</b><p>O cliente avalia no momento, ainda ao balcão, com a experiência fresca. Mais avaliações e uma nota mais alta põem o seu negócio à frente nas pesquisas da zona.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><b>Um aviso antes de o problema crescer</b><p>Quando um cliente sai insatisfeito, recebe um email com o motivo. Pode resolver a situação antes de ela chegar ao Google.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><b>A opinião de todos, não só de quem reclama</b><p>Todas as respostas ficam guardadas no seu painel: o que os clientes elogiam, do que se queixam, se é a primeira visita e como conheceram o espaço.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5a7 7 0 0 1 14 0"/><path d="M15.5 15.5l1.6 1.6 3-3"/></svg><b>O desempenho de cada profissional</b><p>O cliente indica quem o atendeu. Fica a saber quem deixa os clientes mais satisfeitos e onde a equipa pode melhorar.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7.5 15l3.5-4 3 2.5 5-6"/></svg><b>Um relatório todos os meses</b><p>A evolução da satisfação, das avaliações e da nota no Google, comparada com a dos negócios vizinhos.</p></div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/><path d="M9 7h6M9 10.5h4"/></svg><b>Uma página profissional para o seu negócio</b><p>Toda a informação num só sítio e sempre atualizada. Pode partilhá-la também no Instagram, no WhatsApp e no perfil do Google.</p></div>
+    </div>
+  </div></section>
+
+  <section class="cinza" id="setores"><div class="w">
+    <h2>Pensada para o seu tipo de negócio.</h2>
+    <p class="intro">A página mostra o que interessa aos seus clientes, e nada mais.</p>
+    <div class="setor">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.4-3.3 4-3.3 7.2V13H17"/></svg><h3>Restaurantes, cafés e pastelarias</h3>
+        <ul class="lista"><li>Menu com fotos e preços, fácil de consultar à mesa</li><li>Pratos da casa e sugestão do dia em destaque</li><li>Wi-Fi com botão para copiar a senha</li><li>Reserva de mesa num toque</li><li>Placas também nas mesas, se quiser, para saber como correu em cada uma</li></ul>
+        <a class="b2" href="?l=cafe-demo">Ver o exemplo de um café</a>
+      </div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6.5" r="2.7"/><circle cx="6" cy="17.5" r="2.7"/><path d="M8.2 8.2 20 19M8.2 15.8 20 5"/></svg><h3>Barbearias, cabeleireiros e estética</h3>
+        <ul class="lista"><li>Serviços e preços sempre à vista</li><li>Botão para marcar a próxima visita: Booksy, Fresha, WhatsApp ou telefone</li><li>Avaliação por profissional: o cliente escolhe quem o atendeu</li><li>Ligação ao Instagram, com os seus trabalhos</li><li>Novidades e promoções em destaque</li></ul>
+        <a class="b2" href="?l=barbearia-demo">Ver o exemplo de uma barbearia</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <h2>Começar é simples.</h2>
+    <ol class="passos">
+      <li><div><b>Visitamos o seu negócio</b><p>Mostramos a página já preparada para si e respondemos a todas as dúvidas, sem compromisso.</p></div></li>
+      <li><div><b>Preparamos a sua página</b><p>Envia-nos os dados e as fotos num formulário de 5 minutos, ou entrega-nos tudo ao balcão. O resto fica connosco.</p></div></li>
+      <li><div><b>Instalamos a placa</b><p>Em 15 minutos, testada à sua frente. A partir desse dia, as respostas dos clientes chegam ao seu painel.</p></div></li>
+    </ol>
+    <p class="depois">No dia a dia, o horário, o Wi-Fi e o destaque mudam-se no painel em segundos. Para alterar o menu ou os preços, basta pedir-nos.</p>
+  </div></section>
+
+  <section class="cinza"><div class="w">
     <h2>Preço de fundador.</h2>
     <div class="preco">
       <div class="valor">10 €<small>por mês</small></div>
       <div class="condicoes">
-        <span>Só para os primeiros 20 negócios, fixo durante 12 meses</span>
-        <span data-ate="2026-12-31">Quem começar em dezembro só paga a partir de fevereiro</span>
-        <span>Placa a 25 €, paga uma vez</span>
-        <span>Sem fidelização</span>
-        <span>Instalação e atualizações incluídas</span>
-        <span><a href="condicoes.html">Ver as condições todas</a></span>
+        <span>Para os primeiros 20 negócios, fixo durante 12 meses</span>
+        <span data-ate="2026-12-31">Quem começar até 31 de dezembro só paga a partir de fevereiro</span>
+        <span>Placa: 25 €, pagos uma única vez</span>
+        <span>Página, instalação e alterações incluídas</span>
+        <span>Sem fidelização: pode cancelar quando quiser</span>
+        <span><a href="condicoes.html">Consultar as condições completas</a></span>
       </div>
     </div>
-    <div class="ctas"><a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Queria%20experimentar%20a%20TapUp." target="_blank" rel="noopener">Quero experimentar</a></div>
+    <div class="ctas"><a class="b1" href="https://wa.me/351911110578?text=Ol%C3%A1%21%20Gostava%20de%20marcar%20uma%20demonstra%C3%A7%C3%A3o%20da%20TapUp." target="_blank" rel="noopener">Marcar uma demonstração</a></div>
+  </div></section>
+
+  <section><div class="w">
+    <h2>Perguntas frequentes.</h2>
+    <div class="faq">
+      <details><summary>Os clientes precisam de instalar alguma aplicação?</summary><p>Não. Basta encostar o telemóvel à placa ou apontar a câmara ao código QR. A página abre no navegador, sem registo.</p></details>
+      <details><summary>Já tenho uma placa de avaliações do Google. Qual é a diferença?</summary><p>Essas placas levam apenas à avaliação. A TapUp abre a página completa do seu negócio, guarda a opinião de cada cliente, avisa-o quando alguém sai insatisfeito e mostra-lhe a evolução todos os meses. Se quiser, substituímos a sua placa atual pela nossa.</p></details>
+      <details><summary>As avaliações negativas ficam escondidas?</summary><p>Não. Qualquer cliente pode avaliar no Google, como a Google exige. A diferença é que fica a saber primeiro quando algo corre mal e tem a oportunidade de resolver.</p></details>
+      <details><summary>Quem trata da página e das alterações?</summary><p>Nós. Preparamos a página, instalamos a placa e fazemos as alterações sempre que pedir. O horário, o Wi-Fi e o destaque pode mudá-los sozinho, no painel.</p></details>
+      <details><summary>Existe algum período de fidelização?</summary><p>Não. Paga mês a mês e pode cancelar quando quiser, com uma simples mensagem.</p></details>
+      <details><summary>E os dados dos clientes?</summary><p>As respostas pertencem ao seu negócio e são tratadas de acordo com o RGPD. A opinião dos clientes é anónima, a não ser que deixem o contacto para receberem resposta.</p></details>
+    </div>
   </div></section>
 
   <footer><div class="w">
@@ -1445,7 +1492,7 @@ if (R.exemplo) h += '<span class="pn-x">Exemplo com n\u00fameros fict\u00edcios<
 if (!R.exemplo && !s.respostas && !s.google && !s.mensagens) h += card('Sem respostas neste m\u00eas', '<p class="pn-p" style="margin-top:0">Quando os clientes encostarem o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui. Fica abaixo o ponto de partida no Google, para comparar no pr\u00f3ximo relat\u00f3rio.</p>');
 else h += kpis(s, a) + caras(s.caras) + motivos(s) + mesas(s.mesas) + equipa(s.equipa) + novos(s) + cliques(s.cliques);
 if (!R.exemplo) h += google(r.google);
-if (r.google && (r.google.concorrentes || []).length) h += raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos');
+if (r.google && (r.google.concorrentes || []).length) h += raiox(r.google, c.nome, 'O seu neg\u00f3cio e os vizinhos');
 var con = conselhos(s, a);
 if (con.length) h += card('Para o pr\u00f3ximo m\u00eas', '<ul class="rel-con">' + con.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>');
 h += '<div class="rel-acoes"><button type="button" id="rel-pdf">Guardar em PDF ou imprimir</button><a href="?painel=' + encodeURIComponent(slug) + '&chave=' + encodeURIComponent(chave) + '">Voltar ao painel</a></div>';
@@ -1485,7 +1532,7 @@ if (versaoOk(r)) h += editor(r) + editorCapa(r);
 if (infoOk(r)) h += editorInfo(r);
 if (!temDados && !novo) h += card('Ainda sem respostas', '<p class="pn-p" style="margin-top:0">Quando os clientes come\u00e7arem a encostar o telem\u00f3vel \u00e0 placa, os n\u00fameros aparecem aqui.</p>');
 if (temDados || !novo) h += painelCompleto(s, r.anterior);
-h += google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'Voc\u00ea e os vizinhos este m\u00eas') : '');
+h += google(r.google) + (r.google && (r.google.concorrentes || []).length ? raiox(r.google, c.nome, 'O seu neg\u00f3cio e os vizinhos este m\u00eas') : '');
 if (versaoOk(r)) h += linksRelatorio(r);
 if (fichaOk(r)) h += card('Mudar a p\u00e1gina', '<p class="pn-s" style="margin:-4px 0 0">Novo hor\u00e1rio, servi\u00e7os, pre\u00e7os ou fotos? <a href="' + fichaUrl() + '">Envie-nos aqui</a> e n\u00f3s tratamos.</p>');
 }
